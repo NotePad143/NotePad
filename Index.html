@@ -1,1 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" id="themeMeta" content="#f59e0b">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png?v=11">
+<link rel="apple-touch-icon" href="icon-192.png?v=11">
+<title>My Notes</title>
+<script>
+try { document.documentElement.setAttribute("data-theme", localStorage.getItem("cc_theme") === "dark" ? "dark" : "light"); } catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#ECE5DD;--txt:#111827;--hdr:#075E54;--hdr2:#064e46;--card:#ffffff;--me:#DCF8C6;--muted:#6b7280;
+  --chip:#e6f2f8;--chipTxt:#374151;--accent:#075E54;--input:#ffffff;--line:#e5e7eb;--line2:#f3f4f6;
+  --npBg:#fffdf8;--npHead:#d97706;--saveBg:#ffffff;--saveTxt:#92400e;--sheet:#ffffff;
+  --soft:#f3f4f6;--soft2:#f1f5f9;--soft3:#cbd5e1;--qbg:rgba(0,0,0,.055);
+  --replyBg:#efeae2;--replyBorder:#d6cfc4;--recBg:#fff7ed;--recBorder:#fdba74;
+  --modalHead:#fef3c7;--modalHeadTxt:#78350f;--item:#ffffff;--itemBorder:#e5e7eb;--hover:#fef3c7;
+  --dangerBg:#fee2e2;--dangerTxt:#b91c1c;--rpBg:rgba(0,0,0,.065);--sel:#dcfce7;--scr:#ffffff;
+  --inBorder:#d1d5db;--dot:#d1d5db;--callTxt:#374151;--emptyTxt:#374151;--hlBg:#fef08a;--adBtnBg:#ffffff;--adBtnTxt:#075E54;
+  --shadow:0 1px 2px rgba(15,23,42,.08);--popShadow:0 10px 28px rgba(15,23,42,.22);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b141a;--txt:#e9edef;--hdr:#1f2c34;--hdr2:#162026;--card:#202c33;--me:#005c4b;--muted:#8696a0;
+  --chip:#182229;--chipTxt:#94a3b8;--accent:#00a884;--input:#2a3942;--line:#2f3b43;--line2:#26323a;
+  --npBg:#111315;--npHead:#92400e;--saveBg:#fef3c7;--saveTxt:#78350f;--sheet:#1f2c34;
+  --soft:#222c32;--soft2:#2a3942;--soft3:#374751;--qbg:rgba(255,255,255,.07);
+  --replyBg:#1b262c;--replyBorder:#2f3b43;--recBg:#332410;--recBorder:#7c5a1a;
+  --modalHead:#3b2a12;--modalHeadTxt:#fde68a;--item:#182026;--itemBorder:#2a363e;--hover:#26333c;
+  --dangerBg:#451a1a;--dangerTxt:#fca5a5;--rpBg:rgba(255,255,255,.11);--sel:#0f3d33;--scr:#0b141a;
+  --inBorder:#3a4850;--dot:#3a4850;--callTxt:#cbd5da;--emptyTxt:#cbd5e1;--hlBg:#3d4a2a;--adBtnBg:#2a3942;--adBtnTxt:#e9edef;
+  --shadow:0 1px 2px rgba(0,0,0,.35);--popShadow:0 12px 32px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none;
+  font-family:system-ui,-apple-system,"Noto Sans Bengali",Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+.screen{display:none;height:100dvh;flex-direction:column}
+.screen.active{display:flex}
+button{font:inherit;cursor:pointer}
+.ico{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ico-sm{width:16px;height:16px}
+.ico-lg{width:24px;height:24px}
+.ico-xl{width:34px;height:34px}
+.ico-2xl{width:54px;height:54px}
+.num-tab{font-variant-numeric:tabular-nums}
 
+/* নোটপ্যাড */
+#notepad{background:var(--npBg);color:var(--txt)}
+.npHead{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));
+  background:var(--npHead);color:#fff;position:relative;box-shadow:var(--shadow)}
+.npHead .npTitle{flex:1;font-size:18.5px;font-weight:700;letter-spacing:.1px;display:flex;align-items:center;gap:8px}
+.npSaveBtn{border:0;border-radius:18px;padding:6px 15px;background:var(--saveBg);color:var(--saveTxt);
+  font-size:13.5px;font-weight:700;box-shadow:var(--shadow);transition:transform .12s ease}
+.npSaveBtn:active{transform:scale(.96)}
+.npMenuBtn{border:0;background:none;color:#fff;width:36px;height:36px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center}
+.npMenuBtn:active{background:rgba(255,255,255,.16)}
+.npMenu{position:absolute;right:12px;top:calc(54px + env(safe-area-inset-top));background:var(--sheet);color:var(--txt);
+  border-radius:14px;box-shadow:var(--popShadow);border:1px solid var(--itemBorder);min-width:215px;
+  display:none;flex-direction:column;overflow:hidden;z-index:48}
+.npMenu.show{display:flex}
+.npMenu button{border:0;background:none;color:var(--txt);text-align:left;padding:12px 15px;font-size:14.5px;
+  border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px}
+.npMenu button:last-child{border-bottom:0}
+.npMenu button:active{background:var(--hover)}
+.npBody{flex:1;display:flex;flex-direction:column;min-height:0;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#npSearchBox{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid transparent;
+  border-radius:22px;padding:4px 12px;margin-bottom:12px;color:var(--muted)}
+#npSearchBox:focus-within{border-color:var(--npHead);background:var(--input)}
+#npSearch{flex:1;border:0;background:transparent;outline:none;font:inherit;font-size:15px;color:var(--txt);padding:6px 0;min-width:0}
+#npSearchClear{display:none;border:0;background:none;color:var(--muted);padding:4px;border-radius:50%}
+#npResults{display:none;flex:1;overflow-y:auto;flex-direction:column;gap:8px}
+.npBody.searching #npResults{display:flex}
+.npBody.searching #npEditor{display:none}
+#npEditor{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--item);
+  border:1px solid var(--itemBorder);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+#noteTitleInput{border:0;border-bottom:1px solid var(--line);padding:6px 2px 10px;font-size:18px;font-weight:700;
+  background:transparent;outline:none;margin-bottom:10px;color:var(--txt)}
+#noteBodyInput{flex:1;border:0;resize:none;font:inherit;font-size:16px;line-height:1.65;background:transparent;outline:none;color:var(--txt)}
+.snip{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.npEmpty{text-align:center;color:var(--muted);padding:18px;font-size:14.5px}
+
+/* নোটপ্যাড পপআপ */
+#npOverlay{position:fixed;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(2px);display:none;
+  align-items:center;justify-content:center;padding:20px;z-index:49}
+#npOverlay.show{display:flex}
+.npModal{background:var(--sheet);color:var(--txt);border-radius:16px;width:100%;max-width:380px;max-height:75dvh;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--popShadow);border:1px solid var(--itemBorder)}
+.npModalHead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;
+  background:var(--modalHead);font-weight:700;color:var(--modalHeadTxt)}
+.npModalHead button{border:0;background:none;color:var(--modalHeadTxt);display:inline-flex;align-items:center;justify-content:center;padding:4px}
+.npModalList{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.savedItem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;
+  border:1px solid var(--itemBorder);border-radius:12px;background:var(--item)}
+.savedItem .siInfo{flex:1;min-width:0}
+.savedItem .siInfo b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.savedItem .siInfo small{color:var(--muted);font-size:12px}
+.savedItem button{border:0;background:var(--dangerBg);color:var(--dangerTxt);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600}
+.langOpt{border:1px solid var(--itemBorder);background:var(--item);color:var(--txt);border-radius:10px;padding:12px;font-size:15px;text-align:left}
+.langOpt.sel{border-color:var(--accent);font-weight:700}
+
+/* লগইন ও PIN */
+#login,#pin{align-items:center;justify-content:center;padding:24px;background:var(--scr);color:var(--txt);position:relative}
+.backNoteBtn{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));border:1px solid var(--line);
+  background:var(--soft);color:var(--txt);border-radius:18px;padding:7px 13px;font-size:13px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px}
+.card{width:100%;max-width:360px;text-align:center}
+.logo{width:76px;height:76px;margin:0 auto 12px;border-radius:22px;background:var(--soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+h1{margin:6px 0 22px;font-size:23px;font-weight:700;color:var(--accent)}
+input.f{width:100%;padding:13px 14px;margin-bottom:12px;border:1px solid var(--inBorder);border-radius:12px;
+  font-size:16px;background:var(--input);color:var(--txt);outline:none}
+input.f:focus{border-color:var(--accent)}
+.btn{width:100%;padding:13px 16px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:600;box-shadow:var(--shadow)}
+.btn:disabled{opacity:.6}
+.err{color:#dc2626;min-height:20px;margin:6px 0 12px;font-size:14px}
+.link{background:none;border:0;color:var(--muted);margin-top:14px;font-size:13.5px;text-decoration:underline;display:inline-block}
+.bioBtn{margin-top:14px;padding:11px 18px;border-radius:22px;border:1px solid var(--accent);background:var(--soft);
+  color:var(--accent);font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+
+#pinMsg{font-size:17px;font-weight:500;margin:10px 0 18px;min-height:26px}
+.dots{display:flex;justify-content:center;gap:14px;margin-bottom:24px}
+.dot{width:15px;height:15px;border-radius:50%;background:var(--dot);transition:transform .12s ease,background .12s ease}
+.dot.on{background:var(--accent);transform:scale(1.12)}
+.pad{display:grid;grid-template-columns:repeat(3,74px);gap:14px;justify-content:center}
+.pad button{height:74px;border-radius:50%;border:1px solid var(--line2);background:var(--soft2);color:var(--txt);
+  font-size:26px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.pad button:active{background:var(--soft3);transform:scale(.96)}
+.pad .ghost{background:none;border:0;box-shadow:none;pointer-events:none}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* সাধারণ পপআপ */
+#pinModeModal,#setModal,#optModal{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);
+  display:none;align-items:center;justify-content:center;padding:24px}
+#setModal{z-index:51}
+#pinModeModal{z-index:52}
+#optModal{z-index:53}
+#pinModeModal.show,#setModal.show,#optModal.show{display:flex}
+#pinModeModal .dlg,#setModal .dlg,#optModal .dlg{max-width:340px}
+.pmTitle{margin:0 0 14px;font-size:18px;font-weight:700}
+.pmHint{margin:0 0 10px;font-size:14px;color:var(--muted);line-height:1.45}
+.pmOpt{display:block;width:100%;margin:0 0 10px;padding:12px 14px;border:0;border-radius:11px;background:var(--accent);color:#fff;font-size:15.5px;font-weight:600}
+.pmOpt:disabled{opacity:.5}
+.pmGhost{display:block;width:100%;margin:0;padding:11px;border:0;border-radius:11px;background:var(--soft2);color:var(--txt);font-size:15px;font-weight:500}
+.optBtn{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:11px;background:var(--soft2);color:var(--txt);font-size:15.5px;text-align:left}
+.optBtn.sel{border-color:var(--accent);font-weight:700}
+.pmInput{width:100%;padding:12px;border:1px solid var(--inBorder);border-radius:11px;font-size:16px;background:var(--input);color:var(--txt);margin-bottom:8px}
+.pmInput:disabled{opacity:.5}
+#pmNow{min-height:20px;font-size:14px;color:var(--accent);margin-bottom:4px}
+.pmErr{min-height:18px;font-size:13px;color:#dc2626;margin-bottom:8px}
+
+/* চ্যাট */
+header{display:flex;align-items:center;gap:4px;padding:8px 8px;padding-top:calc(8px + env(safe-area-inset-top));
+  background:var(--hdr);color:#fff;box-shadow:var(--shadow)}
+header .t{flex:1;min-width:0;padding-left:6px}
+header .t .nm{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#presence{display:flex;align-items:center;font-size:11.5px;opacity:.92;white-space:nowrap;overflow:hidden;margin-top:1px}
+#presence.typing #pText{color:#9dffb8;font-style:italic;font-weight:600}
+#pText{overflow:hidden;text-overflow:ellipsis}
+.pd{flex:none;width:8px;height:8px;border-radius:50%;background:#9ca3af;margin-right:6px}
+#presence.on .pd{background:#25D366;animation:glow 1.6s infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(37,211,102,.8)}70%{box-shadow:0 0 0 6px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+header button{background:none;border:0;color:#fff;width:36px;height:36px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;padding:0}
+header button:active{background:rgba(255,255,255,.15)}
+header #clearBtn{margin-right:2px}
+
+#adBar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--hdr2);color:#fff;font-size:13px}
+#adBar .ic{display:inline-flex;align-items:center;opacity:.92}
+#adBar .spacer{flex:1}
+#adBar small{opacity:.85;font-size:12px;text-decoration:underline;padding:2px 6px;cursor:pointer}
+#adBar button{border:0;border-radius:14px;padding:4px 12px;background:var(--adBtnBg);color:var(--adBtnTxt);font-size:12.5px;font-weight:600}
+
+#list{flex:1;overflow-y:auto;padding:10px 0;display:flex;flex-direction:column}
+.day{align-self:center;margin:10px 0;padding:4px 12px;border-radius:10px;background:var(--chip);font-size:12px;color:var(--chipTxt);box-shadow:var(--shadow)}
+.older{align-self:center;margin:6px;padding:6px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);
+  color:var(--accent);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.callLog{align-self:center;margin:6px 0;padding:6px 13px;border-radius:14px;background:var(--card);font-size:13px;color:var(--callTxt);
+  box-shadow:var(--shadow);display:inline-flex;gap:8px;align-items:center}
+.callLog small{color:var(--muted);font-size:11px}
+.row{display:flex;padding:2.5px 10px}
+.row.me{justify-content:flex-end}
+.b{max-width:80%;padding:7px 11px 5px;border-radius:14px;background:var(--card);color:var(--txt);box-shadow:var(--shadow);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.me .b{background:var(--me);border-bottom-right-radius:4px}
+.row:not(.me) .b{border-bottom-left-radius:4px}
+.hl .b{animation:hl 1.4s}
+@keyframes hl{0%,60%{background:var(--hlBg)}}
+.q{border-left:3px solid var(--accent);background:var(--qbg);border-radius:8px;padding:4px 8px;margin-bottom:5px;
+  font-size:13px;cursor:pointer;overflow:hidden}
+.q b{display:block;color:var(--accent);font-size:12px}
+.q span{display:block;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx{white-space:pre-wrap;word-break:break-word;font-size:15.5px;line-height:1.4}
+.mediaImg{display:block;width:240px;max-width:100%;max-height:280px;border-radius:10px;margin-bottom:4px;object-fit:contain;background:#000;cursor:pointer}
+.mediaVid{display:block;width:240px;max-width:100%;max-height:260px;border-radius:10px;margin-bottom:4px;background:#000}
+.mediaAud{display:block;width:240px;max-width:100%;height:36px;margin-bottom:4px}
+.openMediaBtn{display:inline-flex;align-items:center;gap:5px;margin-bottom:4px;padding:4px 10px;border:0;border-radius:12px;
+  background:var(--qbg);color:var(--accent);font-size:12px;font-weight:600}
+.medPh{padding:16px 24px;font-size:13px;color:var(--muted)}
+.meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:2px;font-size:11px;color:var(--muted)}
+.tick.seen{color:#34B7F1}
+.cd{color:#dc2626;font-weight:600}
+.rxs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.rp{background:var(--rpBg);border-radius:10px;padding:1px 7px;font-size:13px}
+.rp small{font-size:11px;margin-left:2px}
+.empty{margin:auto;padding:18px;text-align:center;white-space:pre-line;color:var(--emptyTxt);font-size:24px;font-weight:600;line-height:1.5}
+
+#replyBar{display:none;align-items:center;gap:8px;padding:7px 12px;background:var(--replyBg);border-top:1px solid var(--replyBorder)}
+#replyBar.show{display:flex}
+#replyBar .rbBody{flex:1;min-width:0;border-left:3px solid var(--accent);padding-left:8px;font-size:13px}
+#replyBar b{display:block;color:var(--accent);font-size:12px}
+#rbText{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+#rbClose{border:0;background:none;padding:6px;color:var(--txt);display:inline-flex;align-items:center;justify-content:center}
+
+#recBar{display:none;align-items:center;gap:10px;padding:8px 12px;background:var(--recBg);border-top:1px solid var(--recBorder);font-size:14px}
+#recBar.show{display:flex}
+#recTimer{font-weight:700;color:#dc2626;min-width:52px}
+#recSend{border:0;border-radius:16px;padding:6px 14px;background:var(--accent);color:#fff;font-size:13px;font-weight:600}
+#recCancel{border:0;border-radius:16px;padding:6px 14px;background:var(--soft3);color:var(--txt);font-size:13px;font-weight:500}
+
+.bar{display:flex;align-items:flex-end;gap:6px;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
+.ibtn{width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--accent);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--shadow)}
+.ibtn:active{transform:scale(.95)}
+.bar textarea{flex:1;max-height:120px;padding:10px 14px;border:0;border-radius:22px;font:inherit;font-size:15.5px;
+  resize:none;outline:none;background:var(--input);color:var(--txt);box-shadow:var(--shadow)}
+.send{width:44px;height:44px;border:0;border-radius:50%;background:var(--accent);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--shadow)}
+.send:active{transform:scale(.95)}
+
+/* মেসেজ মেনু ও ডিলিট মেনু */
+#sheet,#delSheet{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:center;z-index:45}
+#sheet.show,#delSheet.show{display:flex}
+.sheetBox{width:100%;max-width:480px;background:var(--sheet);color:var(--txt);border-radius:18px 18px 0 0;
+  padding:14px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:var(--popShadow)}
+#rxRow{display:flex;justify-content:space-around;margin-bottom:10px}
+#rxRow button{border:0;background:none;font-size:28px;padding:5px 7px;border-radius:50%}
+#rxRow button.sel{background:var(--sel)}
+.sheetBox>button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;
+  color:var(--txt);padding:12px 10px;font-size:15.5px;border-radius:10px}
+.sheetBox>button:active{background:var(--hover)}
+.sheetBox>button.danger{color:#dc2626}
+
+/* ফুল-স্ক্রিন মিডিয়া ভিউয়ার */
+#mediaViewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:58;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+#mediaViewer.show{display:flex}
+#mvClose{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top));border:0;background:rgba(255,255,255,.18);
+  color:#fff;border-radius:50%;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
+#mvImg{max-width:100%;max-height:85vh;object-fit:contain;display:none}
+#mvVid{max-width:100%;max-height:85vh;display:none}
+
+/* ভিডিও রেকর্ডার */
+#vidRecModal{position:fixed;inset:0;background:#090d10;z-index:55;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:24px;color:#fff}
+#vidRecModal.show{display:flex}
+#vidPreview{width:100%;max-width:420px;max-height:65vh;border-radius:16px;background:#111;transform:scaleX(-1);object-fit:cover}
+.vrActs{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.vrActs button{border:0;border-radius:24px;padding:11px 18px;font-size:14.5px;font-weight:600}
+#vrStart{background:#dc2626;color:#fff}
+#vrStop{background:#f59e0b;color:#111;display:none}
+#vrSend{background:#16a34a;color:#fff;display:none}
+#vrClose{background:#374151;color:#fff}
+#vrExit{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));border:0;border-radius:50%;width:42px;height:42px;
+  background:rgba(255,255,255,.16);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+
+/* ডায়ালগ ও টোস্ট */
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;padding:24px;z-index:50}
+#modal.show{display:flex}
+.dlg{background:var(--sheet);color:var(--txt);border-radius:16px;padding:20px;width:100%;max-width:320px;
+  box-shadow:var(--popShadow);border:1px solid var(--itemBorder)}
+.dlg p{margin:0 0 16px;font-size:15.5px;line-height:1.45}
+.dlg .acts{display:flex;justify-content:flex-end;gap:8px}
+.dlg .acts button{padding:9px 16px;border:0;border-radius:9px;background:var(--soft2);color:var(--txt);font-size:14.5px;font-weight:600}
+.dlg .acts button.danger{background:#dc2626;color:#fff}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 16px;
+  border-radius:20px;font-size:13.5px;display:none;z-index:60;max-width:90%;text-align:center;box-shadow:var(--popShadow)}
+
+/* কল */
+#call{position:fixed;inset:0;z-index:30;background:#0f172a;display:none;flex-direction:column;align-items:center;color:#fff}
+#call.show{display:flex}
+#remoteV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0f172a}
+#localV{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:96px;height:128px;object-fit:cover;
+  border-radius:12px;background:#000;transform:scaleX(-1);z-index:3;display:none;border:2px solid rgba(255,255,255,.5)}
+#call.vid #localV{display:block}
+#minBtn{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:4;width:40px;height:40px;border:0;
+  border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+#callExit{position:absolute;left:60px;top:calc(12px + env(safe-area-inset-top));z-index:4;width:40px;height:40px;border:0;
+  border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.callTop{position:relative;z-index:3;margin-top:calc(44px + env(safe-area-inset-top));text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.callTop .nm{font-size:23px;font-weight:700}
+#callStatus{margin-top:6px;font-size:15.5px;opacity:.92;min-height:22px}
+.voiceAv{position:relative;z-index:2;margin:auto;width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.12);
+  color:#fff;display:flex;align-items:center;justify-content:center}
+#call.vid .voiceAv{display:none}
+.ctrls{position:relative;z-index:3;display:flex;gap:22px;margin-top:auto;margin-bottom:calc(36px + env(safe-area-inset-bottom))}
+.cb{width:62px;height:62px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.cb.off{background:#ffffff;color:#111827}
+.cb.end{background:#dc2626}
+.cb.ok{background:#16a34a}
+#call:not(.vid) #camBtn{display:none}
+.miniBar{display:none}
+#call.mini{inset:auto;right:10px;bottom:96px;width:116px;height:164px;border-radius:14px;overflow:hidden;
+  box-shadow:var(--popShadow);border:2px solid rgba(255,255,255,.35);touch-action:none}
+#call.mini:not(.vid){width:162px;height:58px}
+#call.mini .callTop,#call.mini .ctrls,#call.mini .voiceAv,#call.mini #localV,#call.mini #minBtn,#call.mini #callExit{display:none!important}
+#call.mini .miniBar{display:flex;position:absolute;left:0;right:0;bottom:0;z-index:5;align-items:center;
+  justify-content:space-between;padding:4px 6px;background:rgba(0,0,0,.6);font-size:12px}
+#call.mini:not(.vid) .miniBar{top:0;padding:0 10px;font-size:13.5px}
+.miniBar button{border:0;background:#dc2626;color:#fff;border-radius:50%;width:30px;height:30px;
+  display:inline-flex;align-items:center;justify-content:center}
+#incoming{position:fixed;inset:0;z-index:40;background:#075E54;color:#fff;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+#incoming.show{display:flex}
+#incoming .big{width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+#incoming .nm{font-size:25px;font-weight:700;margin-top:6px}
+.inActs{display:flex;gap:56px;margin-top:40px}
+</style>
+</head>
+<body>
+
+<!-- নোটপ্যাড -->
+<section id="notepad" class="screen active">
+  <div class="npHead">
+    <div class="npTitle"><span class="ico" data-icon="note-doc"></span><span id="npTitleEl"></span></div>
+    <button class="npSaveBtn" id="npSaveBtn" type="button"></button>
+    <button class="npMenuBtn" id="npMenuBtn" type="button" aria-label="Menu"><span class="ico" data-icon="more-v"></span></button>
+    <div class="npMenu" id="npMenu">
+      <button id="mNewNote" type="button"></button>
+      <button id="mOldNotes" type="button"></button>
+      <button id="mLang" type="button"></button>
+      <button id="mTheme" type="button"></button>
+      <button id="mNpSettings" type="button"></button>
+      <button id="mToolbox" type="button"></button>
+    </div>
+  </div>
+  <div class="npBody">
+    <div id="npSearchBox">
+      <span class="ico ico-sm" data-icon="search"></span>
+      <input id="npSearch" type="text" autocomplete="off">
+      <button id="npSearchClear" type="button"><span class="ico ico-sm" data-icon="x"></span></button>
+    </div>
+    <div id="npResults"></div>
+    <div id="npEditor">
+      <input id="noteTitleInput" type="text">
+      <textarea id="noteBodyInput"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- নোটপ্যাড পপআপ -->
+<div id="npOverlay">
+  <div class="npModal">
+    <div class="npModalHead"><span id="npModalTitle"></span><button id="npModalClose" type="button"><span class="ico" data-icon="x"></span></button></div>
+    <div class="npModalList" id="npModalList"></div>
+  </div>
+</div>
+
+<!-- লগইন -->
+<section id="login" class="screen">
+  <button class="backNoteBtn" id="loginToNote" type="button"><span class="ico ico-sm" data-icon="arrow-left"></span> Notepad</button>
+  <form class="card" id="loginForm">
+    <div class="logo"><span class="ico ico-2xl" data-icon="msg-bubble"></span></div>
+    <h1>Chat Gpt 2.0</h1>
+    <input class="f" id="email" type="email" autocomplete="username" placeholder="Email" required>
+    <input class="f" id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+    <div class="err" id="loginErr"></div>
+    <button class="btn" id="loginBtn" type="submit">Login</button>
+  </form>
+</section>
+
+<!-- টু-স্টেপ অথেনটিকেশন স্ক্রিন -->
+<section id="pin" class="screen">
+  <button class="backNoteBtn" id="pinToNote" type="button"><span class="ico ico-sm" data-icon="arrow-left"></span> Notepad</button>
+  <div class="card">
+    <div class="logo"><span class="ico ico-2xl" data-icon="lock"></span></div>
+    <div id="pinMsg"></div>
+    <div class="dots" id="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <div class="pad" id="pad"></div>
+    <button class="bioBtn" id="bioBtn" type="button" style="display:none"></button><br>
+    <button class="link" id="forgot" type="button">Forgot PIN? Logout</button>
+  </div>
+</section>
+
+<!-- PIN ধরন বাছা / Reset PIN পপআপ -->
+<div id="pinModeModal"><div class="dlg">
+  <div id="pmOld" style="display:none">
+    <p class="pmTitle">Reset PIN</p>
+    <p class="pmHint">Enter your current PIN to continue.</p>
+    <input class="pmInput" id="pmOldPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Current PIN">
+    <div class="pmErr" id="pmOldErr"></div>
+    <button class="pmOpt" id="pmOldOk" type="button">Verify</button>
+    <button class="pmGhost" id="pmOldCancel" type="button">Cancel</button>
+  </div>
+  <div id="pmMain">
+    <p class="pmTitle">Set up your PIN</p>
+    <button class="pmOpt" id="pmCustom" type="button">Custom PIN</button>
+    <button class="pmOpt" id="pmPhone" type="button">As Your Phone Time</button>
+    <button class="pmOpt" id="pmOwn" type="button">Choice Your Own Time</button>
+    <button class="pmGhost" id="pmCancel" type="button">Cancel</button>
+  </div>
+  <div id="pmCustomBox" style="display:none">
+    <p class="pmTitle">Custom PIN</p>
+    <input class="pmInput" id="pmNew1" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="New 4-digit PIN">
+    <input class="pmInput" id="pmNew2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Re-enter PIN">
+    <div class="pmErr" id="pmCErr"></div>
+    <button class="pmOpt" id="pmCSave" type="button">Save</button>
+    <button class="pmGhost" id="pmCBack" type="button">Back</button>
+  </div>
+  <div id="pmOffset" style="display:none">
+    <p class="pmTitle">Choice Your Own Time</p>
+    <p class="pmHint">Enter minutes (1-59). Your PIN will be the current phone time (HHMM) minus these minutes.</p>
+    <input class="pmInput" id="pmMinutes" type="number" inputmode="numeric" min="1" max="59" placeholder="Minutes">
+    <div id="pmNow"></div>
+    <div class="pmErr" id="pmErr"></div>
+    <button class="pmOpt" id="pmSave" type="button">Save</button>
+    <button class="pmGhost" id="pmBack" type="button">Back</button>
+  </div>
+</div></div>
+
+<!-- চ্যাট সেটিংস পপআপ ও অপশন পপআপ -->
+<div id="setModal"><div class="dlg">
+  <p class="pmTitle" id="setTitle"></p>
+  <button class="optBtn" id="setLang" type="button"></button>
+  <button class="optBtn" id="setTheme" type="button"></button>
+  <button class="optBtn" id="setReset" type="button"></button>
+  <button class="pmGhost" id="setClose" type="button"></button>
+</div></div>
+<div id="optModal"><div class="dlg">
+  <p class="pmTitle" id="optTitle"></p>
+  <div id="optList"></div>
+  <button class="pmGhost" id="optClose" type="button"></button>
+</div></div>
+
+<!-- চ্যাট -->
+<section id="chat" class="screen">
+  <header>
+    <div class="t">
+      <div class="nm">Chat Gpt 2.0</div>
+      <div id="presence"><span class="pd"></span><span id="pText"></span></div>
+    </div>
+    <button id="settingsBtn" type="button" title="Settings"><span class="ico" data-icon="gear"></span></button>
+    <button id="callV" type="button" title="Voice Call"><span class="ico" data-icon="phone"></span></button>
+    <button id="callVid" type="button" title="Video Call"><span class="ico" data-icon="video"></span></button>
+    <button id="clearBtn" type="button" title="Clear All"><span class="ico" data-icon="trash"></span></button>
+    <button id="logoutBtn" type="button" title="Notepad"><span class="ico ico-lg" data-icon="logout-door"></span></button>
+  </header>
+  <div id="adBar">
+    <span class="ic"><span class="ico ico-sm" data-icon="timer"></span></span>
+    <button id="adBtn" type="button"></button>
+    <span class="spacer"></span>
+    <small id="ver" class="num-tab">v12</small>
+  </div>
+  <div id="list"></div>
+  <div id="replyBar">
+    <div class="rbBody"><b id="rbWho"></b><span id="rbText"></span></div>
+    <button id="rbClose" type="button"><span class="ico" data-icon="x"></span></button>
+  </div>
+  <div id="recBar">
+    <span class="ico" data-icon="mic" style="color:#dc2626"></span>
+    <span id="recTimer" class="num-tab">00:00</span>
+    <span style="flex:1"></span>
+    <button id="recSend" type="button"></button>
+    <button id="recCancel" type="button"></button>
+  </div>
+  <div class="bar">
+    <input type="file" id="imgInput" accept="image/*" hidden>
+    <button class="ibtn" id="imgBtn" type="button" title="Photo"><span class="ico" data-icon="camera"></span></button>
+    <button class="ibtn" id="vidRecBtn" type="button" title="Video"><span class="ico" data-icon="video"></span></button>
+    <button class="ibtn" id="micBtn" type="button" title="Voice"><span class="ico" data-icon="mic"></span></button>
+    <textarea id="msg" rows="1"></textarea>
+    <button class="send" id="sendBtn" type="button" title="Send"><span class="ico" data-icon="send"></span></button>
+  </div>
+</section>
+
+<!-- মেসেজ মেনু -->
+<div id="sheet"><div class="sheetBox">
+  <div id="rxRow"></div>
+  <button id="shReply" type="button"></button>
+  <button id="shDel" type="button" class="danger"></button>
+</div></div>
+
+<!-- ডিলিট অপশন মেনু -->
+<div id="delSheet"><div class="sheetBox">
+  <button id="delMe" type="button" class="danger"></button>
+  <button id="delBoth" type="button" class="danger"></button>
+  <button id="delCancel" type="button"></button>
+</div></div>
+
+<!-- ফুল-স্ক্রিন মিডিয়া ভিউয়ার -->
+<div id="mediaViewer">
+  <button id="mvClose" type="button"><span class="ico" data-icon="x"></span></button>
+  <img id="mvImg" alt="">
+  <video id="mvVid" controls playsinline></video>
+</div>
+
+<!-- ভিডিও রেকর্ডার -->
+<div id="vidRecModal">
+  <button id="vrExit" type="button" title="Notepad"><span class="ico" data-icon="logout-door"></span></button>
+  <div id="vrStatus" class="num-tab">00:00 / 00:15</div>
+  <video id="vidPreview" autoplay playsinline muted></video>
+  <div class="vrActs">
+    <button id="vrStart" type="button"></button>
+    <button id="vrStop" type="button"></button>
+    <button id="vrSend" type="button"></button>
+    <button id="vrClose" type="button"></button>
+  </div>
+</div>
+
+<!-- কল স্ক্রিন -->
+<div id="call">
+  <video id="remoteV" autoplay playsinline></video>
+  <video id="localV" autoplay playsinline muted></video>
+  <button id="minBtn" type="button" title="Minimize"><span class="ico" data-icon="chevron-down"></span></button>
+  <button id="callExit" type="button" title="Notepad"><span class="ico" data-icon="logout-door"></span></button>
+  <div class="callTop"><div class="nm">Chat Gpt 2.0</div><div id="callStatus" class="num-tab"></div></div>
+  <div class="voiceAv"><span class="ico ico-2xl" data-icon="shield-check"></span></div>
+  <div class="ctrls">
+    <button class="cb" id="muteBtn" type="button" title="Mute"></button>
+    <button class="cb" id="camBtn" type="button" title="Camera"></button>
+    <button class="cb end" id="hangBtn" type="button" title="End Call"><span class="ico ico-lg" data-icon="phone-off"></span></button>
+  </div>
+  <div class="miniBar"><span id="miniTime" class="num-tab"></span><button id="miniHang" type="button"><span class="ico ico-sm" data-icon="phone-off"></span></button></div>
+</div>
+
+<!-- ইনকামিং কল -->
+<div id="incoming">
+  <div class="big"><span class="ico ico-xl" data-icon="phone"></span></div>
+  <div class="nm">Chat Gpt 2.0</div>
+  <div id="incType"></div>
+  <div class="inActs">
+    <button class="cb end" id="declineBtn" type="button" title="Decline"><span class="ico ico-lg" data-icon="phone-off"></span></button>
+    <button class="cb ok" id="acceptBtn" type="button" title="Accept"><span class="ico ico-lg" data-icon="phone"></span></button>
+  </div>
+</div>
+
+<div id="modal"><div class="dlg"><p id="modalText"></p><div class="acts">
+  <button id="modalNo" type="button"></button><button id="modalYes" type="button" class="danger"></button></div></div></div>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, limitToLast, onSnapshot,
+  addDoc, updateDoc, deleteDoc, deleteField, arrayUnion, doc, serverTimestamp, getDocs, getDoc, setDoc, writeBatch, limit, where }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCfUSphJqDJ5Ijs0Tp2foYcpkpyIHHNseA",
+  authDomain: "chatting-app-ec589.firebaseapp.com",
+  projectId: "chatting-app-ec589",
+  storageBucket: "chatting-app-ec589.firebasestorage.app",
+  messagingSenderId: "1040131212910",
+  appId: "1:1040131212910:web:26949df7ca0234fdb4087f"
+};
+const CHAT_ID = "couple_chat";
+const RELOCK_MS = 30000;
+const AUTO_DELETE_MS = 30000;
+const HEARTBEAT_MS = 25000;
+const ONLINE_WINDOW_MS = 70000;
+const TYPING_MS = 6000;
+const MSG_PAGE = 300;
+const CHUNK_CHARS = 700000;
+const MAX_VOICE_SEC = 120;
+const MAX_VIDEO_SEC = 15;
+const REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
+const PIN_KEY = "cc_pin_hash", BIO_KEY = "cc_bio_cred", LANG_KEY = "cc_lang";
+const PIN_MODE_KEY = "cc_pin_mode", PIN_OFFSET_KEY = "cc_pin_offset";
+const LOCK_UNTIL_KEY = "cc_lock_until", LOCK_LEVEL_KEY = "cc_lock_level", LOCK_CNT_KEY = "cc_lock_cnt";
+const THEME_KEY = "cc_theme", NP_LANG_KEY = "np_lang";
+const NOTES_LIST_KEY = "np_saved_notes", NOTE_DRAFT_KEY = "np_current_draft";
+
+localStorage.removeItem("cc_bio_asked");
+if (!localStorage.getItem(PIN_MODE_KEY)) localStorage.removeItem(PIN_KEY);
+
+const $ = id => document.getElementById(id);
+
+/* ---------- SVG আইকন রেন্ডারার ---------- */
+const SVG_MAP = new Map([
+  ["note-doc", `<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`],
+  ["more-v", `<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>`],
+  ["search", `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`],
+  ["x", `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`],
+  ["arrow-left", `<svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`],
+  ["plus-note", `<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><polyline points="14 3 14 9 20 9"/><line x1="18" y1="14" x2="18" y2="20"/><line x1="15" y1="17" x2="21" y2="17"/></svg>`],
+  ["archive", `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>`],
+  ["globe", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"/></svg>`],
+  ["sun", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>`],
+  ["moon", `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`],
+  ["gear", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`],
+  ["grid", `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`],
+  ["msg-bubble", `<svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`],
+  ["lock", `<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`],
+  ["fingerprint", `<svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5A9.9 9.9 0 0 1 7 12a5 5 0 0 1 5-5c1.1 0 2.1.36 2.91.97"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/></svg>`],
+  ["backspace", `<svg viewBox="0 0 24 24"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>`],
+  ["key", `<svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11.2 11.8L21 2"/><path d="M18 5l3 3"/></svg>`],
+  ["phone", `<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`],
+  ["video", `<svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`],
+  ["trash", `<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>`],
+  ["logout-door", `<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`],
+  ["timer", `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>`],
+  ["arrow-up", `<svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`],
+  ["camera", `<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`],
+  ["mic", `<svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`],
+  ["mic-off", `<svg viewBox="0 0 24 24"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`],
+  ["video-off", `<svg viewBox="0 0 24 24"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`],
+  ["send", `<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`],
+  ["reply", `<svg viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>`],
+  ["expand", `<svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`],
+  ["chevron-down", `<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>`],
+  ["phone-off", `<svg viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`],
+  ["shield-check", `<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`]
+]);
+function svgHtml(name, cls = "ico") {
+  return `<span class="${cls}">${SVG_MAP.get(name) || ""}</span>`;
+}
+function mountStaticIcons() {
+  document.querySelectorAll("[data-icon]").forEach(el => {
+    const name = el.getAttribute("data-icon");
+    if (SVG_MAP.has(name)) el.innerHTML = SVG_MAP.get(name);
+  });
+}
+mountStaticIcons();
+
+const E = {
+  invCred: "Invalid email or password", netErr: "No internet connection",
+  manyReq: "Too many attempts, try again later", unauthDom: "Domain not in Authorized domains",
+  loginFail: "Login failed: ",
+  enterPin: "Enter PIN", setPin: "Set a new 4-digit PIN", confirmPin: "Re-enter the same PIN",
+  mismatchPin: "PIN did not match, try again",
+  wrongPin1: "Wrong PIN. One more wrong attempt will lock for 10 minutes.",
+  lockedIn: t => `Locked. Try again in ${t}`,
+  pin4: "Enter exactly 4 digits",
+  logoutMsg: "Logout? The PIN and fingerprint setup on this phone will be removed.", logoutBtn: "Logout",
+  yes: "Yes", no: "No",
+  bioVerify: "Verify your fingerprint", bioVerifyBtn: `${svgHtml("fingerprint", "ico ico-sm")} Verify fingerprint`,
+  bioEnroll: "Fingerprint setup is required to continue", bioEnrollBtn: `${svgHtml("fingerprint", "ico ico-sm")} Set up fingerprint`,
+  bioFail: "Fingerprint failed, try again", bioDone: "Fingerprint enabled",
+  bioUnsupported: "This browser/device does not support fingerprint lock, so access is not possible.",
+  pmBad: "Enter a number from 1 to 59", pmNow: "Right now your PIN would be: ",
+  pmPhoneDone: "PIN mode: phone time. Enter the current time as HHMM.",
+  pmOwnDone: n => `PIN mode: phone time minus ${n} min.`,
+  pinChanged: "PIN changed"
+};
+
+const I18N = {
+  bn: {
+    turnOn: "চালু করুন", turnOff: "বন্ধ করুন",
+    adOnToast: "চালু: সিন হওয়া মেসেজ ও মিডিয়া ৩০ সেকেন্ড পর মুছবে", adOffToast: "স্বয়ংক্রিয় মোছা বন্ধ করা হয়েছে",
+    emptyChat: "Hi!\nI'm Chat Gpt 2.0\nHow can I help you today",
+    olderBtn: "আরও পুরনো মেসেজ দেখুন", msgPh: "মেসেজ লিখুন",
+    reply: "রিপ্লাই", del: "ডিলিট",
+    delForMe: "আমার থেকে মুছুন", delForBoth: "দুজনের থেকে মুছুন", cancel: "বাতিল",
+    you: "আপনি", partner: "সঙ্গী", noOrig: "মূল মেসেজটি আর নেই",
+    allCleared: "সব মেসেজ মুছে গেছে",
+    today: "আজ", yesterday: "গতকাল",
+    neverOnline: "এখনও অনলাইনে আসেননি", typing: "টাইপ করছে…", online: "অনলাইন", lastSeen: "সর্বশেষ অনলাইনে: ",
+    voiceCall: "ভয়েস কল", videoCall: "ভিডিও কল", missed: "মিসড", noAnswer: "কেউ ধরেননি",
+    cancelledByMe: "কেটে দিয়েছেন", declined: "প্রত্যাখ্যাত", declinedByMe: "আপনি কেটে দিয়েছেন", failedConn: "সংযোগ হয়নি",
+    inVoice: "ভয়েস কল আসছে…", inVideo: "ভিডিও কল আসছে…",
+    calling: "কল করা হচ্ছে…", connecting: "সংযোগ হচ্ছে…", weakConn: "সংযোগ দুর্বল…",
+    callEnded: "কল শেষ হয়েছে", callDeclined: "কল প্রত্যাখ্যাত হয়েছে",
+    permMedia: "মাইক্রোফোন/ক্যামেরার অনুমতি দিন", noCallSup: "এই ব্রাউজারে সমর্থিত নয়",
+    turnHint: "সংযোগ ব্যর্থ হয়েছে। মোবাইল ডাটায় TURN সেটআপ লাগতে পারে।",
+    recSend: "পাঠান", recCancel: "বাতিল", vrStart: "রেকর্ড শুরু", vrStop: "থামুন", vrSend: "পাঠান", vrClose: "বন্ধ",
+    imgBig: "ছবি অনেক বড়, অন্য ছবি বেছে নিন", audBig: "ভয়েস অনেক বড়, ছোট করে রেকর্ড করুন", vidBig: "ভিডিও অনেক বড় (১৫ সেকেন্ডের মধ্যে রাখুন)",
+    uploading: "পাঠানো হচ্ছে…", sentOk: "পাঠানো হয়েছে", upBusy: "আগের ফাইল পাঠানো চলছে, একটু অপেক্ষা করুন",
+    mediaDelErr: "মিডিয়া মোছা ব্যর্থ",
+    langSwitched: "ভাষা: বাংলা", openBig: "বড় করে দেখুন", mLoading: "লোড হচ্ছে…", mMissing: "মিডিয়া পাওয়া যায়নি",
+    recInCall: "কল চলাকালীন রেকর্ড করা যাবে না",
+    setTitle: "সেটিংস", setLang: "ভাষা নির্বাচন", setTheme: "লাইট / ডার্ক মোড", setReset: "PIN রিসেট", setClose: "বন্ধ",
+    langTitle: "ভাষা নির্বাচন", themeTitle: "লাইট / ডার্ক মোড", setLight: "লাইট মোড", setDark: "ডার্ক মোড"
+  },
+  en: {
+    turnOn: "Turn On", turnOff: "Turn Off",
+    adOnToast: "On: seen messages & media delete in 30s", adOffToast: "Auto-delete turned off",
+    emptyChat: "Hi!\nI'm Chat Gpt 2.0\nHow can I help you today",
+    olderBtn: "Load older messages", msgPh: "Type a message",
+    reply: "Reply", del: "Delete",
+    delForMe: "Delete for me", delForBoth: "Delete for everyone", cancel: "Cancel",
+    you: "You", partner: "Partner", noOrig: "Original message not found",
+    allCleared: "All messages cleared",
+    today: "Today", yesterday: "Yesterday",
+    neverOnline: "Not online yet", typing: "typing…", online: "Online", lastSeen: "Last seen: ",
+    voiceCall: "Voice call", videoCall: "Video call", missed: "Missed", noAnswer: "No answer",
+    cancelledByMe: "Cancelled", declined: "Declined", declinedByMe: "You declined", failedConn: "Connection failed",
+    inVoice: "Incoming voice call…", inVideo: "Incoming video call…",
+    calling: "Calling…", connecting: "Connecting…", weakConn: "Weak connection…",
+    callEnded: "Call ended", callDeclined: "Call declined",
+    permMedia: "Please allow microphone/camera permission", noCallSup: "Not supported in this browser",
+    turnHint: "Connection failed. TURN server may be needed on mobile data.",
+    recSend: "Send", recCancel: "Cancel", vrStart: "Start Record", vrStop: "Stop", vrSend: "Send", vrClose: "Close",
+    imgBig: "Image too large, pick another", audBig: "Voice note too large, record a shorter one", vidBig: "Video too large (keep within 15s)",
+    uploading: "Sending…", sentOk: "Sent", upBusy: "Previous file is still sending, please wait",
+    mediaDelErr: "Failed to delete media",
+    langSwitched: "Language: English", openBig: "Open full screen", mLoading: "Loading…", mMissing: "Media not found",
+    recInCall: "Cannot record during a call",
+    setTitle: "Settings", setLang: "Language", setTheme: "Light / Dark mode", setReset: "Reset PIN", setClose: "Close",
+    langTitle: "Language", themeTitle: "Light / Dark mode", setLight: "Light mode", setDark: "Dark mode"
+  }
+};
+
+let lang = localStorage.getItem(LANG_KEY) === "bn" ? "bn" : "en";
+const T = k => I18N[lang][k];
+
+const NP = {
+  bn: {
+    title: "নোটপ্যাড", save: "সেভ", newNote: "নতুন নোট", oldNotes: "পুরোনো নোট দেখুন",
+    language: "ভাষা নির্বাচন", settings: "সেটিংস", toolbox: "টুলবক্স",
+    darkMode: "ডার্ক মোড", lightMode: "লাইট মোড",
+    titlePh: "নোটের শিরোনাম লিখুন...", bodyPh: "এখানে আপনার নোট লিখুন...", searchPh: "নোট খুঁজুন...",
+    noResults: "কোনো নোট পাওয়া যায়নি", writeFirst: "আগে কিছু লিখুন",
+    savedToast: "নোট সেভ হয়েছে, নতুন নোট চালু", newToast: "নতুন নোট তৈরি হয়েছে",
+    oldTitle: "পুরোনো নোটসমূহ", noSaved: "কোনো সেভ করা নোট নেই", del: "মুছুন", untitled: "শিরোনামহীন নোট",
+    settingsTitle: "নোটপ্যাড সেটিংস",
+    settingsBody: "• আপনার নোটগুলো শুধুমাত্র এই ফোনের লোকাল স্টোরেজে সংরক্ষিত থাকে।<br>• ভার্সন: 1.0 (Offline Notes)",
+    langTitle: "ভাষা নির্বাচন", locale: "bn-BD"
+  },
+  en: {
+    title: "Notepad", save: "Save", newNote: "New note", oldNotes: "View old notes",
+    language: "Language", settings: "Settings", toolbox: "Toolbox",
+    darkMode: "Dark mode", lightMode: "Light mode",
+    titlePh: "Note title...", bodyPh: "Write your note here...", searchPh: "Search notes...",
+    noResults: "No notes found", writeFirst: "Write something first",
+    savedToast: "Note saved, new note opened", newToast: "New note created",
+    oldTitle: "Old notes", noSaved: "No saved notes", del: "Delete", untitled: "Untitled note",
+    settingsTitle: "Notepad settings",
+    settingsBody: "• Your notes are stored only in this phone's local storage.<br>• Version: 1.0 (Offline Notes)",
+    langTitle: "Language", locale: "en-US"
+  }
+};
+let npLang = localStorage.getItem(NP_LANG_KEY) === "bn" ? "bn" : "en";
+const npT = k => NP[npLang][k];
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let me = null, unlocked = false, unsub = null, lastDocs = [], hiddenAt = 0;
+let msgLimit = MSG_PAGE, keepAnchor = false, inToolbox = false;
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  $(id).classList.add("active");
+}
+let toastTimer;
+function toast(t, ms = 3800) {
+  const el = $("toast"); el.textContent = t; el.style.display = "block";
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.style.display = "none", ms);
+}
+
+/* ---------- লাইট / ডার্ক মোড ---------- */
+function isDark() { return localStorage.getItem(THEME_KEY) === "dark"; }
+function applyTheme() {
+  const d = isDark();
+  document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+  $("themeMeta").setAttribute("content", d ? "#92400e" : "#d97706");
+  $("mTheme").innerHTML = `${svgHtml(d ? "sun" : "moon", "ico ico-sm")} ${npT(d ? "lightMode" : "darkMode")}`;
+}
+function setTheme(dark) {
+  localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+  applyTheme();
+}
+$("mTheme").onclick = () => { $("npMenu").classList.remove("show"); setTheme(!isDark()); };
+
+/* ---------- নোটপ্যাড ---------- */
+function applyNpLang() {
+  $("npTitleEl").textContent = npT("title");
+  $("npSaveBtn").textContent = npT("save");
+  $("mNewNote").innerHTML = `${svgHtml("plus-note", "ico ico-sm")} ${npT("newNote")}`;
+  $("mOldNotes").innerHTML = `${svgHtml("archive", "ico ico-sm")} ${npT("oldNotes")}`;
+  $("mLang").innerHTML = `${svgHtml("globe", "ico ico-sm")} ${npT("language")}`;
+  $("mNpSettings").innerHTML = `${svgHtml("gear", "ico ico-sm")} ${npT("settings")}`;
+  $("mToolbox").innerHTML = `${svgHtml("grid", "ico ico-sm")} ${npT("toolbox")}`;
+  $("noteTitleInput").placeholder = npT("titlePh");
+  $("noteBodyInput").placeholder = npT("bodyPh");
+  $("npSearch").placeholder = npT("searchPh");
+  document.documentElement.lang = npLang;
+  applyTheme();
+}
+function getSavedNotes() {
+  try { return JSON.parse(localStorage.getItem(NOTES_LIST_KEY) || "[]"); } catch (e) { return []; }
+}
+function setSavedNotes(arr) { localStorage.setItem(NOTES_LIST_KEY, JSON.stringify(arr)); }
+function saveDraft() {
+  localStorage.setItem(NOTE_DRAFT_KEY, JSON.stringify({
+    title: $("noteTitleInput").value,
+    body: $("noteBodyInput").value
+  }));
+}
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(NOTE_DRAFT_KEY) || "{}");
+    $("noteTitleInput").value = d.title || "";
+    $("noteBodyInput").value = d.body || "";
+  } catch (e) {}
+}
+$("noteTitleInput").addEventListener("input", saveDraft);
+$("noteBodyInput").addEventListener("input", saveDraft);
+
+$("npSaveBtn").onclick = () => {
+  const rawTitle = $("noteTitleInput").value.trim();
+  const body = $("noteBodyInput").value.trim();
+  if (!rawTitle && !body) { toast(npT("writeFirst")); return; }
+  const notes = getSavedNotes();
+  notes.unshift({
+    id: Date.now(),
+    title: rawTitle || npT("untitled"),
+    body,
+    date: new Date().toLocaleString(npT("locale"), { dateStyle: "medium", timeStyle: "short" })
+  });
+  setSavedNotes(notes);
+  $("noteTitleInput").value = "";
+  $("noteBodyInput").value = "";
+  localStorage.removeItem(NOTE_DRAFT_KEY);
+  $("noteTitleInput").focus();
+  toast(npT("savedToast"));
+};
+
+$("npMenuBtn").onclick = e => { e.stopPropagation(); $("npMenu").classList.toggle("show"); };
+document.addEventListener("click", () => $("npMenu").classList.remove("show"));
+
+$("mNewNote").onclick = () => {
+  $("npMenu").classList.remove("show");
+  $("noteTitleInput").value = "";
+  $("noteBodyInput").value = "";
+  saveDraft();
+  clearSearch();
+  toast(npT("newToast"));
+};
+
+function loadNoteIntoEditor(n) {
+  $("noteTitleInput").value = n.title;
+  $("noteBodyInput").value = n.body;
+  saveDraft();
+}
+function openOldNotes() {
+  $("npModalTitle").textContent = npT("oldTitle");
+  const list = $("npModalList");
+  list.innerHTML = "";
+  const notes = getSavedNotes();
+  if (!notes.length) {
+    const d = document.createElement("div"); d.className = "npEmpty"; d.textContent = npT("noSaved");
+    list.appendChild(d);
+  } else {
+    notes.forEach(n => {
+      const row = document.createElement("div"); row.className = "savedItem";
+      const info = document.createElement("div"); info.className = "siInfo";
+      const b = document.createElement("b"); b.textContent = n.title;
+      const sm = document.createElement("small"); sm.textContent = n.date;
+      info.append(b, sm);
+      info.onclick = () => {
+        loadNoteIntoEditor(n);
+        clearSearch();
+        $("npOverlay").classList.remove("show");
+      };
+      const del = document.createElement("button"); del.textContent = npT("del");
+      del.onclick = e => {
+        e.stopPropagation();
+        setSavedNotes(getSavedNotes().filter(x => x.id !== n.id));
+        openOldNotes(); renderSearch();
+      };
+      row.append(info, del);
+      list.appendChild(row);
+    });
+  }
+  $("npOverlay").classList.add("show");
+}
+$("mOldNotes").onclick = () => { $("npMenu").classList.remove("show"); openOldNotes(); };
+
+$("mNpSettings").onclick = () => {
+  $("npMenu").classList.remove("show");
+  $("npModalTitle").textContent = npT("settingsTitle");
+  $("npModalList").innerHTML = `<div style="font-size:14px;line-height:1.6">${npT("settingsBody")}</div>`;
+  $("npOverlay").classList.add("show");
+};
+
+$("mLang").onclick = () => {
+  $("npMenu").classList.remove("show");
+  $("npModalTitle").textContent = npT("langTitle");
+  const list = $("npModalList"); list.innerHTML = "";
+  [["bn", "বাংলা (Bangla)"], ["en", "English"]].forEach(([code, label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "langOpt" + (npLang === code ? " sel" : "");
+    b.textContent = (npLang === code ? "✓ " : "") + label;
+    b.onclick = () => {
+      npLang = code; localStorage.setItem(NP_LANG_KEY, code);
+      applyNpLang(); renderSearch();
+      $("npOverlay").classList.remove("show");
+    };
+    list.appendChild(b);
+  });
+  $("npOverlay").classList.add("show");
+};
+
+function clearSearch() { $("npSearch").value = ""; renderSearch(); }
+function renderSearch() {
+  const q = $("npSearch").value.trim().toLowerCase();
+  const wrap = document.querySelector(".npBody");
+  $("npSearchClear").style.display = q ? "inline-flex" : "none";
+  if (!q) { wrap.classList.remove("searching"); return; }
+  wrap.classList.add("searching");
+  const res = $("npResults"); res.innerHTML = "";
+  const hits = getSavedNotes().filter(n =>
+    (n.title || "").toLowerCase().includes(q) || (n.body || "").toLowerCase().includes(q));
+  if (!hits.length) {
+    const d = document.createElement("div"); d.className = "npEmpty"; d.textContent = npT("noResults");
+    res.appendChild(d); return;
+  }
+  hits.forEach(n => {
+    const row = document.createElement("div"); row.className = "savedItem";
+    const info = document.createElement("div"); info.className = "siInfo";
+    const b = document.createElement("b"); b.textContent = n.title;
+    const sm = document.createElement("small"); sm.textContent = n.date;
+    const sn = document.createElement("span"); sn.className = "snip"; sn.textContent = (n.body || "").replace(/\s+/g, " ").slice(0, 80);
+    info.append(b, sm, sn);
+    row.appendChild(info);
+    row.onclick = () => { loadNoteIntoEditor(n); clearSearch(); };
+    res.appendChild(row);
+  });
+}
+$("npSearch").addEventListener("input", renderSearch);
+$("npSearchClear").onclick = clearSearch;
+
+$("mToolbox").onclick = () => {
+  $("npMenu").classList.remove("show");
+  inToolbox = true;
+  if (!me) show("login");
+  else if (unlocked) enterChat();
+  else startPin();
+};
+
+$("npModalClose").onclick = () => $("npOverlay").classList.remove("show");
+$("npOverlay").onclick = e => { if (e.target.id === "npOverlay") $("npOverlay").classList.remove("show"); };
+
+function closeOverlays() {
+  stopVoiceRec(true);
+  closeVidRecModal();
+  $("mediaViewer").classList.remove("show");
+}
+function closeAllModals() {
+  clearInterval(lockTicker); clearInterval(oldTicker);
+  $("setModal").classList.remove("show");
+  $("optModal").classList.remove("show");
+  $("pinModeModal").classList.remove("show");
+}
+function returnToNotepad() {
+  if (call) endCall(true);
+  inToolbox = false;
+  unlocked = false;
+  pinBuf = ""; pinFirst = null; bioPassed = false;
+  closeSheet(); closeDelSheet(); closeOverlays(); closeAllModals();
+  show("notepad");
+}
+$("loginToNote").onclick = returnToNotepad;
+$("pinToNote").onclick = returnToNotepad;
+
+loadDraft();
+applyNpLang();
+
+/* ---------- চ্যাটের ভাষা ও সাধারণ সহায়ক ---------- */
+function applyLang() {
+  $("msg").placeholder = T("msgPh");
+  $("shReply").innerHTML = `${svgHtml("reply", "ico ico-sm")} ${T("reply")}`;
+  $("shDel").innerHTML = `${svgHtml("trash", "ico ico-sm")} ${T("del")}`;
+  $("delMe").textContent = T("delForMe");
+  $("delBoth").textContent = T("delForBoth");
+  $("delCancel").textContent = T("cancel");
+  $("recSend").textContent = T("recSend");
+  $("recCancel").textContent = T("recCancel");
+  $("vrStart").textContent = T("vrStart");
+  $("vrStop").textContent = T("vrStop");
+  $("vrSend").textContent = T("vrSend");
+  $("vrClose").textContent = T("vrClose");
+  $("adBtn").textContent = autoDelete ? T("turnOff") : T("turnOn");
+  renderPresence();
+  renderIncoming();
+  if (me && unlocked) render(false);
+}
+function setChatLang(code) {
+  lang = code;
+  localStorage.setItem(LANG_KEY, code);
+  applyLang();
+  toast(T("langSwitched"));
+}
+
+let lastErrAt = 0;
+function errOnce(prefix, e) {
+  const now = Date.now();
+  if (now - lastErrAt < 10000) return;
+  lastErrAt = now;
+  const code = e && e.code ? e.code : String(e);
+  toast(prefix + ": " + code + (code.includes("permission-denied") ? " — Rules Publish?" : ""));
+}
+let modalOpen = false;
+function confirmBox(text, yesLabel = E.yes, noLabel = E.no) {
+  return new Promise(res => {
+    modalOpen = true;
+    $("modalText").textContent = text;
+    $("modalYes").textContent = yesLabel;
+    $("modalNo").textContent = noLabel;
+    $("modal").classList.add("show");
+    const done = v => { $("modal").classList.remove("show"); modalOpen = false;
+      $("modalYes").onclick = $("modalNo").onclick = null; res(v); };
+    $("modalYes").onclick = () => done(true);
+    $("modalNo").onclick = () => done(false);
+  });
+}
+const fmtDur = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+
+/* ---------- লগইন ---------- */
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("email").value.trim().toLowerCase();
+  $("loginErr").textContent = "";
+  $("loginBtn").disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, $("password").value);
+  } catch (err) {
+    const m = {
+      "auth/invalid-credential": E.invCred,
+      "auth/wrong-password": E.invCred,
+      "auth/network-request-failed": E.netErr,
+      "auth/too-many-requests": E.manyReq,
+      "auth/unauthorized-domain": E.unauthDom
+    };
+    $("loginErr").textContent = m[err.code] || (E.loginFail + err.code);
+  }
+  $("loginBtn").disabled = false;
+});
+
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    me = null; unlocked = false; stopChat(); stopCalls(); stopPresence();
+    if (inToolbox) show("login"); else show("notepad");
+    return;
+  }
+  me = user;
+  startRingListener();
+  startPresence();
+  if (!inToolbox) { show("notepad"); return; }
+  if (unlocked) enterChat(); else startPin();
+});
+
+async function doLogout() {
+  [PIN_KEY, PIN_MODE_KEY, PIN_OFFSET_KEY, BIO_KEY].forEach(k => localStorage.removeItem(k));
+  resetLock();
+  unlocked = false;
+  if (me) {
+    try { await setDoc(doc(db, "users", me.uid), { online: false, typingAt: null, lastActive: serverTimestamp() }, { merge: true }); }
+    catch (e) {}
+  }
+  await signOut(auth);
+}
+
+$("logoutBtn").onclick = () => {
+  if (me) {
+    setTyping(false);
+    setDoc(doc(db, "users", me.uid), { online: false, typingAt: null, lastActive: serverTimestamp() }, { merge: true }).catch(() => {});
+  }
+  returnToNotepad();
+};
+$("vrExit").onclick = () => $("logoutBtn").click();
+$("forgot").onclick = async () => {
+  if (await confirmBox(E.logoutMsg, E.logoutBtn)) doLogout();
+};
+
+/* ---------- ভুল-PIN লকআউট ---------- */
+const numLS = k => Number(localStorage.getItem(k) || 0);
+const lockRemaining = () => Math.max(0, numLS(LOCK_UNTIL_KEY) - Date.now());
+function registerWrong() {
+  let level = numLS(LOCK_LEVEL_KEY), cnt = numLS(LOCK_CNT_KEY), mins = 0;
+  if (level === 0) { cnt++; if (cnt >= 2) { mins = 10; level = 1; cnt = 0; } }
+  else { mins = level === 1 ? 30 : 60; level = Math.min(level + 1, 3); }
+  localStorage.setItem(LOCK_CNT_KEY, String(cnt));
+  localStorage.setItem(LOCK_LEVEL_KEY, String(level));
+  if (mins) localStorage.setItem(LOCK_UNTIL_KEY, String(Date.now() + mins * 60000));
+  return mins;
+}
+function resetLock() { [LOCK_UNTIL_KEY, LOCK_LEVEL_KEY, LOCK_CNT_KEY].forEach(k => localStorage.removeItem(k)); }
+const fmtMs = ms => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+
+/* ---------- ফিঙ্গারপ্রিন্ট (WebAuthn) ---------- */
+function bioSupported() {
+  return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && window.isSecureContext);
+}
+let bioBusy = false;
+async function bioCheck() {
+  const hexId = localStorage.getItem(BIO_KEY);
+  if (!hexId || !bioSupported() || bioBusy) return false;
+  bioBusy = true;
+  try {
+    const rawId = new Uint8Array(hexId.match(/.{1,2}/g).map(h => parseInt(h, 16)));
+    const a = await navigator.credentials.get({
+      publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(16)),
+        rpId: location.hostname,
+        allowCredentials: [{ type: "public-key", id: rawId, transports: ["internal"] }],
+        userVerification: "required",
+        timeout: 60000
+      }
+    });
+    return !!a;
+  } catch (e) { return false; }
+  finally { bioBusy = false; }
+}
+async function bioEnroll() {
+  if (!bioSupported() || !me || bioBusy) return false;
+  bioBusy = true;
+  try {
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(16)),
+        rp: { name: "My Notes", id: location.hostname },
+        user: { id: new TextEncoder().encode(me.uid).slice(0, 64), name: me.email || "user", displayName: "User" },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
+        timeout: 60000
+      }
+    });
+    if (cred) {
+      localStorage.setItem(BIO_KEY, [...new Uint8Array(cred.rawId)].map(b => b.toString(16).padStart(2, "0")).join(""));
+      return true;
+    }
+    return false;
+  } catch (e) { return false; }
+  finally { bioBusy = false; }
+}
+
+/* ---------- ডায়নামিক PIN সিস্টেম ---------- */
+let pinBuf = "", pinFirst = null, authStep = "pin", bioPassed = false, lockTicker = null, oldTicker = null;
+
+async function hashPin(p) {
+  const data = new TextEncoder().encode("couple_chat_v1:" + me.uid + ":" + p);
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function timePin(minus) {
+  const d = new Date();
+  let t = (d.getHours() * 60 + d.getMinutes() - minus) % 1440;
+  if (t < 0) t += 1440;
+  return String(Math.floor(t / 60)).padStart(2, "0") + String(t % 60).padStart(2, "0");
+}
+function dynamicMinus() {
+  return localStorage.getItem(PIN_MODE_KEY) === "offset" ? (Number(localStorage.getItem(PIN_OFFSET_KEY)) || 0) : 0;
+}
+async function verifyPin(entered) {
+  if (localStorage.getItem(PIN_MODE_KEY) === "custom")
+    return (await hashPin(entered)) === localStorage.getItem(PIN_KEY);
+  return entered === timePin(dynamicMinus());
+}
+function applyMode(mode, off) {
+  localStorage.setItem(PIN_MODE_KEY, mode);
+  if (mode === "offset") localStorage.setItem(PIN_OFFSET_KEY, String(off));
+  else localStorage.removeItem(PIN_OFFSET_KEY);
+  if (mode !== "custom") localStorage.removeItem(PIN_KEY);
+}
+function buildPad() {
+  const pad = $("pad"); pad.innerHTML = "";
+  const keys = ["1","2","3","4","5","6","7","8","9","","0","del"];
+  keys.forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button";
+    if (k === "") b.className = "ghost";
+    else if (k === "del") b.innerHTML = svgHtml("backspace", "ico");
+    else b.textContent = k;
+    if (k !== "") b.onclick = () => pressKey(k);
+    pad.appendChild(b);
+  });
+}
+function renderDots() {
+  [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i < pinBuf.length));
+}
+function setPinUi(step) {
+  authStep = step;
+  const showPad = step === "pin" || step === "setup";
+  $("dots").style.display = showPad ? "flex" : "none";
+  $("pad").style.display = showPad ? "grid" : "none";
+  const showBio = step === "bio" || step === "enroll";
+  $("bioBtn").style.display = showBio ? "inline-flex" : "none";
+  $("bioBtn").innerHTML = step === "enroll" ? E.bioEnrollBtn : E.bioVerifyBtn;
+  const msgs = { choose: "", bio: E.bioVerify, pin: E.enterPin, setup: E.setPin, enroll: E.bioEnroll, locked: "" };
+  $("pinMsg").textContent = msgs[step] || "";
+}
+function showUnsupported() {
+  $("pinMsg").textContent = E.bioUnsupported;
+  $("bioBtn").style.display = "none";
+  $("dots").style.display = "none"; $("pad").style.display = "none";
+}
+function showLocked() {
+  setPinUi("locked");
+  const tick = () => {
+    const r = lockRemaining();
+    if (r <= 0) { clearInterval(lockTicker); if ($("pin").classList.contains("active")) startPin(); return; }
+    $("pinMsg").textContent = E.lockedIn(fmtMs(r));
+  };
+  tick(); lockTicker = setInterval(tick, 1000);
+}
+function startPin() {
+  clearInterval(lockTicker);
+  pinBuf = ""; pinFirst = null; bioPassed = false; renderDots();
+  show("pin");
+  if (!localStorage.getItem(PIN_MODE_KEY)) {
+    localStorage.removeItem(BIO_KEY);
+    setPinUi("choose");
+    openPinChoose("first");
+    return;
+  }
+  if (lockRemaining() > 0) { showLocked(); return; }
+  if (localStorage.getItem(BIO_KEY)) runBioStep();
+  else setPinUi("pin");
+}
+function runBioStep() {
+  setPinUi("bio");
+  if (!bioSupported()) { showUnsupported(); return; }
+  setTimeout(() => {
+    if ($("pin").classList.contains("active") && authStep === "bio") doBioVerify();
+  }, 350);
+}
+async function doBioVerify() {
+  if (authStep !== "bio") return;
+  const ok = await bioCheck();
+  if (authStep !== "bio" || !$("pin").classList.contains("active")) return;
+  if (ok) { bioPassed = true; pinBuf = ""; renderDots(); setPinUi("pin"); }
+  else toast(E.bioFail);
+}
+function goEnroll() {
+  setPinUi("enroll");
+  if (!bioSupported()) { showUnsupported(); return; }
+  setTimeout(() => {
+    if ($("pin").classList.contains("active") && authStep === "enroll") doEnroll();
+  }, 350);
+}
+async function doEnroll() {
+  if (authStep !== "enroll") return;
+  if (!bioSupported()) { showUnsupported(); return; }
+  const ok = await bioEnroll();
+  if (authStep !== "enroll") return;
+  if (ok) { bioPassed = true; toast(E.bioDone); unlock(); }
+  else toast(E.bioFail);
+}
+$("bioBtn").onclick = () => { if (authStep === "enroll") doEnroll(); else doBioVerify(); };
+
+function afterPinOk() {
+  if (!localStorage.getItem(BIO_KEY)) goEnroll();
+  else if (bioPassed) unlock();
+  else startPin();
+}
+async function pressKey(k) {
+  if (authStep !== "pin" && authStep !== "setup") return;
+  if (authStep === "pin" && lockRemaining() > 0) { startPin(); return; }
+  if (k === "del") { pinBuf = pinBuf.slice(0, -1); renderDots(); return; }
+  if (pinBuf.length >= 4) return;
+  pinBuf += k; renderDots();
+  if (pinBuf.length < 4) return;
+
+  const entered = pinBuf;
+  if (authStep === "setup") {
+    if (pinFirst === null) {
+      pinFirst = entered; pinBuf = ""; setTimeout(renderDots, 120);
+      $("pinMsg").textContent = E.confirmPin;
+    } else if (pinFirst === entered) {
+      applyMode("custom");
+      localStorage.setItem(PIN_KEY, await hashPin(entered));
+      resetLock();
+      pinBuf = ""; renderDots();
+      goEnroll();
+    } else {
+      pinFirst = null; pinBuf = ""; setTimeout(renderDots, 120);
+      $("pinMsg").textContent = E.mismatchPin; shake();
+    }
+  } else {
+    if (await verifyPin(entered)) {
+      resetLock();
+      pinBuf = ""; renderDots();
+      afterPinOk();
+    } else {
+      pinBuf = ""; setTimeout(renderDots, 120); shake();
+      const mins = registerWrong();
+      if (mins) startPin();
+      else $("pinMsg").textContent = E.wrongPin1;
+    }
+  }
+}
+function shake() { const d = $("dots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake"); }
+function unlock() { clearInterval(lockTicker); unlocked = true; pinBuf = ""; enterChat(); renderIncoming(); }
+function lockNow() { returnToNotepad(); renderIncoming(); }
+buildPad();
+
+/* ---------- PIN ধরন বাছার পপআপ ---------- */
+let pmCtx = "first";
+function pmShow(id) {
+  ["pmOld", "pmMain", "pmCustomBox", "pmOffset"].forEach(s => $(s).style.display = s === id ? "block" : "none");
+}
+function openPinChoose(ctx) {
+  pmCtx = ctx;
+  pmShow("pmMain");
+  $("pinModeModal").classList.add("show");
+}
+function closePinChoose() {
+  clearInterval(oldTicker);
+  $("pinModeModal").classList.remove("show");
+}
+function finishChoose(mode, off) {
+  applyMode(mode, off);
+  const first = pmCtx === "first";
+  closePinChoose();
+  toast(mode === "phone" ? E.pmPhoneDone : mode === "offset" ? E.pmOwnDone(off) : E.pinChanged, 5000);
+  if (first) { resetLock(); pinBuf = ""; goEnroll(); }
+}
+
+$("pmCustom").onclick = () => {
+  if (pmCtx === "first") {
+    closePinChoose();
+    pinBuf = ""; pinFirst = null; renderDots();
+    setPinUi("setup");
+  } else {
+    pmShow("pmCustomBox");
+    $("pmNew1").value = ""; $("pmNew2").value = ""; $("pmCErr").textContent = "";
+  }
+};
+$("pmCSave").onclick = async () => {
+  const a = $("pmNew1").value.trim(), b = $("pmNew2").value.trim();
+  if (!/^\d{4}$/.test(a)) { $("pmCErr").textContent = E.pin4; return; }
+  if (a !== b) { $("pmCErr").textContent = E.mismatchPin; return; }
+  applyMode("custom");
+  localStorage.setItem(PIN_KEY, await hashPin(a));
+  closePinChoose();
+  toast(E.pinChanged, 4000);
+};
+$("pmCBack").onclick = () => pmShow("pmMain");
+$("pmPhone").onclick = () => finishChoose("phone");
+$("pmOwn").onclick = () => {
+  pmShow("pmOffset");
+  $("pmMinutes").value = ""; $("pmErr").textContent = ""; $("pmNow").textContent = "";
+};
+$("pmMinutes").addEventListener("input", () => {
+  const n = parseInt($("pmMinutes").value, 10);
+  $("pmErr").textContent = "";
+  $("pmNow").textContent = (n >= 1 && n <= 59) ? E.pmNow + timePin(n) : "";
+});
+$("pmSave").onclick = () => {
+  const n = parseInt($("pmMinutes").value, 10);
+  if (!(n >= 1 && n <= 59)) { $("pmErr").textContent = E.pmBad; return; }
+  finishChoose("offset", n);
+};
+$("pmBack").onclick = () => pmShow("pmMain");
+$("pmCancel").onclick = () => {
+  const first = pmCtx === "first";
+  closePinChoose();
+  if (first) returnToNotepad();
+};
+
+/* ---------- Reset PIN ---------- */
+function refreshOldLockUi() {
+  clearInterval(oldTicker);
+  const tick = () => {
+    const r = lockRemaining();
+    const locked = r > 0;
+    $("pmOldPin").disabled = locked;
+    $("pmOldOk").disabled = locked;
+    if (locked) $("pmOldErr").textContent = E.lockedIn(fmtMs(r));
+    else {
+      if ($("pmOldErr").textContent.startsWith("Locked")) $("pmOldErr").textContent = "";
+      clearInterval(oldTicker);
+    }
+  };
+  tick();
+  if (lockRemaining() > 0) oldTicker = setInterval(tick, 1000);
+}
+function openResetPin() {
+  closeSetModal();
+  pmCtx = "reset";
+  pmShow("pmOld");
+  $("pmOldPin").value = ""; $("pmOldErr").textContent = "";
+  $("pinModeModal").classList.add("show");
+  refreshOldLockUi();
+}
+$("pmOldOk").onclick = async () => {
+  if (lockRemaining() > 0) { refreshOldLockUi(); return; }
+  const v = $("pmOldPin").value.trim();
+  if (!/^\d{4}$/.test(v)) { $("pmOldErr").textContent = E.pin4; return; }
+  if (await verifyPin(v)) {
+    resetLock();
+    pmShow("pmMain");
+  } else {
+    $("pmOldPin").value = "";
+    const mins = registerWrong();
+    if (mins) refreshOldLockUi();
+    else $("pmOldErr").textContent = E.wrongPin1;
+  }
+};
+$("pmOldCancel").onclick = closePinChoose;
+
+/* ---------- চ্যাট সেটিংস ও অপশন ---------- */
+function openSetModal() {
+  $("setTitle").textContent = T("setTitle");
+  $("setLang").innerHTML = `${svgHtml("globe", "ico ico-sm")} ${T("setLang")}`;
+  $("setTheme").innerHTML = `${svgHtml("sun", "ico ico-sm")} ${T("setTheme")}`;
+  $("setReset").innerHTML = `${svgHtml("key", "ico ico-sm")} ${T("setReset")}`;
+  $("setClose").textContent = T("setClose");
+  $("setModal").classList.add("show");
+}
+function closeSetModal() { $("setModal").classList.remove("show"); }
+function closeOpt() { $("optModal").classList.remove("show"); }
+function showOptions(title, opts) {
+  $("optTitle").textContent = title;
+  const box = $("optList"); box.innerHTML = "";
+  opts.forEach(o => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "optBtn" + (o.sel ? " sel" : "");
+    b.innerHTML = `${o.icon ? svgHtml(o.icon, "ico ico-sm") : ""}<span>${(o.sel ? "✓ " : "") + o.label}</span>`;
+    b.onclick = () => { closeOpt(); o.fn(); };
+    box.appendChild(b);
+  });
+  $("optClose").textContent = T("setClose");
+  $("optModal").classList.add("show");
+}
+$("settingsBtn").onclick = openSetModal;
+$("setClose").onclick = closeSetModal;
+$("optClose").onclick = closeOpt;
+$("setModal").addEventListener("click", e => { if (e.target.id === "setModal") closeSetModal(); });
+$("optModal").addEventListener("click", e => { if (e.target.id === "optModal") closeOpt(); });
+$("setLang").onclick = () => {
+  closeSetModal();
+  showOptions(T("langTitle"), [
+    { label: "বাংলা (Bangla)", sel: lang === "bn", icon: "globe", fn: () => setChatLang("bn") },
+    { label: "English", sel: lang === "en", icon: "globe", fn: () => setChatLang("en") }
+  ]);
+};
+$("setTheme").onclick = () => {
+  closeSetModal();
+  showOptions(T("themeTitle"), [
+    { label: T("setLight"), sel: !isDark(), icon: "sun", fn: () => setTheme(false) },
+    { label: T("setDark"), sel: isDark(), icon: "moon", fn: () => setTheme(true) }
+  ]);
+};
+$("setReset").onclick = openResetPin;
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    hiddenAt = Date.now(); beat(false); setTyping(false); closeOverlays();
+  } else {
+    beat(true);
+    if (me && unlocked && !call && hiddenAt && Date.now() - hiddenAt > RELOCK_MS) lockNow();
+    hiddenAt = 0; markIncoming(); sweep();
+  }
+});
+window.addEventListener("pagehide", () => beat(false));
+
+/* ---------- অনলাইন অবস্থা ও টাইপিং ---------- */
+let hbTimer = null, presTimer = null, usersUnsub = null, partner = null;
+let lastTypingWrite = 0, typingStop = null;
+
+function beat(online) {
+  if (!me) return;
+  setDoc(doc(db, "users", me.uid),
+    { email: (me.email || "").toLowerCase(), online, lastActive: serverTimestamp() },
+    { merge: true }).catch(() => {});
+}
+function setTyping(on) {
+  if (!me) return;
+  if (!on && !lastTypingWrite) return;
+  lastTypingWrite = on ? Date.now() : 0;
+  setDoc(doc(db, "users", me.uid), { typingAt: on ? serverTimestamp() : null }, { merge: true }).catch(() => {});
+}
+function startPresence() {
+  if (hbTimer) return;
+  beat(document.visibilityState === "visible");
+  hbTimer = setInterval(() => { if (document.visibilityState === "visible") beat(true); }, HEARTBEAT_MS);
+  presTimer = setInterval(renderPresence, 1000);
+  usersUnsub = onSnapshot(collection(db, "users"), snap => {
+    partner = null;
+    snap.docs.forEach(d => {
+      if (d.id !== me.uid) partner = d.data({ serverTimestamps: "estimate" });
+    });
+    renderPresence();
+  }, () => {});
+}
+function stopPresence() {
+  clearInterval(hbTimer); hbTimer = null;
+  clearInterval(presTimer); presTimer = null;
+  if (usersUnsub) { usersUnsub(); usersUnsub = null; }
+  partner = null;
+}
+function renderPresence() {
+  const box = $("presence"), txt = $("pText");
+  if (!partner || !partner.lastActive) {
+    box.classList.remove("on", "typing"); txt.textContent = T("neverOnline"); return;
+  }
+  const ms = partner.lastActive.toMillis();
+  const on = partner.online === true && Date.now() - ms < ONLINE_WINDOW_MS;
+  const tAt = partner.typingAt && partner.typingAt.toMillis ? partner.typingAt.toMillis() : 0;
+  const typing = on && tAt && Date.now() - tAt < TYPING_MS;
+  box.classList.toggle("on", on);
+  box.classList.toggle("typing", !!typing);
+  if (typing) txt.textContent = T("typing");
+  else if (on) txt.textContent = T("online");
+  else {
+    const d = new Date(ms);
+    txt.textContent = T("lastSeen") + dayLabel(d) + " " + fmtTime(d);
+  }
+}
+
+/* ---------- মিডিয়া ---------- */
+const mediaCol = () => collection(db, "chats", CHAT_ID, "media");
+const mediaCache = new Map();
+const mediaLoading = new Set();
+const mediaEls = new Map();
+
+async function urlFromData(dataUrl) {
+  const blob = await (await fetch(dataUrl)).blob();
+  return URL.createObjectURL(blob);
+}
+async function saveMediaChunks(dataUrl) {
+  const mediaRef = doc(mediaCol());
+  const chunks = [];
+  for (let i = 0; i < dataUrl.length; i += CHUNK_CHARS) chunks.push(dataUrl.slice(i, i + CHUNK_CHARS));
+  try {
+    await setDoc(mediaRef, { ownerId: me.uid, total: chunks.length, createdAt: serverTimestamp() });
+    for (let i = 0; i < chunks.length; i++) {
+      await setDoc(doc(collection(mediaRef, "chunks"), String(i).padStart(3, "0")), { idx: i, data: chunks[i] });
+    }
+  } catch (e) { deleteMediaById(mediaRef.id); throw e; }
+  return mediaRef.id;
+}
+async function ensureMedia(mediaId) {
+  if (!mediaId || mediaCache.has(mediaId) || mediaLoading.has(mediaId)) return;
+  mediaLoading.add(mediaId);
+  try {
+    const cSnap = await getDocs(collection(mediaCol(), mediaId, "chunks"));
+    const full = cSnap.docs.map(d => d.data()).sort((a, b) => a.idx - b.idx).map(x => x.data).join("");
+    mediaCache.set(mediaId, full ? await urlFromData(full) : "");
+  } catch (e) {
+    errOnce("Media load failed", e);
+    setTimeout(() => mediaLoading.delete(mediaId), 8000);
+    return;
+  }
+  mediaLoading.delete(mediaId);
+  if (me && unlocked) render(false);
+}
+async function deleteMediaById(mediaId) {
+  if (!mediaId) return;
+  const u = mediaCache.get(mediaId);
+  if (u) { try { URL.revokeObjectURL(u); } catch (e) {} }
+  mediaCache.delete(mediaId);
+  try {
+    const mRef = doc(mediaCol(), mediaId);
+    const cSnap = await getDocs(collection(mRef, "chunks"));
+    const batch = writeBatch(db);
+    cSnap.docs.forEach(d => batch.delete(d.ref));
+    batch.delete(mRef);
+    await batch.commit();
+  } catch (e) { toast(T("mediaDelErr")); }
+}
+function placeholder(txt) {
+  const p = document.createElement("div"); p.className = "medPh"; p.textContent = txt; return p;
+}
+function mediaNode(msgId, m) {
+  const url = mediaCache.get(m.mediaId);
+  if (url === undefined) { ensureMedia(m.mediaId); return placeholder(T("mLoading")); }
+  if (url === "") return placeholder(T("mMissing"));
+  const hit = mediaEls.get(msgId);
+  if (hit && hit.url === url) return hit.el;
+  let el;
+  if (m.type === "image") {
+    el = document.createElement("img"); el.className = "mediaImg"; el.src = url;
+    el.onclick = () => openMediaViewer("image", url);
+  } else if (m.type === "video") {
+    el = document.createElement("div");
+    const vid = document.createElement("video"); vid.className = "mediaVid"; vid.src = url + "#t=0.1";
+    vid.controls = true; vid.playsInline = true; vid.preload = "metadata";
+    const obtn = document.createElement("button"); obtn.className = "openMediaBtn"; obtn.type = "button";
+    obtn.innerHTML = `${svgHtml("expand", "ico ico-sm")} <span>${T("openBig")}</span>`;
+    obtn.onclick = () => openMediaViewer("video", url);
+    el.append(vid, obtn);
+  } else {
+    el = document.createElement("audio"); el.className = "mediaAud"; el.src = url;
+    el.controls = true; el.preload = "metadata";
+  }
+  mediaEls.set(msgId, { url, el });
+  return el;
+}
+function openMediaViewer(type, url) {
+  if (!url) return;
+  $("mvImg").style.display = "none";
+  $("mvVid").style.display = "none";
+  $("mvVid").pause();
+  if (type === "image") { $("mvImg").src = url; $("mvImg").style.display = "block"; }
+  else { $("mvVid").src = url; $("mvVid").style.display = "block"; }
+  $("mediaViewer").classList.add("show");
+}
+$("mvClose").onclick = () => {
+  $("mvVid").pause(); $("mvVid").removeAttribute("src"); $("mvVid").load();
+  $("mvImg").removeAttribute("src");
+  $("mediaViewer").classList.remove("show");
+};
+
+let uploading = false;
+async function sendMedia(type, dataUrl, extra) {
+  if (!me) return;
+  if (uploading) { toast(T("upBusy")); return; }
+  uploading = true; toast(T("uploading"), 60000);
+  let id = null;
+  try {
+    id = await saveMediaChunks(dataUrl);
+    mediaCache.set(id, await urlFromData(dataUrl));
+    const payload = Object.assign({ type, mediaId: id, text: "", senderId: me.uid,
+      createdAt: serverTimestamp(), status: "sent", hiddenFor: [] }, extra || {});
+    if (replyTo) { payload.replyTo = replyTo; replyTo = null; showReplyBar(); }
+    await addDoc(col(), payload);
+    toast(T("sentOk"), 1500);
+    setTimeout(() => { $("list").scrollTop = $("list").scrollHeight; }, 80);
+  } catch (e) {
+    if (id) deleteMediaById(id);
+    toast("Send failed: " + (e.code || e.message) + ((e.code || "").includes("permission-denied") ? " — Rules Publish?" : ""), 6000);
+  }
+  uploading = false;
+}
+
+async function compressImage(file) {
+  const bmp = await createImageBitmap(file);
+  const maxDim = 1280;
+  let { width: w, height: h } = bmp;
+  if (w > maxDim || h > maxDim) {
+    const ratio = Math.min(maxDim / w, maxDim / h);
+    w = Math.round(w * ratio); h = Math.round(h * ratio);
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(bmp, 0, 0, w, h);
+  bmp.close();
+  let q = 0.72;
+  let dataUrl = canvas.toDataURL("image/jpeg", q);
+  while (dataUrl.length * 0.75 > 420000 && q > 0.35) {
+    q -= 0.1;
+    dataUrl = canvas.toDataURL("image/jpeg", q);
+  }
+  return dataUrl;
+}
+
+$("imgBtn").onclick = () => $("imgInput").click();
+$("imgInput").addEventListener("change", async () => {
+  const file = $("imgInput").files && $("imgInput").files[0];
+  $("imgInput").value = "";
+  if (!file || !me) return;
+  if (file.size > 12 * 1024 * 1024) { toast(T("imgBig")); return; }
+  toast(T("uploading"), 20000);
+  let dataUrl;
+  try { dataUrl = await compressImage(file); } catch (e) { toast(T("imgBig")); return; }
+  if (dataUrl.length * 0.75 > 700000) { toast(T("imgBig")); return; }
+  sendMedia("image", dataUrl);
+});
+
+const baseType = (t, fallback) => String(t || fallback).split(";")[0];
+function blobToDataUrl(blob) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const s = String(r.result);
+      res("data:" + baseType(blob.type, "application/octet-stream") + ";base64," + s.slice(s.lastIndexOf(",") + 1));
+    };
+    r.onerror = rej; r.readAsDataURL(blob);
+  });
+}
+
+/* ভয়েস নোট */
+let mr = null, recChunks = [], recSec = 0, recTicker = null, discardRec = false;
+
+$("micBtn").onclick = async () => {
+  if (mr || !me) return;
+  if (call) { toast(T("recInCall")); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+    toast(T("noCallSup")); return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = []; recSec = 0; discardRec = false;
+    const opts = { audioBitsPerSecond: 32000 };
+    if (MediaRecorder.isTypeSupported("audio/webm")) opts.mimeType = "audio/webm";
+    const rec = new MediaRecorder(stream, opts);
+    mr = rec;
+    rec.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+    rec.onstop = async () => {
+      stream.getTracks().forEach(tr => tr.stop());
+      clearInterval(recTicker); recTicker = null;
+      $("recBar").classList.remove("show");
+      mr = null;
+      if (discardRec || !recChunks.length || !me) return;
+      const blob = new Blob(recChunks, { type: baseType(rec.mimeType, "audio/webm") });
+      if (blob.size > 700000) { toast(T("audBig")); return; }
+      sendMedia("audio", await blobToDataUrl(blob), { duration: recSec });
+    };
+    rec.start(500);
+    $("recTimer").textContent = "00:00";
+    $("recBar").classList.add("show");
+    recTicker = setInterval(() => {
+      recSec++;
+      $("recTimer").textContent = fmtDur(recSec);
+      if (recSec >= MAX_VOICE_SEC) stopVoiceRec(false);
+    }, 1000);
+  } catch (e) { toast(T("permMedia")); }
+};
+function stopVoiceRec(discard) {
+  if (!mr) return;
+  discardRec = !!discard;
+  if (mr.state !== "inactive") mr.stop();
+}
+$("recSend").onclick = () => stopVoiceRec(false);
+$("recCancel").onclick = () => stopVoiceRec(true);
+
+/* ভিডিও রেকর্ডার */
+let vrStream = null, vrRec = null, vrChunks = [], vrSec = 0, vrTicker = null, vrBlob = null;
+
+$("vidRecBtn").onclick = async () => {
+  if (!me || vrStream) return;
+  if (call) { toast(T("recInCall")); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+    toast(T("noCallSup")); return;
+  }
+  try {
+    vrStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 360 }, height: { ideal: 270 } },
+      audio: true
+    });
+    vrBlob = null; vrSec = 0;
+    $("vidPreview").srcObject = vrStream;
+    $("vrStatus").textContent = "00:00 / 00:15";
+    $("vrStart").style.display = "inline-block";
+    $("vrStop").style.display = "none";
+    $("vrSend").style.display = "none";
+    $("vidRecModal").classList.add("show");
+  } catch (e) { toast(T("permMedia")); }
+};
+$("vrStart").onclick = () => {
+  if (!vrStream || vrRec) return;
+  vrChunks = []; vrSec = 0; vrBlob = null;
+  const o = { videoBitsPerSecond: 300000, audioBitsPerSecond: 32000 };
+  if (MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")) o.mimeType = "video/webm;codecs=vp8,opus";
+  else if (MediaRecorder.isTypeSupported("video/webm")) o.mimeType = "video/webm";
+  const rec = new MediaRecorder(vrStream, o);
+  vrRec = rec;
+  rec.ondataavailable = e => { if (e.data && e.data.size > 0) vrChunks.push(e.data); };
+  rec.onstop = () => {
+    clearInterval(vrTicker); vrTicker = null;
+    vrBlob = new Blob(vrChunks, { type: baseType(rec.mimeType, "video/webm") });
+    vrRec = null;
+    if (!$("vidRecModal").classList.contains("show")) return;
+    $("vrStop").style.display = "none";
+    $("vrStart").style.display = "inline-block";
+    if (vrBlob.size > 1100000) { toast(T("vidBig")); vrBlob = null; }
+    else if (vrBlob.size > 0) $("vrSend").style.display = "inline-block";
+  };
+  rec.start(400);
+  $("vrStart").style.display = "none";
+  $("vrStop").style.display = "inline-block";
+  $("vrSend").style.display = "none";
+  vrTicker = setInterval(() => {
+    vrSec++;
+    $("vrStatus").textContent = `${fmtDur(vrSec)} / 00:15`;
+    if (vrSec >= MAX_VIDEO_SEC && vrRec && vrRec.state !== "inactive") vrRec.stop();
+  }, 1000);
+};
+$("vrStop").onclick = () => { if (vrRec && vrRec.state !== "inactive") vrRec.stop(); };
+$("vrSend").onclick = async () => {
+  if (!vrBlob || !me) return;
+  const blob = vrBlob, dur = vrSec || 1;
+  closeVidRecModal();
+  sendMedia("video", await blobToDataUrl(blob), { duration: dur });
+};
+function closeVidRecModal() {
+  clearInterval(vrTicker); vrTicker = null;
+  $("vidRecModal").classList.remove("show");
+  if (vrRec && vrRec.state !== "inactive") { try { vrRec.stop(); } catch (e) {} }
+  if (vrStream) { vrStream.getTracks().forEach(tr => tr.stop()); vrStream = null; }
+  $("vidPreview").srcObject = null;
+}
+$("vrClose").onclick = () => { vrBlob = null; closeVidRecModal(); };
+
+/* ---------- চ্যাট ---------- */
+const col = () => collection(db, "chats", CHAT_ID, "messages");
+
+function enterChat() { show("chat"); applyLang(); startChat(); render(true); markIncoming(); renderPresence(); }
+
+function startChat() {
+  if (unsub) return;
+  const q = query(col(), orderBy("createdAt", "asc"), limitToLast(msgLimit));
+  unsub = onSnapshot(q, snap => { lastDocs = snap.docs; render(false); markIncoming(); sweep(); },
+    err => errOnce("Load failed", err));
+  startSettings();
+}
+function stopChat() {
+  if (unsub) { unsub(); unsub = null; }
+  stopSettings();
+  msgLimit = MSG_PAGE;
+  lastDocs = []; $("list").innerHTML = "";
+  mediaEls.clear(); mediaLoading.clear();
+  mediaCache.forEach(u => { if (u) { try { URL.revokeObjectURL(u); } catch (e) {} } });
+  mediaCache.clear();
+}
+function loadOlder() {
+  msgLimit += MSG_PAGE; keepAnchor = true;
+  if (unsub) { unsub(); unsub = null; }
+  startChat();
+}
+
+function markIncoming() {
+  if (!me) return;
+  const visible = unlocked && document.visibilityState === "visible";
+  lastDocs.forEach(d => {
+    const m = d.data();
+    if (m.senderId === me.uid) return;
+    if (visible && m.status !== "seen") {
+      updateDoc(d.ref, { status: "seen", seenAt: serverTimestamp() })
+        .catch(e => errOnce("Seen failed", e));
+    } else if (!visible && m.status === "sent") {
+      updateDoc(d.ref, { status: "delivered" }).catch(() => {});
+    }
+  });
+}
+
+/* ---------- স্বয়ংক্রিয় মোছা ---------- */
+const settingsRef = () => doc(db, "chats", CHAT_ID, "meta", "settings");
+let autoDelete = false, enabledAtMs = 0, settingsUnsub = null, sweepTimer = null;
+const deleting = new Set();
+const stamping = new Set();
+
+function startSettings() {
+  if (settingsUnsub) return;
+  settingsUnsub = onSnapshot(settingsRef(), s => {
+    const data = s.exists() ? s.data({ serverTimestamps: "estimate" }) : {};
+    autoDelete = !!data.autoDelete;
+    enabledAtMs = data.enabledAt ? data.enabledAt.toMillis() : (autoDelete ? Date.now() : 0);
+    if (autoDelete && !data.enabledAt) {
+      setDoc(settingsRef(), { enabledAt: serverTimestamp() }, { merge: true }).catch(() => {});
+    }
+    renderAd(); sweep();
+  }, e => errOnce("Settings failed", e));
+  if (!sweepTimer) sweepTimer = setInterval(sweep, 1000);
+}
+function stopSettings() {
+  if (settingsUnsub) { settingsUnsub(); settingsUnsub = null; }
+  clearInterval(sweepTimer); sweepTimer = null;
+  autoDelete = false; enabledAtMs = 0;
+}
+function renderAd() {
+  $("adBtn").textContent = autoDelete ? T("turnOff") : T("turnOn");
+  if (me && unlocked) render(false);
+}
+function eligible(m) { return autoDelete && m.seenAt && m.seenAt.toMillis() >= enabledAtMs; }
+const leftSec = seenMs => Math.max(0, Math.ceil((seenMs + AUTO_DELETE_MS - Date.now()) / 1000));
+
+function sweep() {
+  if (!me || !autoDelete) return;
+  const now = Date.now();
+  lastDocs.forEach(d => {
+    const m = d.data({ serverTimestamps: "estimate" });
+    if (m.senderId === me.uid && m.status === "seen" && !m.seenAt && !stamping.has(d.id)
+        && m.createdAt && m.createdAt.toMillis() >= enabledAtMs) {
+      stamping.add(d.id);
+      updateDoc(d.ref, { seenAt: serverTimestamp() })
+        .catch(e => { errOnce("seenAt failed", e); setTimeout(() => stamping.delete(d.id), 15000); });
+      return;
+    }
+    if (deleting.has(d.id)) return;
+    if (eligible(m) && now - m.seenAt.toMillis() >= AUTO_DELETE_MS) {
+      deleting.add(d.id);
+      const mid = m.mediaId;
+      deleteDoc(d.ref)
+        .then(async () => { if (mid) await deleteMediaById(mid); deleting.delete(d.id); })
+        .catch(e => { errOnce("Delete failed", e); setTimeout(() => deleting.delete(d.id), 15000); });
+    }
+  });
+  document.querySelectorAll(".cd").forEach(el => {
+    el.textContent = leftSec(Number(el.dataset.seen)) + "s";
+  });
+}
+$("adBtn").onclick = () => {
+  const next = !autoDelete;
+  const data = next ? { autoDelete: true, enabledAt: serverTimestamp() } : { autoDelete: false };
+  setDoc(settingsRef(), data, { merge: true })
+    .then(() => toast(next ? T("adOnToast") : T("adOffToast")))
+    .catch(e => errOnce("Toggle failed", e));
+};
+$("ver").onclick = () => {
+  const f = ms => ms ? new Date(ms).toLocaleTimeString() : "—";
+  const last = lastDocs.length ? lastDocs[lastDocs.length - 1].data({ serverTimestamps: "estimate" }) : null;
+  toast("v12 | Auto: " + (autoDelete ? "ON" : "OFF")
+    + " | Since: " + f(enabledAtMs)
+    + " | Last: " + (last ? (last.status || "sent") + ", seenAt=" + (last.seenAt ? f(last.seenAt.toMillis()) : "none") : "—")
+    + " | Now: " + f(Date.now()), 9000);
+};
+
+const fmtTime = d => d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+function dayLabel(d) {
+  const t = new Date(), y = new Date(); y.setDate(t.getDate() - 1);
+  if (d.toDateString() === t.toDateString()) return T("today");
+  if (d.toDateString() === y.toDateString()) return T("yesterday");
+  return d.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-US", { day: "numeric", month: "long", year: "numeric" });
+}
+
+/* ---------- মেসেজ দেখানো ---------- */
+function callText(m) {
+  const mineCall = m.senderId === me.uid;
+  const kind = m.callType === "video" ? T("videoCall") : T("voiceCall");
+  const dur = m.duration ? " · " + fmtDur(m.duration) : "";
+  switch (m.result) {
+    case "ended": return kind + dur;
+    case "missed": return mineCall ? kind + " · " + T("noAnswer") : T("missed") + " · " + kind;
+    case "cancelled": return mineCall ? kind + " · " + T("cancelledByMe") : T("missed") + " · " + kind;
+    case "declined": return mineCall ? kind + " · " + T("declined") : kind + " · " + T("declinedByMe");
+    default: return kind + " · " + T("failedConn");
+  }
+}
+function cdSpan(m) {
+  const w = document.createElement("span");
+  w.className = "cd num-tab"; w.dataset.seen = String(m.seenAt.toMillis());
+  w.textContent = leftSec(m.seenAt.toMillis()) + "s";
+  return w;
+}
+
+function render(forceBottom) {
+  if (!me) return;
+  const list = $("list");
+  const prevH = list.scrollHeight, prevTop = list.scrollTop;
+  const nearBottom = prevH - prevTop - list.clientHeight < 140;
+  const frag = document.createDocumentFragment();
+  let lastDay = "";
+
+  const visibleDocs = lastDocs.filter(d => {
+    const h = d.data().hiddenFor;
+    return !(Array.isArray(h) && h.includes(me.uid));
+  });
+
+  if (lastDocs.length >= msgLimit) {
+    const ob = document.createElement("button");
+    ob.className = "older";
+    ob.innerHTML = `${svgHtml("arrow-up", "ico ico-sm")} <span>${T("olderBtn")}</span>`;
+    ob.onclick = loadOlder;
+    frag.appendChild(ob);
+  }
+  if (!visibleDocs.length) {
+    const e = document.createElement("div"); e.className = "empty";
+    e.textContent = T("emptyChat"); frag.appendChild(e);
+  }
+
+  visibleDocs.forEach(d => {
+    const m = d.data({ serverTimestamps: "estimate" });
+    const when = m.createdAt ? m.createdAt.toDate() : new Date();
+    const key = when.toDateString();
+    if (key !== lastDay) {
+      lastDay = key;
+      const s = document.createElement("div"); s.className = "day"; s.textContent = dayLabel(when); frag.appendChild(s);
+    }
+
+    if (m.type === "call") {
+      const r = document.createElement("div"); r.className = "callLog"; r.dataset.mid = d.id;
+      const ic = document.createElement("span");
+      ic.innerHTML = svgHtml(m.callType === "video" ? "video" : "phone", "ico ico-sm");
+      const t = document.createElement("span"); t.textContent = callText(m);
+      const tm = document.createElement("small"); tm.className = "num-tab"; tm.textContent = fmtTime(when);
+      r.append(ic.firstChild, t, tm);
+      if (eligible(m)) r.appendChild(cdSpan(m));
+      frag.appendChild(r);
+      return;
+    }
+
+    const mine = m.senderId === me.uid;
+    const row = document.createElement("div"); row.className = "row" + (mine ? " me" : ""); row.dataset.mid = d.id;
+    const b = document.createElement("div"); b.className = "b";
+
+    if (m.replyTo) {
+      const q = document.createElement("div"); q.className = "q";
+      const who = document.createElement("b"); who.textContent = m.replyTo.from === me.uid ? T("you") : T("partner");
+      const sp = document.createElement("span"); sp.textContent = m.replyTo.text || "";
+      q.append(who, sp);
+      q.onclick = e => { e.stopPropagation(); jumpTo(m.replyTo.id); };
+      b.appendChild(q);
+    }
+
+    if ((m.type === "image" || m.type === "audio" || m.type === "video") && m.mediaId) {
+      b.appendChild(mediaNode(d.id, m));
+    }
+
+    if (m.text) {
+      const tx = document.createElement("div"); tx.className = "tx"; tx.textContent = m.text;
+      b.appendChild(tx);
+    }
+
+    const meta = document.createElement("div"); meta.className = "meta num-tab";
+    if (eligible(m)) meta.appendChild(cdSpan(m));
+    const time = document.createElement("span"); time.textContent = fmtTime(when); meta.appendChild(time);
+    if (mine) {
+      const t = document.createElement("span");
+      const st = m.status || "sent";
+      t.className = "tick" + (st === "seen" ? " seen" : "");
+      t.textContent = st === "sent" ? "✓" : "✓✓";
+      meta.appendChild(t);
+    }
+    b.appendChild(meta);
+
+    const vals = Object.values(m.reactions || {});
+    if (vals.length) {
+      const wrap = document.createElement("div"); wrap.className = "rxs";
+      const counts = {};
+      vals.forEach(e => counts[e] = (counts[e] || 0) + 1);
+      Object.entries(counts).forEach(([e, n]) => {
+        const s = document.createElement("span"); s.className = "rp"; s.textContent = e;
+        if (n > 1) { const sm = document.createElement("small"); sm.textContent = n; s.appendChild(sm); }
+        wrap.appendChild(s);
+      });
+      b.appendChild(wrap);
+    }
+
+    attachLongPress(b, d.id);
+    row.appendChild(b); frag.appendChild(row);
+  });
+
+  const ids = new Set(lastDocs.map(x => x.id));
+  [...mediaEls.keys()].forEach(k => { if (!ids.has(k)) mediaEls.delete(k); });
+
+  list.replaceChildren(frag);
+  if (keepAnchor) { keepAnchor = false; list.scrollTop = prevTop + (list.scrollHeight - prevH); }
+  else if (forceBottom || nearBottom) list.scrollTop = list.scrollHeight;
+}
+
+function jumpTo(id) {
+  const el = $("list").querySelector('[data-mid="' + id + '"]');
+  if (!el) { toast(T("noOrig")); return; }
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  el.classList.add("hl"); setTimeout(() => el.classList.remove("hl"), 1500);
+}
+
+/* ---------- মেসেজ মেনু ও ডিলিট অপশন ---------- */
+let sheetFor = null, replyTo = null;
+
+function attachLongPress(el, id) {
+  let timer;
+  el.addEventListener("touchstart", () => { timer = setTimeout(() => openSheet(id), 500); }, { passive: true });
+  ["touchend", "touchmove", "touchcancel"].forEach(ev =>
+    el.addEventListener(ev, () => clearTimeout(timer), { passive: true }));
+  el.addEventListener("contextmenu", e => { e.preventDefault(); openSheet(id); });
+}
+function openSheet(id) {
+  if (modalOpen || $("sheet").classList.contains("show")) return;
+  const d = lastDocs.find(x => x.id === id); if (!d) return;
+  const m = d.data();
+  sheetFor = { id, ref: d.ref, m };
+  const mineReact = (m.reactions || {})[me.uid];
+  const row = $("rxRow"); row.innerHTML = "";
+  REACTIONS.forEach(em => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = em; if (mineReact === em) b.className = "sel";
+    b.onclick = () => { closeSheet(); toggleReaction(d.ref, mineReact, em); };
+    row.appendChild(b);
+  });
+  $("sheet").classList.add("show");
+}
+function closeSheet() { $("sheet").classList.remove("show"); }
+$("sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeSheet(); });
+
+function closeDelSheet() { $("delSheet").classList.remove("show"); }
+$("delSheet").addEventListener("click", e => { if (e.target.id === "delSheet") closeDelSheet(); });
+$("delCancel").onclick = closeDelSheet;
+
+function toggleReaction(ref, current, em) {
+  const key = "reactions." + me.uid;
+  updateDoc(ref, current === em ? { [key]: deleteField() } : { [key]: em })
+    .catch(e => errOnce("Reaction failed", e));
+}
+$("shReply").onclick = () => {
+  if (!sheetFor) return;
+  const m = sheetFor.m;
+  const preview = m.text || (m.type === "image" ? "Photo" : m.type === "audio" ? "Voice" : m.type === "video" ? "Video" : "");
+  replyTo = { id: sheetFor.id, text: preview.slice(0, 80), from: m.senderId };
+  closeSheet(); showReplyBar(); $("msg").focus();
+};
+$("shDel").onclick = () => {
+  if (!sheetFor) return;
+  const isMine = sheetFor.m.senderId === me.uid;
+  closeSheet();
+  $("delBoth").style.display = isMine ? "block" : "none";
+  $("delSheet").classList.add("show");
+};
+$("delMe").onclick = () => {
+  const s = sheetFor; closeDelSheet();
+  if (!s) return;
+  updateDoc(s.ref, { hiddenFor: arrayUnion(me.uid) }).catch(e => errOnce("Delete for me failed", e));
+};
+$("delBoth").onclick = () => {
+  const s = sheetFor; closeDelSheet();
+  if (!s || s.m.senderId !== me.uid) return;
+  const mid = s.m.mediaId;
+  deleteDoc(s.ref)
+    .then(async () => { if (mid) await deleteMediaById(mid); })
+    .catch(e => errOnce("Delete failed", e));
+};
+
+function showReplyBar() {
+  const bar = $("replyBar");
+  if (!replyTo) { bar.classList.remove("show"); return; }
+  $("rbWho").textContent = replyTo.from === me.uid ? T("you") : T("partner");
+  $("rbText").textContent = replyTo.text;
+  bar.classList.add("show");
+  $("list").scrollTop = $("list").scrollHeight;
+}
+$("rbClose").onclick = () => { replyTo = null; showReplyBar(); };
+
+/* ---------- সব মেসেজ মোছা ---------- */
+let clearing = false;
+async function clearAll() {
+  if (clearing || !me) return;
+  clearing = true;
+  try {
+    while (true) {
+      const snap = await getDocs(query(col(), limit(400)));
+      if (snap.empty) break;
+      for (const d of snap.docs) {
+        const mid = d.data().mediaId;
+        if (mid) await deleteMediaById(mid);
+      }
+      const batch = writeBatch(db);
+      snap.docs.forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    }
+    mediaEls.clear();
+    toast(T("allCleared"));
+  } catch (e) {
+    errOnce("Clear failed", e);
+  }
+  clearing = false;
+}
+$("clearBtn").onclick = clearAll;
+
+/* ---------- মেসেজ পাঠানো ---------- */
+const msg = $("msg");
+function grow() { msg.style.height = "auto"; msg.style.height = Math.min(msg.scrollHeight, 120) + "px"; }
+msg.addEventListener("input", () => {
+  grow();
+  if (msg.value.trim()) {
+    const now = Date.now();
+    if (now - lastTypingWrite > 2500) setTyping(true);
+    clearTimeout(typingStop);
+    typingStop = setTimeout(() => setTyping(false), 4000);
+  } else {
+    clearTimeout(typingStop); setTyping(false);
+  }
+});
+msg.addEventListener("blur", () => { clearTimeout(typingStop); setTyping(false); });
+
+function send() {
+  const text = msg.value.trim();
+  if (!text || !me) return;
+  msg.value = ""; grow(); msg.focus();
+  clearTimeout(typingStop); setTyping(false);
+  const payload = { type: "text", text, senderId: me.uid, createdAt: serverTimestamp(), status: "sent", hiddenFor: [] };
+  if (replyTo) { payload.replyTo = replyTo; replyTo = null; showReplyBar(); }
+  addDoc(col(), payload).catch(e => errOnce("Send failed", e));
+  setTimeout(() => { $("list").scrollTop = $("list").scrollHeight; }, 50);
+}
+$("sendBtn").onclick = send;
+$("sendBtn").addEventListener("mousedown", e => e.preventDefault());
+
+if (window.visualViewport) {
+  visualViewport.addEventListener("resize", () => {
+    $("chat").style.height = visualViewport.height + "px";
+    $("list").scrollTop = $("list").scrollHeight;
+  });
+}
+
+/* ---------- ভয়েস / ভিডিও কল (WebRTC) ---------- */
+const callsCol = () => collection(db, "chats", CHAT_ID, "calls");
+let call = null, incoming = null, ringUnsub = null, busy = false;
+
+async function getIceServers() {
+  try {
+    const s = await getDoc(doc(db, "config", "ice"));
+    if (s.exists()) {
+      const arr = JSON.parse(s.data().json);
+      if (Array.isArray(arr) && arr.length) return arr;
+    }
+  } catch (e) {}
+  return [{ urls: "stun:stun.l.google.com:19302" }];
+}
+function getMedia(type) {
+  return navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true },
+    video: type === "video" ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false
+  });
+}
+let ringTimer = null, actx = null;
+function startRing() {
+  if (ringTimer) return;
+  const beep = () => {
+    try {
+      if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.value = 440; g.gain.value = 0.15;
+      o.connect(g); g.connect(actx.destination);
+      o.start(); o.stop(actx.currentTime + 0.35);
+    } catch (e) {}
+  };
+  beep(); ringTimer = setInterval(beep, 1800);
+}
+function stopRing() { clearInterval(ringTimer); ringTimer = null; }
+
+function startRingListener() {
+  if (ringUnsub) return;
+  const q = query(callsCol(), where("status", "==", "ringing"));
+  ringUnsub = onSnapshot(q, snap => {
+    incoming = null;
+    snap.docs.forEach(d => {
+      const m = d.data({ serverTimestamps: "estimate" });
+      const age = Date.now() - (m.createdAt ? m.createdAt.toMillis() : Date.now());
+      if (m.from === me.uid) {
+        if (age > 90000 && !(call && call.ref.id === d.id)) updateDoc(d.ref, { status: "ended" }).catch(() => {});
+        return;
+      }
+      if (age < 90000 && !call) incoming = { ref: d.ref, id: d.id, type: m.type, offer: m.offer };
+    });
+    renderIncoming();
+  }, () => {});
+}
+function stopCalls() {
+  endCall(false);
+  if (ringUnsub) { ringUnsub(); ringUnsub = null; }
+  incoming = null; renderIncoming();
+}
+function renderIncoming() {
+  const showIt = !!(incoming && unlocked && !call);
+  $("incoming").classList.toggle("show", showIt);
+  $("incType").textContent = incoming ? (incoming.type === "video" ? T("inVideo") : T("inVoice")) : "";
+  if (showIt) startRing(); else stopRing();
+}
+function setCallStatus(t) {
+  $("callStatus").textContent = t;
+  $("miniTime").textContent = t || "";
+}
+
+let histDepth = 0;
+function pushCallState() { try { history.pushState({ ccCall: 1 }, ""); histDepth++; } catch (e) {} }
+function unwindHistory() {
+  if (histDepth > 0) { const n = histDepth; histDepth = 0; try { history.go(-n); } catch (e) {} }
+}
+function setMini(on) {
+  if (!call) return;
+  call.mini = on;
+  const el = $("call");
+  el.classList.toggle("mini", on);
+  if (!on) el.style.left = el.style.top = el.style.right = el.style.bottom = "";
+}
+window.addEventListener("popstate", () => {
+  if (!call) return;
+  if (histDepth > 0) histDepth--;
+  if (!call.mini) setMini(true);
+  pushCallState();
+});
+$("minBtn").onclick = () => setMini(true);
+$("callExit").onclick = () => $("logoutBtn").click();
+
+(function () {
+  const el = $("call");
+  let down = false, moving = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  el.addEventListener("pointerdown", e => {
+    if (!call || !call.mini || e.target.closest("#miniHang")) return;
+    down = true; moving = false; sx = e.clientX; sy = e.clientY;
+    const r = el.getBoundingClientRect(); ox = r.left; oy = r.top;
+    try { el.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  el.addEventListener("pointermove", e => {
+    if (!down) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moving && Math.hypot(dx, dy) < 8) return;
+    moving = true;
+    const x = Math.min(Math.max(0, ox + dx), window.innerWidth - el.offsetWidth);
+    const y = Math.min(Math.max(0, oy + dy), window.innerHeight - el.offsetHeight);
+    el.style.left = x + "px"; el.style.top = y + "px";
+    el.style.right = "auto"; el.style.bottom = "auto";
+  });
+  el.addEventListener("pointerup", () => {
+    if (!down) return; down = false; if (!moving) setMini(false);
+  });
+  el.addEventListener("pointercancel", () => { down = false; });
+})();
+
+async function openCallUI(type, status) {
+  $("call").classList.toggle("vid", type === "video");
+  $("call").classList.remove("mini");
+  $("call").classList.add("show");
+  $("muteBtn").classList.remove("off"); $("muteBtn").innerHTML = svgHtml("mic", "ico ico-lg");
+  $("camBtn").classList.remove("off"); $("camBtn").innerHTML = svgHtml("video", "ico ico-lg");
+  setCallStatus(status);
+  pushCallState();
+  if (type === "video" && call) {
+    $("localV").srcObject = new MediaStream(call.stream.getVideoTracks());
+    $("localV").play().catch(() => {});
+  }
+  try { if (navigator.wakeLock && call) call.wake = await navigator.wakeLock.request("screen"); } catch (e) {}
+}
+async function applyRemote(c, desc) {
+  await c.pc.setRemoteDescription(new RTCSessionDescription(desc));
+  c.remoteSet = true;
+  clearTimeout(c.ringTimeout);
+  c.pending.splice(0).forEach(x => c.pc.addIceCandidate(new RTCIceCandidate(x)).catch(() => {}));
+}
+async function setupPeer(callRef, type, stream, role) {
+  const pc = new RTCPeerConnection({ iceServers: await getIceServers() });
+  const c = { ref: callRef, pc, stream, type, role, unsubs: [], pending: [],
+              remoteSet: false, gotAnswer: false, docSeen: false, mini: false, logged: false, result: null,
+              timer: null, ringTimeout: null, startedAt: 0, wake: null };
+  call = c;
+  stream.getTracks().forEach(tr => pc.addTrack(tr, stream));
+  pc.ontrack = e => { $("remoteV").srcObject = e.streams[0]; $("remoteV").play().catch(() => {}); };
+  pc.onicecandidate = e => {
+    if (e.candidate) addDoc(collection(callRef, "candidates"), { from: me.uid, c: e.candidate.toJSON() }).catch(() => {});
+  };
+  pc.onconnectionstatechange = () => {
+    if (call !== c) return;
+    const s = pc.connectionState;
+    if (s === "connected") { c.startedAt = Date.now(); startTimer(c); }
+    else if (s === "disconnected") setCallStatus(T("weakConn"));
+    else if (s === "failed") { toast(T("turnHint")); c.result = "failed"; endCall(true); }
+  };
+  c.unsubs.push(onSnapshot(collection(callRef, "candidates"), snap => {
+    snap.docChanges().forEach(ch => {
+      if (ch.type !== "added") return;
+      const d = ch.doc.data();
+      if (d.from === me.uid) return;
+      if (c.remoteSet) pc.addIceCandidate(new RTCIceCandidate(d.c)).catch(() => {});
+      else c.pending.push(d.c);
+    });
+  }));
+  c.unsubs.push(onSnapshot(callRef, snap => {
+    if (!snap.exists()) { if (c.docSeen) endCall(false); return; }
+    c.docSeen = true;
+    const m = snap.data();
+    if (m.status === "declined") { toast(T("callDeclined")); c.result = "declined"; endCall(false); }
+    else if (m.status === "ended" || m.status === "missed") {
+      toast(T("callEnded"));
+      if (m.status === "missed") c.result = "missed";
+      endCall(false);
+    } else if (c.role === "caller" && m.answer && !c.gotAnswer) {
+      c.gotAnswer = true;
+      setCallStatus(T("connecting"));
+      applyRemote(c, m.answer).catch(() => {});
+    }
+  }));
+  return c;
+}
+function startTimer(c) {
+  clearInterval(c.timer);
+  const tick = () => setCallStatus(fmtDur(Math.floor((Date.now() - c.startedAt) / 1000)));
+  tick(); c.timer = setInterval(tick, 1000);
+}
+async function startCall(type) {
+  if (call || busy || !me) return;
+  if (mr || vrStream) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(T("noCallSup")); return; }
+  busy = true;
+  let stream = null;
+  try {
+    try { stream = await getMedia(type); }
+    catch (e) { toast(T("permMedia")); return; }
+    const ref = doc(callsCol());
+    const c = await setupPeer(ref, type, stream, "caller");
+    openCallUI(type, T("calling"));
+    const offer = await c.pc.createOffer();
+    await c.pc.setLocalDescription(offer);
+    await setDoc(ref, { from: me.uid, type, status: "ringing", createdAt: serverTimestamp(),
+                        offer: { type: offer.type, sdp: offer.sdp } });
+    c.ringTimeout = setTimeout(() => {
+      if (call === c && !c.remoteSet) {
+        toast(T("noAnswer")); c.result = "missed";
+        updateDoc(ref, { status: "missed" }).catch(() => {});
+        endCall(false);
+      }
+    }, 45000);
+  } catch (e) {
+    toast(T("failedConn"));
+    if (call) { call.result = "failed"; endCall(false); }
+    else if (stream) stream.getTracks().forEach(tr => tr.stop());
+  } finally { busy = false; }
+}
+async function acceptCall() {
+  if (!incoming || call || busy) return;
+  const inc = incoming; incoming = null;
+  renderIncoming();
+  busy = true;
+  let stream = null;
+  try {
+    try { stream = await getMedia(inc.type); }
+    catch (e) {
+      toast(T("permMedia"));
+      updateDoc(inc.ref, { status: "declined" }).catch(() => {});
+      return;
+    }
+    const c = await setupPeer(inc.ref, inc.type, stream, "callee");
+    openCallUI(inc.type, T("connecting"));
+    await applyRemote(c, inc.offer);
+    const ans = await c.pc.createAnswer();
+    await c.pc.setLocalDescription(ans);
+    await updateDoc(inc.ref, { status: "accepted", answer: { type: ans.type, sdp: ans.sdp } });
+  } catch (e) {
+    toast(T("failedConn"));
+    if (call) { call.result = "failed"; endCall(false); }
+    else if (stream) stream.getTracks().forEach(tr => tr.stop());
+  } finally { busy = false; }
+}
+async function declineCall() {
+  if (!incoming) return;
+  const inc = incoming; incoming = null;
+  renderIncoming();
+  try { await updateDoc(inc.ref, { status: "declined" }); } catch (e) {}
+  if (me) {
+    addDoc(col(), { type: "call", callType: inc.type, result: "declined", senderId: inc.ref.id ? me.uid : me.uid,
+      createdAt: serverTimestamp(), status: "sent", hiddenFor: [] }).catch(() => {});
+  }
+}
+function endCall(notifyRemote) {
+  const c = call;
+  if (!c) {
+    $("call").classList.remove("show", "vid", "mini");
+    return;
+  }
+  call = null;
+  clearTimeout(c.ringTimeout);
+  clearInterval(c.timer);
+  c.unsubs.forEach(u => { try { u(); } catch (e) {} });
+  if (c.wake) { try { c.wake.release(); } catch (e) {} }
+  if (c.stream) c.stream.getTracks().forEach(tr => { try { tr.stop(); } catch (e) {} });
+  try { c.pc.close(); } catch (e) {}
+  $("remoteV").srcObject = null;
+  $("localV").srcObject = null;
+  $("call").classList.remove("show", "vid", "mini");
+  unwindHistory();
+  if (notifyRemote && c.ref) {
+    const nextStatus = c.startedAt ? "ended" : (c.role === "caller" ? "missed" : "declined");
+    updateDoc(c.ref, { status: nextStatus }).catch(() => {});
+  }
+  if (!c.logged && me) {
+    c.logged = true;
+    const dur = c.startedAt ? Math.max(1, Math.round((Date.now() - c.startedAt) / 1000)) : 0;
+    const res = c.result || (c.startedAt ? "ended" : (c.role === "caller" ? "cancelled" : "declined"));
+    addDoc(col(), { type: "call", callType: c.type, result: res, duration: dur, senderId: me.uid,
+      createdAt: serverTimestamp(), status: "sent", hiddenFor: [] }).catch(() => {});
+  }
+  renderIncoming();
+}
+
+$("callV").onclick = () => startCall("audio");
+$("callVid").onclick = () => startCall("video");
+$("acceptBtn").onclick = acceptCall;
+$("declineBtn").onclick = declineCall;
+$("hangBtn").onclick = () => endCall(true);
+$("miniHang").onclick = e => { e.stopPropagation(); endCall(true); };
+$("muteBtn").onclick = () => {
+  if (!call || !call.stream) return;
+  const tracks = call.stream.getAudioTracks();
+  if (!tracks.length) return;
+  const nextMuted = tracks[0].enabled;
+  tracks.forEach(tr => { tr.enabled = !nextMuted; });
+  $("muteBtn").classList.toggle("off", nextMuted);
+  $("muteBtn").innerHTML = svgHtml(nextMuted ? "mic-off" : "mic", "ico ico-lg");
+};
+$("camBtn").onclick = () => {
+  if (!call || !call.stream) return;
+  const tracks = call.stream.getVideoTracks();
+  if (!tracks.length) return;
+  const nextOff = tracks[0].enabled;
+  tracks.forEach(tr => { tr.enabled = !nextOff; });
+  $("camBtn").classList.toggle("off", nextOff);
+  $("camBtn").innerHTML = svgHtml(nextOff ? "video-off" : "video", "ico ico-lg");
+};
+</script>
+</body>
+</html>
