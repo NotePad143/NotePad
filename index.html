@@ -697,7 +697,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
     <button id="switchPartnerBtn" class="gDropItem" type="button"></button>
     <div id="adPartnerStatus" class="gDropStatus"><span class="dotSt"></span><span id="adPartnerText"></span></div>
     <button id="adBtn" class="gDropItem" type="button"></button>
-    <div id="ver" class="gDropMeta num-tab">v15</div>
+    <div id="ver" class="gDropMeta num-tab">v16</div>
   </div>
 
   <!-- Upgrade পপআপ মেনু (Voice Call / Video Call) -->
@@ -821,7 +821,7 @@ const firebaseConfig = {
   appId: "1:11929888817:web:0f85f3bd939ef4d00a0d10"
 };
 const CHAT_ID = "couple_chat";
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_KEY_LS = "cc_gemini_api_key";
 const OFFLINE_LOGOUT_MS = 30000;
 const AUTO_DELETE_MS = 30000;
@@ -2522,7 +2522,7 @@ $("adBtn").onclick = () => {
 $("ver").onclick = () => {
   const f = ms => ms ? new Date(ms).toLocaleTimeString() : "—";
   const last = lastDocs.length ? lastDocs[lastDocs.length - 1].data({ serverTimestamps: "estimate" }) : null;
-  toast("v15 | Mode: " + activeModeTab + " | Auto: " + (autoDelete ? "ON" : "OFF")
+  toast("v16 | Mode: " + activeModeTab + " | Auto: " + (autoDelete ? "ON" : "OFF")
     + " | Last: " + (last ? (last.status || "sent") : "—")
     + " | Now: " + f(Date.now()), 9000);
 };
@@ -2544,7 +2544,7 @@ function callText(m) {
     case "ended": return kind + dur;
     case "missed": return mineCall ? kind + " · " + T("noAnswer") : T("missed") + " · " + kind;
     case "cancelled": return mineCall ? kind + " · " + T("cancelledByMe") : T("missed") + " · " + kind;
-    case "declined": return mineCall ? kind + " · " + T("declined") : kind + " · " + T("declinedByMe");
+    case "declined": return mineCall ? kind + " · " + T("declined") : T("declinedByMe");
     default: return kind + " · " + T("failedConn");
   }
 }
