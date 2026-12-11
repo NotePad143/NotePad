@@ -107,7 +107,7 @@ button{font:inherit;cursor:pointer}
 .langOpt{border:1px solid var(--itemBorder);background:var(--item);color:var(--txt);border-radius:10px;padding:12px;font-size:15px;text-align:left}
 .langOpt.sel{border-color:var(--accent);font-weight:700}
 
-/* প্রো প্ল্যান পেজ (ডিকয় আপগ্রেড স্ক্রিন) */
+/* প্রো প্ল্যান পেজ */
 #plan{background:#121212;color:#f5f5f5;overflow-y:auto;padding:16px 20px;
   padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .planTop{display:flex;align-items:center}
@@ -143,7 +143,7 @@ button{font:inherit;cursor:pointer}
 .planChk{color:#a3a3a3;font-weight:600;flex:none}
 .planFoot{font-size:13.5px;color:#a3a3a3;text-decoration:underline;display:inline-block}
 
-/* লগইন (দ্বিতীয় স্ক্রিনশট: Google Play পেমেন্ট ডিকয় স্টাইল) */
+/* লগইন (Google Play পেমেন্ট ডিকয় স্টাইল + Email/Password ঘর) */
 #login{
   justify-content:flex-start;overflow-y:auto;padding:18px 20px;
   padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom));
@@ -357,6 +357,10 @@ html[data-theme="dark"] .cd{color:#f87171}
 .gMoreBtn{margin-top:18px;border:0;background:none;color:var(--g-more-txt);padding:4px 0;font-size:14.5px;
   display:inline-flex;align-items:center;gap:8px;align-self:flex-start}
 .gMoreBtn:active{opacity:.75}
+.gEmptyModeRow{display:flex;align-items:center;gap:14px;margin-top:22px}
+.gModePill{border:0;background:none;color:var(--g-muted);font-size:14.5px;font-weight:500;padding:8px 16px;border-radius:999px;line-height:1.1}
+.gModePill.active{background:var(--g-pill-active-bg);color:var(--g-pill-active-txt);border:1px solid var(--g-pill-active-line)}
+.gModePill:active{opacity:.8}
 
 #replyBar{display:none;align-items:center;gap:8px;padding:7px 14px;background:var(--g-reply-bg);border-top:1px solid var(--g-reply-line)}
 #replyBar.show{display:flex}
@@ -371,14 +375,8 @@ html[data-theme="dark"] .cd{color:#f87171}
 #recSend{border:0;border-radius:16px;padding:6px 14px;background:#3755c8;color:#fff;font-size:13px;font-weight:600}
 #recCancel{border:0;border-radius:16px;padding:6px 14px;background:var(--g-pill-active-bg);color:var(--g-txt);font-size:13px;font-weight:500}
 
-/* Chat / Task পিল রো ও নিচের পিল ইনপুট বার */
-.gModeRow{display:flex;align-items:center;gap:22px;padding:4px 20px 8px;background:transparent}
-#chat.typing-active .gModeRow,#chat.typing-active #modeRow{display:none !important}
-.gModePill{border:0;background:none;color:var(--g-muted);font-size:14.5px;font-weight:500;padding:8px 16px;border-radius:999px;line-height:1.1}
-.gModePill.active{background:var(--g-pill-active-bg);color:var(--g-pill-active-txt);border:1px solid var(--g-pill-active-line)}
-.gModePill:active{opacity:.8}
-
-.bar{display:flex;align-items:center;gap:8px;padding:4px 12px 10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:transparent}
+/* নিচের পিল ইনপুট বার */
+.bar{display:flex;align-items:center;gap:8px;padding:6px 12px 10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:transparent}
 .gInputPill{flex:1;min-height:54px;border-radius:27px;background:var(--g-pill-bg);border:1px solid var(--g-pill-line);
   display:flex;align-items:center;gap:6px;padding:5px 6px 5px 12px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
@@ -564,7 +562,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   </div>
 </section>
 
-<!-- লগইন (দ্বিতীয় স্ক্রিনশট: Google Play পেমেন্ট স্ক্রিনের আদলে + Email/Password ঘর) -->
+<!-- লগইন (Google Play পেমেন্ট স্ক্রিনের আদলে + Email/Password ঘর) -->
 <section id="login" class="screen">
   <div class="playTopRow">
     <div class="playBrand">Google Play</div>
@@ -702,11 +700,6 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
     <button id="recCancel" type="button"></button>
   </div>
 
-  <div class="gModeRow" id="modeRow">
-    <button type="button" class="gModePill active" id="modeChatPill">Chat</button>
-    <button type="button" class="gModePill" id="modeTaskPill">Task</button>
-  </div>
-
   <div class="bar">
     <input type="file" id="imgInput" accept="image/*" hidden>
     <div class="gInputPill">
@@ -808,7 +801,7 @@ const firebaseConfig = {
   appId: "1:11929888817:web:0f85f3bd939ef4d00a0d10"
 };
 const CHAT_ID = "couple_chat";
-const RELOCK_MS = 30000;
+const OFFLINE_LOGOUT_MS = 30000;
 const AUTO_DELETE_MS = 30000;
 const HEARTBEAT_MS = 25000;
 const ONLINE_WINDOW_MS = 70000;
@@ -842,7 +835,7 @@ const SVG_MAP = new Map([
   ["globe", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"/></svg>`],
   ["sun", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>`],
   ["moon", `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`],
-  ["gear", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`],
+  ["gear", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`],
   ["grid", `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`],
   ["lock", `<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`],
   ["fingerprint", `<svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5A9.9 9.9 0 0 1 7 12a5 5 0 0 1 5-5c1.1 0 2.1.36 2.91.97"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/></svg>`],
@@ -904,7 +897,8 @@ const E = {
   pmBad: "Enter a number from 1 to 59", pmNow: "Right now your PIN would be: ",
   pmPhoneDone: "PIN mode: phone time. Enter the current time as HHMM.",
   pmOwnDone: n => `PIN mode: phone time minus ${n} min.`,
-  pinChanged: "PIN changed"
+  pinChanged: "PIN changed",
+  offlineLogout: "৩০ সেকেন্ড অফলাইনে থাকায় লগআউট হয়ে নোটপ্যাডে যাওয়া হয়েছে।"
 };
 
 const I18N = {
@@ -1014,8 +1008,8 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-let me = null, unlocked = false, unsub = null, lastDocs = [], hiddenAt = 0;
-let msgLimit = MSG_PAGE, keepAnchor = false, inToolbox = false, planPassed = false;
+let me = null, unlocked = false, unsub = null, lastDocs = [], offlineSince = 0;
+let msgLimit = MSG_PAGE, keepAnchor = false, inToolbox = false, planPassed = false, activeModeTab = "chat";
 
 function updateProfileBadge() {
   const em = (me && me.email ? me.email : "").toLowerCase();
@@ -1412,10 +1406,12 @@ $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
   if (loginRemaining() > 0) { refreshLoginLockUi(); return; }
   const email = $("email").value.trim().toLowerCase();
+  const pass = $("password").value;
   $("loginErr").textContent = "";
   $("loginBtn").disabled = true;
   try {
-    await signInWithEmailAndPassword(auth, email, $("password").value);
+    await signInWithEmailAndPassword(auth, email, pass);
+    $("password").value = "";
     resetLoginLock();
   } catch (err) {
     const credCodes = new Set(["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found", "auth/invalid-email"]);
@@ -1441,7 +1437,7 @@ $("loginForm").addEventListener("submit", async e => {
 
 onAuthStateChanged(auth, user => {
   if (!user) {
-    me = null; unlocked = false; stopChat(); stopCalls(); stopPresence();
+    me = null; unlocked = false; offlineSince = 0; stopChat(); stopCalls(); stopPresence();
     updateProfileBadge();
     if (!inToolbox) show("notepad");
     else if (!planPassed) show("plan");
@@ -1449,6 +1445,8 @@ onAuthStateChanged(auth, user => {
     return;
   }
   me = user;
+  if (navigator.onLine === false) offlineSince = Date.now();
+  else offlineSince = 0;
   updateProfileBadge();
   startRingListener();
   startPresence();
@@ -1457,16 +1455,51 @@ onAuthStateChanged(auth, user => {
   if (unlocked) enterChat(); else startPin();
 });
 
-async function doLogout() {
-  [PIN_KEY, PIN_MODE_KEY, PIN_OFFSET_KEY, BIO_KEY].forEach(k => localStorage.removeItem(k));
+async function doLogout(options = {}) {
+  const { keepPin = false, silentToast = "" } = options;
+  if (!keepPin) {
+    [PIN_KEY, PIN_MODE_KEY, PIN_OFFSET_KEY, BIO_KEY].forEach(k => localStorage.removeItem(k));
+  }
   resetLock();
   unlocked = false;
+  offlineSince = 0;
+  inToolbox = false;
+  planPassed = false;
   if (me) {
     try { await setDoc(doc(db, "users", me.uid), { online: false, typingAt: null, lastActive: serverTimestamp() }, { merge: true }); }
     catch (e) {}
   }
-  await signOut(auth);
+  try { await signOut(auth); } catch (e) {}
+  returnToNotepad();
+  if (silentToast) toast(silentToast);
 }
+
+/* ---------- ৩০ সেকেন্ড অফলাইন অটো-লগআউট ও নোটপ্যাডে ফেরা ---------- */
+async function triggerOfflineLogoutIfNeeded() {
+  if (!me || call) return;
+  const isOff = navigator.onLine === false || document.visibilityState === "hidden";
+  if (!isOff) {
+    offlineSince = 0;
+    return;
+  }
+  if (!offlineSince) {
+    offlineSince = Date.now();
+    return;
+  }
+  if (Date.now() - offlineSince >= OFFLINE_LOGOUT_MS) {
+    await doLogout({ keepPin: false, silentToast: E.offlineLogout });
+  }
+}
+window.addEventListener("offline", () => {
+  if (!me) return;
+  if (!offlineSince) offlineSince = Date.now();
+  setTimeout(triggerOfflineLogoutIfNeeded, OFFLINE_LOGOUT_MS + 100);
+});
+window.addEventListener("online", () => {
+  offlineSince = 0;
+  if (me) beat(document.visibilityState === "visible");
+});
+setInterval(triggerOfflineLogoutIfNeeded, 1000);
 
 $("logoutBtn").onclick = () => {
   if (me) {
@@ -1477,7 +1510,7 @@ $("logoutBtn").onclick = () => {
 };
 $("vrExit").onclick = () => $("logoutBtn").click();
 $("forgot").onclick = async () => {
-  if (await confirmBox(E.logoutMsg, E.logoutBtn)) doLogout();
+  if (await confirmBox(E.logoutMsg, E.logoutBtn)) doLogout({ keepPin: false });
 };
 
 /* ---------- ভুল-PIN লকআউট ---------- */
@@ -1833,14 +1866,6 @@ $("twoLineBtn").onclick = e => { e.stopPropagation(); closeChatMenus(); openSetM
 $("geminiModelBtn").onclick = e => toggleChatMenu("autoDelMenu", e);
 $("upgradeBtn").onclick = e => toggleChatMenu("callMenu", e);
 $("plusBtn").onclick = e => toggleChatMenu("plusMenu", e);
-$("modeChatPill").onclick = () => {
-  $("modeChatPill").classList.add("active");
-  $("modeTaskPill").classList.remove("active");
-};
-$("modeTaskPill").onclick = () => {
-  $("modeTaskPill").classList.add("active");
-  $("modeChatPill").classList.remove("active");
-};
 
 $("setClose").onclick = closeSetModal;
 $("optClose").onclick = closeOpt;
@@ -1864,11 +1889,14 @@ $("setReset").onclick = openResetPin;
 
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") {
-    hiddenAt = Date.now(); beat(false); setTyping(false); closeOverlays(); closeChatMenus();
+    if (!offlineSince) offlineSince = Date.now();
+    beat(false); setTyping(false); closeOverlays(); closeChatMenus();
+    setTimeout(triggerOfflineLogoutIfNeeded, OFFLINE_LOGOUT_MS + 100);
   } else {
-    beat(true);
-    if (me && unlocked && !call && hiddenAt && Date.now() - hiddenAt > RELOCK_MS) lockNow();
-    hiddenAt = 0; markIncoming(); sweep();
+    if (navigator.onLine !== false) offlineSince = 0;
+    else triggerOfflineLogoutIfNeeded();
+    if (me) beat(true);
+    markIncoming(); sweep();
   }
 });
 window.addEventListener("pagehide", () => beat(false));
@@ -1878,21 +1906,21 @@ let hbTimer = null, presTimer = null, usersUnsub = null, partner = null;
 let lastTypingWrite = 0, typingStop = null;
 
 function beat(online) {
-  if (!me) return;
+  if (!me || navigator.onLine === false) return;
   setDoc(doc(db, "users", me.uid),
     { email: (me.email || "").toLowerCase(), online, lastActive: serverTimestamp() },
     { merge: true }).catch(() => {});
 }
 function setTyping(on) {
-  if (!me) return;
+  if (!me || navigator.onLine === false) return;
   if (!on && !lastTypingWrite) return;
   lastTypingWrite = on ? Date.now() : 0;
   setDoc(doc(db, "users", me.uid), { typingAt: on ? serverTimestamp() : null }, { merge: true }).catch(() => {});
 }
 function startPresence() {
   if (hbTimer) return;
-  beat(document.visibilityState === "visible");
-  hbTimer = setInterval(() => { if (document.visibilityState === "visible") beat(true); }, HEARTBEAT_MS);
+  beat(document.visibilityState === "visible" && navigator.onLine !== false);
+  hbTimer = setInterval(() => { if (document.visibilityState === "visible" && navigator.onLine !== false) beat(true); }, HEARTBEAT_MS);
   presTimer = setInterval(renderPresence, 1000);
   usersUnsub = onSnapshot(collection(db, "users"), snap => {
     partner = null;
@@ -2432,7 +2460,31 @@ function buildEmptyView() {
   more.innerHTML = `${svgHtml("chevron-down", "ico ico-sm")}<span>${T("moreIdeas")}</span>`;
   more.onclick = () => { $("msg").focus(); };
 
-  wrap.append(spk, greet, listBox, more);
+  const modeRow = document.createElement("div");
+  modeRow.className = "gEmptyModeRow";
+
+  const chatPill = document.createElement("button");
+  chatPill.type = "button";
+  chatPill.className = "gModePill" + (activeModeTab === "chat" ? " active" : "");
+  chatPill.textContent = "Chat";
+  chatPill.onclick = () => {
+    activeModeTab = "chat";
+    chatPill.classList.add("active");
+    taskPill.classList.remove("active");
+  };
+
+  const taskPill = document.createElement("button");
+  taskPill.type = "button";
+  taskPill.className = "gModePill" + (activeModeTab === "task" ? " active" : "");
+  taskPill.textContent = "Task";
+  taskPill.onclick = () => {
+    activeModeTab = "task";
+    taskPill.classList.add("active");
+    chatPill.classList.remove("active");
+  };
+
+  modeRow.append(chatPill, taskPill);
+  wrap.append(spk, greet, listBox, more, modeRow);
   return wrap;
 }
 
@@ -2653,8 +2705,6 @@ $("clearBtn").onclick = () => { closeChatMenus(); clearAll(); };
 const msg = $("msg");
 function syncTypingUi() {
   const hasTxt = msg.value.length > 0 && msg.value.trim().length > 0;
-  $("chat").classList.toggle("typing-active", hasTxt);
-  if ($("modeRow")) $("modeRow").style.setProperty("display", hasTxt ? "none" : "flex", "important");
   $("sendBtn").classList.toggle("ready", hasTxt);
   $("sendBtn").innerHTML = hasTxt ? svgHtml("send", "ico") : svgHtml("wave-send", "ico");
 }
