@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" id="themeMeta" content="#f59e0b">
+<meta name="theme-color" id="themeMeta" content="#d97706">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png?v=11">
@@ -39,6 +39,8 @@ html[data-theme="dark"]{
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overscroll-behavior:none;
   font-family:system-ui,-apple-system,"Noto Sans Bengali",Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+html.chat-active,body.chat-active{background:#f8fafc;color:#0f172a}
+html.chat-active[data-theme="dark"],body.chat-active[data-theme="dark"]{background:#06070d;color:#f3f4f6}
 .screen{display:none;height:100dvh;flex-direction:column}
 .screen.active{display:flex}
 button{font:inherit;cursor:pointer}
@@ -305,7 +307,7 @@ html[data-theme="dark"] .cd{color:#f87171}
 .rp{background:var(--g-rp-bg);border-radius:10px;padding:1px 7px;font-size:13px}
 .rp small{font-size:11px;margin-left:2px}
 
-/* এম্পটি / ওয়েলকাম ভিউ (দ্বিতীয় স্ক্রিনশটের মতো) */
+/* এম্পটি / ওয়েলকাম ভিউ */
 .gEmpty{margin:auto;width:100%;max-width:390px;padding:14px 22px 6px;display:flex;flex-direction:column}
 .gSparkle{width:28px;height:28px;margin-bottom:14px;display:inline-flex;align-items:center;justify-content:center}
 .gGreet{margin:0 0 28px;font-size:29px;font-weight:500;line-height:1.22;letter-spacing:-.4px;color:var(--g-sparkle-txt)}
@@ -333,7 +335,7 @@ html[data-theme="dark"] .cd{color:#f87171}
 
 /* Chat / Task পিল রো ও নিচের পিল ইনপুট বার */
 .gModeRow{display:flex;align-items:center;gap:22px;padding:4px 20px 8px;background:transparent}
-#chat.typing-active .gModeRow{display:none}
+#chat.typing-active .gModeRow,#chat.typing-active #modeRow{display:none !important}
 .gModePill{border:0;background:none;color:var(--g-muted);font-size:14.5px;font-weight:500;padding:8px 16px;border-radius:999px;line-height:1.1}
 .gModePill.active{background:var(--g-pill-active-bg);color:var(--g-pill-active-txt);border:1px solid var(--g-pill-active-line)}
 .gModePill:active{opacity:.8}
@@ -621,7 +623,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   <!-- Gemini Auto পপআপ মেনু (30s Auto-Delete) -->
   <div id="autoDelMenu" class="gDropMenu">
     <button id="adBtn" class="gDropItem" type="button"></button>
-    <div id="ver" class="gDropMeta num-tab">v12</div>
+    <div id="ver" class="gDropMeta num-tab">v13</div>
   </div>
 
   <!-- Upgrade পপআপ মেনু (Voice Call / Video Call) -->
@@ -963,9 +965,22 @@ function updateProfileBadge() {
   $("profileLetter").textContent = em === "january26@gmail.com" ? "M" : "S";
 }
 
+function syncChromeColor() {
+  const isChat = $("chat").classList.contains("active");
+  const d = isDark();
+  document.documentElement.classList.toggle("chat-active", isChat);
+  document.body.classList.toggle("chat-active", isChat);
+  if (isChat) {
+    $("themeMeta").setAttribute("content", d ? "#06070d" : "#f8fafc");
+  } else {
+    $("themeMeta").setAttribute("content", d ? "#92400e" : "#d97706");
+  }
+}
+
 function show(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   $(id).classList.add("active");
+  syncChromeColor();
 }
 let toastTimer;
 function toast(t, ms = 3800) {
@@ -978,8 +993,8 @@ function isDark() { return localStorage.getItem(THEME_KEY) === "dark"; }
 function applyTheme() {
   const d = isDark();
   document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
-  $("themeMeta").setAttribute("content", d ? "#92400e" : "#d97706");
   $("mTheme").innerHTML = `${svgHtml(d ? "sun" : "moon", "ico ico-sm")} ${npT(d ? "lightMode" : "darkMode")}`;
+  syncChromeColor();
 }
 function setTheme(dark) {
   localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
@@ -2131,7 +2146,16 @@ $("vrClose").onclick = () => { vrBlob = null; closeVidRecModal(); };
 /* ---------- চ্যাট ---------- */
 const col = () => collection(db, "chats", CHAT_ID, "messages");
 
-function enterChat() { updateProfileBadge(); show("chat"); applyLang(); startChat(); render(true); markIncoming(); renderPresence(); }
+function enterChat() {
+  updateProfileBadge();
+  show("chat");
+  applyLang();
+  syncTypingUi();
+  startChat();
+  render(true);
+  markIncoming();
+  renderPresence();
+}
 
 function startChat() {
   if (unsub) return;
@@ -2238,7 +2262,7 @@ $("adBtn").onclick = () => {
 $("ver").onclick = () => {
   const f = ms => ms ? new Date(ms).toLocaleTimeString() : "—";
   const last = lastDocs.length ? lastDocs[lastDocs.length - 1].data({ serverTimestamps: "estimate" }) : null;
-  toast("v12 | Auto: " + (autoDelete ? "ON" : "OFF")
+  toast("v13 | Auto: " + (autoDelete ? "ON" : "OFF")
     + " | Since: " + f(enabledAtMs)
     + " | Last: " + (last ? (last.status || "sent") + ", seenAt=" + (last.seenAt ? f(last.seenAt.toMillis()) : "none") : "—")
     + " | Now: " + f(Date.now()), 9000);
@@ -2538,13 +2562,14 @@ $("clearBtn").onclick = () => { closeChatMenus(); clearAll(); };
 /* ---------- মেসেজ পাঠানো ---------- */
 const msg = $("msg");
 function syncTypingUi() {
-  const hasTxt = !!msg.value.trim();
+  const hasTxt = msg.value.length > 0 && msg.value.trim().length > 0;
   $("chat").classList.toggle("typing-active", hasTxt);
+  if ($("modeRow")) $("modeRow").style.setProperty("display", hasTxt ? "none" : "flex", "important");
   $("sendBtn").classList.toggle("ready", hasTxt);
   $("sendBtn").innerHTML = hasTxt ? svgHtml("send", "ico") : svgHtml("wave-send", "ico");
 }
 function grow() { msg.style.height = "auto"; msg.style.height = Math.min(msg.scrollHeight, 110) + "px"; }
-msg.addEventListener("input", () => {
+function handleMsgInput() {
   grow();
   syncTypingUi();
   if (msg.value.trim()) {
@@ -2555,8 +2580,11 @@ msg.addEventListener("input", () => {
   } else {
     clearTimeout(typingStop); setTyping(false);
   }
-});
-msg.addEventListener("blur", () => { clearTimeout(typingStop); setTyping(false); });
+}
+msg.addEventListener("input", handleMsgInput);
+msg.addEventListener("keyup", syncTypingUi);
+msg.addEventListener("change", syncTypingUi);
+msg.addEventListener("blur", () => { clearTimeout(typingStop); setTyping(false); syncTypingUi(); });
 
 function send() {
   const text = msg.value.trim();
