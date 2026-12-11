@@ -143,7 +143,7 @@ button{font:inherit;cursor:pointer}
 .planChk{color:#a3a3a3;font-weight:600;flex:none}
 .planFoot{font-size:13.5px;color:#a3a3a3;text-decoration:underline;display:inline-block}
 
-/* লগইন (Google Play পেমেন্ট ডিকয় স্টাইল + Email/Password ঘর) */
+/* লগইন */
 #login{
   justify-content:flex-start;overflow-y:auto;padding:18px 20px;
   padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom));
@@ -208,13 +208,14 @@ button{font:inherit;cursor:pointer}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 
 /* সাধারণ পপআপ */
-#pinModeModal,#setModal,#optModal{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);
+#pinModeModal,#setModal,#optModal,#apiKeyModal{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);
   display:none;align-items:center;justify-content:center;padding:24px}
 #setModal{z-index:51}
 #pinModeModal{z-index:52}
 #optModal{z-index:53}
-#pinModeModal.show,#setModal.show,#optModal.show{display:flex}
-#pinModeModal .dlg,#setModal .dlg,#optModal .dlg{max-width:340px}
+#apiKeyModal{z-index:54}
+#pinModeModal.show,#setModal.show,#optModal.show,#apiKeyModal.show{display:flex}
+#pinModeModal .dlg,#setModal .dlg,#optModal .dlg,#apiKeyModal .dlg{max-width:340px}
 .pmTitle{margin:0 0 14px;font-size:18px;font-weight:700}
 .pmHint{margin:0 0 10px;font-size:14px;color:var(--muted);line-height:1.45}
 .pmOpt{display:block;width:100%;margin:0 0 10px;padding:12px 14px;border:0;border-radius:11px;background:var(--accent);color:#fff;font-size:15.5px;font-weight:600}
@@ -228,7 +229,7 @@ button{font:inherit;cursor:pointer}
 #pmNow{min-height:20px;font-size:14px;color:var(--accent);margin-bottom:4px}
 .pmErr{min-height:18px;font-size:13px;color:#dc2626;margin-bottom:8px}
 
-/* চ্যাট (Gemini-স্টাইল ইন্টারফেস + লাইট/ডার্ক মোড সাপোর্ট) */
+/* চ্যাট (Gemini-স্টাইল ইন্টারফেস + AI / Partner মোড) */
 #chat{
   --g-bg:#f8fafc;--g-glow:rgba(79,117,242,.14);--g-txt:#0f172a;--g-muted:#475569;
   --g-btn-hover:rgba(15,23,42,.07);--g-pill-bg:#ffffff;--g-pill-line:#cbd5e1;--g-pill-txt:#0f172a;
@@ -262,11 +263,11 @@ html[data-theme="dark"] #chat{
 .gMenuBtn{width:38px;height:38px;border:0;background:none;color:var(--g-txt);border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .gMenuBtn:active{background:var(--g-btn-hover)}
-.gModelWrap{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.gModelWrap{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
 .gModelBtn{border:0;background:none;color:var(--g-txt);width:auto;height:auto;border-radius:10px;
   padding:6px 8px;display:inline-flex;align-items:center;gap:6px;font-size:17px;font-weight:500;letter-spacing:-.2px;white-space:nowrap}
 .gModelBtn:active{background:var(--g-btn-hover)}
-.gModelSub{font-size:11px;color:var(--g-muted);margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gModelSub{font-size:11px;color:var(--g-muted);margin-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gModelSub.on{color:#10b981}
 html[data-theme="dark"] .gModelSub.on{color:#6ee7b7}
 .gModelSub.typing{color:#3b82f6;font-style:italic}
@@ -282,7 +283,7 @@ html[data-theme="dark"] .gModelSub.typing{color:#93c5fd}
   font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .gAvatarBtn:active{opacity:.88;transform:scale(.96)}
 
-/* হেডার ড্রপডাউন মেনু (Gemini Auto / Upgrade) */
+/* হেডার ড্রপডাউন মেনু */
 .gDropMenu{position:fixed;left:12px;top:calc(54px + env(safe-area-inset-top));min-width:248px;max-width:calc(100vw - 24px);
   background:var(--g-menu-bg);color:var(--g-txt);border:1px solid var(--g-menu-line);border-radius:16px;
   box-shadow:0 14px 36px rgba(0,0,0,.35);padding:6px;display:none;flex-direction:column;z-index:46}
@@ -361,6 +362,13 @@ html[data-theme="dark"] .cd{color:#f87171}
 .gModePill{border:0;background:none;color:var(--g-muted);font-size:14.5px;font-weight:500;padding:8px 16px;border-radius:999px;line-height:1.1}
 .gModePill.active{background:var(--g-pill-active-bg);color:var(--g-pill-active-txt);border:1px solid var(--g-pill-active-line)}
 .gModePill:active{opacity:.8}
+
+/* Gemini AI মেসেজ বাবল */
+.aiRow{display:flex;align-items:flex-start;gap:10px;padding:8px 14px}
+.aiAv{width:26px;height:26px;flex:none;margin-top:2px;display:inline-flex;align-items:center;justify-content:center}
+.aiBubble{flex:1;min-width:0;font-size:15.5px;line-height:1.58;color:var(--g-txt);white-space:pre-wrap;word-break:break-word}
+.aiBubble.thinking{color:var(--g-muted);font-style:italic}
+.aiBubble.err{color:#ef4444}
 
 #replyBar{display:none;align-items:center;gap:8px;padding:7px 14px;background:var(--g-reply-bg);border-top:1px solid var(--g-reply-line)}
 #replyBar.show{display:flex}
@@ -562,7 +570,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   </div>
 </section>
 
-<!-- লগইন (Google Play পেমেন্ট স্ক্রিনের আদলে + Email/Password ঘর) -->
+<!-- লগইন -->
 <section id="login" class="screen">
   <div class="playTopRow">
     <div class="playBrand">Google Play</div>
@@ -641,9 +649,11 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   </div>
 </div></div>
 
-<!-- চ্যাট সেটিংস পপআপ ও অপশন পপআপ -->
+<!-- চ্যাট সেটিংস পপআপ, অপশন পপআপ ও Gemini API Key পপআপ -->
 <div id="setModal"><div class="dlg">
   <p class="pmTitle" id="setTitle"></p>
+  <button class="optBtn" id="setModeSwitch" type="button"></button>
+  <button class="optBtn" id="setApiKey" type="button"></button>
   <button class="optBtn" id="setLang" type="button"></button>
   <button class="optBtn" id="setTheme" type="button"></button>
   <button class="optBtn" id="setReset" type="button"></button>
@@ -654,6 +664,14 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   <div id="optList"></div>
   <button class="pmGhost" id="optClose" type="button"></button>
 </div></div>
+<div id="apiKeyModal"><div class="dlg">
+  <p class="pmTitle">Gemini API Key</p>
+  <p class="pmHint" id="apiKeyHint">Google AI Studio থেকে পাওয়া API key (AQ... বা AIza...) এখানে পেস্ট করুন। এটি শুধুমাত্র এই ফোনে সংরক্ষিত থাকবে।</p>
+  <input class="pmInput" id="apiKeyInput" type="password" autocomplete="off" placeholder="AQ....">
+  <div class="pmErr" id="apiKeyErr"></div>
+  <button class="pmOpt" id="apiKeySave" type="button">Save Key</button>
+  <button class="pmGhost" id="apiKeyCancel" type="button">Cancel</button>
+</div></div>
 
 <!-- চ্যাট -->
 <section id="chat" class="screen">
@@ -661,23 +679,25 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
     <button id="twoLineBtn" class="gMenuBtn" type="button" title="Settings"><span class="ico" data-icon="two-line"></span></button>
     <div class="gModelWrap">
       <button id="geminiModelBtn" class="gModelBtn" type="button">
-        <span>Gemini Auto</span>
+        <span id="hdrModeLabel">Gemini Auto</span>
         <span class="ico ico-sm" data-icon="chevron-down"></span>
       </button>
       <span id="presence" class="gModelSub"><span id="pText"></span></span>
     </div>
     <div class="gRight">
-      <button id="clearBtn" class="gEditBtn" type="button" title="Clear All"><span class="ico" data-icon="compose-edit"></span></button>
+      <button id="clearBtn" class="gEditBtn" type="button" title="New / Clear"><span class="ico" data-icon="compose-edit"></span></button>
       <button id="upgradeBtn" class="gUpgradeBtn" type="button">Upgrade</button>
       <button id="logoutBtn" class="gAvatarBtn" type="button" title="Notepad"><span id="profileLetter">S</span></button>
     </div>
   </header>
 
-  <!-- Gemini Auto পপআপ মেনু (অ্যাকাউন্ট স্ট্যাটাস + 30s Auto-Delete) -->
+  <!-- Gemini Auto পপআপ মেনু (Chat/Task সুইচ + অ্যাকাউন্ট স্ট্যাটাস + 30s Auto-Delete) -->
   <div id="autoDelMenu" class="gDropMenu">
+    <button id="switchAiBtn" class="gDropItem" type="button"></button>
+    <button id="switchPartnerBtn" class="gDropItem" type="button"></button>
     <div id="adPartnerStatus" class="gDropStatus"><span class="dotSt"></span><span id="adPartnerText"></span></div>
     <button id="adBtn" class="gDropItem" type="button"></button>
-    <div id="ver" class="gDropMeta num-tab">v14</div>
+    <div id="ver" class="gDropMeta num-tab">v15</div>
   </div>
 
   <!-- Upgrade পপআপ মেনু (Voice Call / Video Call) -->
@@ -801,6 +821,8 @@ const firebaseConfig = {
   appId: "1:11929888817:web:0f85f3bd939ef4d00a0d10"
 };
 const CHAT_ID = "couple_chat";
+const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_KEY_LS = "cc_gemini_api_key";
 const OFFLINE_LOGOUT_MS = 30000;
 const AUTO_DELETE_MS = 30000;
 const HEARTBEAT_MS = 25000;
@@ -835,7 +857,7 @@ const SVG_MAP = new Map([
   ["globe", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"/></svg>`],
   ["sun", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>`],
   ["moon", `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`],
-  ["gear", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`],
+  ["gear", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`],
   ["grid", `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`],
   ["lock", `<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`],
   ["fingerprint", `<svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5A9.9 9.9 0 0 1 7 12a5 5 0 0 1 5-5c1.1 0 2.1.36 2.91.97"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/></svg>`],
@@ -861,6 +883,7 @@ const SVG_MAP = new Map([
   ["compose-edit", `<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`],
   ["plus", `<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`],
   ["wave-send", `<svg viewBox="0 0 24 24"><line x1="6" y1="9" x2="6" y2="15"/><line x1="10" y1="6" x2="10" y2="18"/><line x1="14" y1="8" x2="14" y2="16"/><line x1="18" y1="10" x2="18" y2="14"/></svg>`],
+  ["msg-circle", `<svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`],
   ["gemini-sparkle", `<svg viewBox="0 0 28 28"><defs><linearGradient id="gSpk" x1="2" y1="26" x2="26" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285f4"/><stop offset="48%" stop-color="#9b72cb"/><stop offset="100%" stop-color="#d96570"/></linearGradient></defs><path fill="url(#gSpk)" stroke="none" d="M14 1.5C14.6 8.8 19.2 13.4 26.5 14C19.2 14.6 14.6 19.2 14 26.5C13.4 19.2 8.8 14.6 1.5 14C8.8 13.4 13.4 8.8 14 1.5Z"/></svg>`],
   ["sug-note", `<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><path d="M12 15l4-4 1.5 1.5-4 4H12v-1.5z"/></svg>`],
   ["sug-wand", `<svg viewBox="0 0 24 24"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 6.2L19 5"/><path d="M3 21l9-9"/><path d="M12.2 6.2L11 5"/></svg>`],
@@ -911,11 +934,18 @@ const I18N = {
     sug2: "Improve conversational English",
     sug3: "Draft a kudos email for my teammate",
     moreIdeas: "More ideas",
-    olderBtn: "আরও পুরনো মেসেজ দেখুন", msgPh: "Ask Gemini",
+    olderBtn: "আরও পুরনো মেসেজ দেখুন", msgPh: "Ask Gemini", taskPh: "মেসেজ লিখুন...",
     reply: "রিপ্লাই", del: "ডিলিট",
     delForMe: "আমার থেকে মুছুন", delForBoth: "দুজনের থেকে মুছুন", cancel: "বাতিল",
     you: "আপনি", partner: "সঙ্গী", noOrig: "মূল মেসেজটি আর নেই",
     allCleared: "সব মেসেজ মুছে গেছে",
+    aiCleared: "নতুন Gemini চ্যাট শুরু হয়েছে",
+    aiModeOpt: "Chat (Gemini AI)", partnerModeOpt: "Task (পার্টনার চ্যাট)",
+    apiKeyOpt: "Gemini API Key সেট করুন",
+    apiKeySaved: "Gemini API Key সেভ হয়েছে",
+    apiKeyMissing: "আগে সেটিংস থেকে আপনার Gemini API Key (AQ...) দিন",
+    aiThinking: "Gemini ভাবছে…",
+    aiOnlyText: "Gemini AI মোডে শুধু টেক্সট প্রশ্ন করা যাবে। ছবি/ভয়েস/কলের জন্য Task মোডে যান।",
     today: "আজ", yesterday: "গতকাল",
     statusLabel: "অ্যাকাউন্ট স্ট্যাটাস",
     neverOnline: "এখনও অনলাইনে আসেননি", typing: "টাইপ করছে…", online: "অনলাইন", lastSeen: "সর্বশেষ অনলাইনে: ",
@@ -945,11 +975,18 @@ const I18N = {
     sug2: "Improve conversational English",
     sug3: "Draft a kudos email for my teammate",
     moreIdeas: "More ideas",
-    olderBtn: "Load older messages", msgPh: "Ask Gemini",
+    olderBtn: "Load older messages", msgPh: "Ask Gemini", taskPh: "Type a message...",
     reply: "Reply", del: "Delete",
     delForMe: "Delete for me", delForBoth: "Delete for everyone", cancel: "Cancel",
     you: "You", partner: "Partner", noOrig: "Original message not found",
     allCleared: "All messages cleared",
+    aiCleared: "New Gemini chat started",
+    aiModeOpt: "Chat (Gemini AI)", partnerModeOpt: "Task (Partner Chat)",
+    apiKeyOpt: "Set Gemini API Key",
+    apiKeySaved: "Gemini API Key saved",
+    apiKeyMissing: "Please set your Gemini API Key (AQ...) in Settings first",
+    aiThinking: "Gemini is thinking…",
+    aiOnlyText: "Only text prompts are supported in Gemini AI mode. Switch to Task for media/calls.",
     today: "Today", yesterday: "Yesterday",
     statusLabel: "Account status",
     neverOnline: "Not online yet", typing: "typing…", online: "Online", lastSeen: "Last seen: ",
@@ -1009,7 +1046,27 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let me = null, unlocked = false, unsub = null, lastDocs = [], offlineSince = 0;
-let msgLimit = MSG_PAGE, keepAnchor = false, inToolbox = false, planPassed = false, activeModeTab = "chat";
+let msgLimit = MSG_PAGE, keepAnchor = false, inToolbox = false, planPassed = false;
+/* activeModeTab: "chat" = Gemini AI মোড, "task" = পার্টনারের সাথে মূল চ্যাট */
+let activeModeTab = "chat";
+let aiHistory = [], aiBusy = false;
+
+function setChatMode(mode) {
+  activeModeTab = mode === "task" ? "task" : "chat";
+  const isAi = activeModeTab === "chat";
+  $("hdrModeLabel").textContent = isAi ? "Gemini Auto" : "Task · Chat";
+  $("msg").placeholder = isAi ? T("msgPh") : T("taskPh");
+  $("presence").style.display = isAi ? "none" : "inline";
+  $("upgradeBtn").style.display = isAi ? "inline-flex" : "inline-flex";
+  $("switchAiBtn").innerHTML = `<span class="gDropLeft">${svgHtml("gemini-sparkle", "ico ico-sm")}<span>${T("aiModeOpt")}</span></span>${isAi ? `<span class="gDropBadge active">Active</span>` : ""}`;
+  $("switchPartnerBtn").innerHTML = `<span class="gDropLeft">${svgHtml("msg-circle", "ico ico-sm")}<span>${T("partnerModeOpt")}</span></span>${!isAi ? `<span class="gDropBadge active">Active</span>` : ""}`;
+  if (!isAi) {
+    renderPresence();
+    markIncoming();
+    sweep();
+  }
+  if (me && unlocked) render(true);
+}
 
 function updateProfileBadge() {
   const em = (me && me.email ? me.email : "").toLowerCase();
@@ -1257,6 +1314,7 @@ function closeAllModals() {
   $("setModal").classList.remove("show");
   $("optModal").classList.remove("show");
   $("pinModeModal").classList.remove("show");
+  $("apiKeyModal").classList.remove("show");
 }
 function closeChatMenus() {
   $("autoDelMenu").classList.remove("show");
@@ -1301,7 +1359,7 @@ applyNpLang();
 
 /* ---------- চ্যাটের ভাষা ও সাধারণ সহায়ক ---------- */
 function applyLang() {
-  $("msg").placeholder = T("msgPh");
+  $("msg").placeholder = activeModeTab === "chat" ? T("msgPh") : T("taskPh");
   $("sendBtn").title = T("sendBtnTitle");
   $("shReply").innerHTML = `${svgHtml("reply", "ico ico-sm")} ${T("reply")}`;
   $("shDel").innerHTML = `${svgHtml("trash", "ico ico-sm")} ${T("del")}`;
@@ -1322,7 +1380,7 @@ function applyLang() {
   renderAd();
   renderPresence();
   renderIncoming();
-  if (me && unlocked) render(false);
+  setChatMode(activeModeTab);
 }
 function setChatLang(code) {
   lang = code;
@@ -1730,7 +1788,6 @@ async function pressKey(k) {
 }
 function shake() { const d = $("dots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake"); }
 function unlock() { clearInterval(lockTicker); unlocked = true; pinBuf = ""; enterChat(); renderIncoming(); }
-function lockNow() { returnToNotepad(); renderIncoming(); }
 buildPad();
 
 /* ---------- PIN ধরন বাছার পপআপ ---------- */
@@ -1838,12 +1895,32 @@ $("pmOldOk").onclick = async () => {
 };
 $("pmOldCancel").onclick = closePinChoose;
 
+/* ---------- Gemini API Key পপআপ ---------- */
+function getGeminiApiKey() { return (localStorage.getItem(GEMINI_KEY_LS) || "").trim(); }
+function openApiKeyModal() {
+  closeSetModal();
+  $("apiKeyInput").value = getGeminiApiKey();
+  $("apiKeyErr").textContent = "";
+  $("apiKeyModal").classList.add("show");
+}
+$("apiKeySave").onclick = () => {
+  const k = $("apiKeyInput").value.trim();
+  if (k) localStorage.setItem(GEMINI_KEY_LS, k);
+  else localStorage.removeItem(GEMINI_KEY_LS);
+  $("apiKeyModal").classList.remove("show");
+  toast(T("apiKeySaved"));
+};
+$("apiKeyCancel").onclick = () => $("apiKeyModal").classList.remove("show");
+$("apiKeyModal").addEventListener("click", e => { if (e.target.id === "apiKeyModal") $("apiKeyModal").classList.remove("show"); });
+
 /* ---------- চ্যাট সেটিংস ও অপশন ---------- */
 function openSetModal() {
   $("setTitle").textContent = T("setTitle");
+  $("setModeSwitch").innerHTML = `${svgHtml(activeModeTab === "chat" ? "msg-circle" : "gemini-sparkle", "ico ico-sm")} ${activeModeTab === "chat" ? T("partnerModeOpt") : T("aiModeOpt")}`;
+  $("setApiKey").innerHTML = `${svgHtml("key", "ico ico-sm")} ${T("apiKeyOpt")}`;
   $("setLang").innerHTML = `${svgHtml("globe", "ico ico-sm")} ${T("setLang")}`;
   $("setTheme").innerHTML = `${svgHtml("sun", "ico ico-sm")} ${T("setTheme")}`;
-  $("setReset").innerHTML = `${svgHtml("key", "ico ico-sm")} ${T("setReset")}`;
+  $("setReset").innerHTML = `${svgHtml("lock", "ico ico-sm")} ${T("setReset")}`;
   $("setClose").textContent = T("setClose");
   $("setModal").classList.add("show");
 }
@@ -1866,7 +1943,14 @@ $("twoLineBtn").onclick = e => { e.stopPropagation(); closeChatMenus(); openSetM
 $("geminiModelBtn").onclick = e => toggleChatMenu("autoDelMenu", e);
 $("upgradeBtn").onclick = e => toggleChatMenu("callMenu", e);
 $("plusBtn").onclick = e => toggleChatMenu("plusMenu", e);
+$("switchAiBtn").onclick = () => { closeChatMenus(); setChatMode("chat"); };
+$("switchPartnerBtn").onclick = () => { closeChatMenus(); setChatMode("task"); };
 
+$("setModeSwitch").onclick = () => {
+  closeSetModal();
+  setChatMode(activeModeTab === "chat" ? "task" : "chat");
+};
+$("setApiKey").onclick = openApiKeyModal;
 $("setClose").onclick = closeSetModal;
 $("optClose").onclick = closeOpt;
 $("setModal").addEventListener("click", e => { if (e.target.id === "setModal") closeSetModal(); });
@@ -1912,7 +1996,7 @@ function beat(online) {
     { merge: true }).catch(() => {});
 }
 function setTyping(on) {
-  if (!me || navigator.onLine === false) return;
+  if (!me || navigator.onLine === false || activeModeTab !== "task") return;
   if (!on && !lastTypingWrite) return;
   lastTypingWrite = on ? Date.now() : 0;
   setDoc(doc(db, "users", me.uid), { typingAt: on ? serverTimestamp() : null }, { merge: true }).catch(() => {});
@@ -1977,7 +2061,55 @@ function renderPresence() {
   }
 }
 
-/* ---------- মিডিয়া ---------- */
+/* ---------- Gemini AI চ্যাট ইঞ্জিন ---------- */
+async function sendAiPrompt(text) {
+  const apiKey = getGeminiApiKey();
+  if (!apiKey) {
+    toast(T("apiKeyMissing"));
+    openApiKeyModal();
+    return;
+  }
+  if (aiBusy) return;
+  aiBusy = true;
+  aiHistory.push({ role: "user", text });
+  aiHistory.push({ role: "model", text: T("aiThinking"), pending: true });
+  render(true);
+
+  try {
+    const contents = aiHistory
+      .filter(m => !m.pending && !m.error)
+      .slice(-16)
+      .map(m => ({
+        role: m.role === "user" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey
+      },
+      body: JSON.stringify({ contents })
+    });
+    const data = await res.json();
+    aiHistory = aiHistory.filter(m => !m.pending);
+    if (!res.ok) {
+      const errMsg = (data && data.error && data.error.message) ? data.error.message : `API Error (${res.status})`;
+      aiHistory.push({ role: "model", text: errMsg, error: true });
+    } else {
+      const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "(No response)";
+      aiHistory.push({ role: "model", text: reply.trim() });
+    }
+  } catch (e) {
+    aiHistory = aiHistory.filter(m => !m.pending);
+    aiHistory.push({ role: "model", text: "Network error: " + (e.message || e), error: true });
+  }
+  aiBusy = false;
+  if (me && unlocked && activeModeTab === "chat") render(true);
+}
+
+/* ---------- মিডিয়া (পার্টনার চ্যাট) ---------- */
 const mediaCol = () => collection(db, "chats", CHAT_ID, "media");
 const mediaCache = new Map();
 const mediaLoading = new Set();
@@ -2012,7 +2144,7 @@ async function ensureMedia(mediaId) {
     return;
   }
   mediaLoading.delete(mediaId);
-  if (me && unlocked) render(false);
+  if (me && unlocked && activeModeTab === "task") render(false);
 }
 async function deleteMediaById(mediaId) {
   if (!mediaId) return;
@@ -2074,6 +2206,7 @@ $("mvClose").onclick = () => {
 let uploading = false;
 async function sendMedia(type, dataUrl, extra) {
   if (!me) return;
+  if (activeModeTab !== "task") setChatMode("task");
   if (uploading) { toast(T("upBusy")); return; }
   uploading = true; toast(T("uploading"), 60000);
   let id = null;
@@ -2116,7 +2249,11 @@ async function compressImage(file) {
   return dataUrl;
 }
 
-$("imgBtn").onclick = () => { closeChatMenus(); $("imgInput").click(); };
+$("imgBtn").onclick = () => {
+  closeChatMenus();
+  if (activeModeTab !== "task") { toast(T("aiOnlyText")); return; }
+  $("imgInput").click();
+};
 $("imgInput").addEventListener("change", async () => {
   const file = $("imgInput").files && $("imgInput").files[0];
   $("imgInput").value = "";
@@ -2146,6 +2283,7 @@ let mr = null, recChunks = [], recSec = 0, recTicker = null, discardRec = false;
 
 async function startVoiceNoteRec() {
   closeChatMenus();
+  if (activeModeTab !== "task") { toast(T("aiOnlyText")); return; }
   if (mr || !me) return;
   if (call) { toast(T("recInCall")); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
@@ -2197,6 +2335,7 @@ let vrStream = null, vrRec = null, vrChunks = [], vrSec = 0, vrTicker = null, vr
 
 $("vidRecBtn").onclick = async () => {
   closeChatMenus();
+  if (activeModeTab !== "task") { toast(T("aiOnlyText")); return; }
   if (!me || vrStream) return;
   if (call) { toast(T("recInCall")); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
@@ -2278,15 +2417,18 @@ function enterChat() {
 function startChat() {
   if (unsub) return;
   const q = query(col(), orderBy("createdAt", "asc"), limitToLast(msgLimit));
-  unsub = onSnapshot(q, snap => { lastDocs = snap.docs; render(false); markIncoming(); sweep(); },
-    err => errOnce("Load failed", err));
+  unsub = onSnapshot(q, snap => {
+    lastDocs = snap.docs;
+    if (activeModeTab === "task") { render(false); markIncoming(); }
+    sweep();
+  }, err => errOnce("Load failed", err));
   startSettings();
 }
 function stopChat() {
   if (unsub) { unsub(); unsub = null; }
   stopSettings();
   msgLimit = MSG_PAGE;
-  lastDocs = []; $("list").innerHTML = "";
+  lastDocs = []; aiHistory = []; $("list").innerHTML = "";
   mediaEls.clear(); mediaLoading.clear();
   mediaCache.forEach(u => { if (u) { try { URL.revokeObjectURL(u); } catch (e) {} } });
   mediaCache.clear();
@@ -2298,7 +2440,7 @@ function loadOlder() {
 }
 
 function markIncoming() {
-  if (!me) return;
+  if (!me || activeModeTab !== "task") return;
   const visible = unlocked && document.visibilityState === "visible";
   lastDocs.forEach(d => {
     const m = d.data();
@@ -2339,7 +2481,7 @@ function stopSettings() {
 function renderAd() {
   const actTxt = autoDelete ? T("turnOff") : T("turnOn");
   $("adBtn").innerHTML = `<span class="gDropLeft">${svgHtml("timer", "ico ico-sm")}<span>${T("adLabel")}</span></span><span class="gDropBadge ${autoDelete ? "active" : ""}">${actTxt}</span>`;
-  if (me && unlocked) render(false);
+  if (me && unlocked && activeModeTab === "task") render(false);
 }
 function eligible(m) { return autoDelete && m.seenAt && m.seenAt.toMillis() >= enabledAtMs; }
 const leftSec = seenMs => Math.max(0, Math.ceil((seenMs + AUTO_DELETE_MS - Date.now()) / 1000));
@@ -2380,9 +2522,8 @@ $("adBtn").onclick = () => {
 $("ver").onclick = () => {
   const f = ms => ms ? new Date(ms).toLocaleTimeString() : "—";
   const last = lastDocs.length ? lastDocs[lastDocs.length - 1].data({ serverTimestamps: "estimate" }) : null;
-  toast("v14 | Auto: " + (autoDelete ? "ON" : "OFF")
-    + " | Since: " + f(enabledAtMs)
-    + " | Last: " + (last ? (last.status || "sent") + ", seenAt=" + (last.seenAt ? f(last.seenAt.toMillis()) : "none") : "—")
+  toast("v15 | Mode: " + activeModeTab + " | Auto: " + (autoDelete ? "ON" : "OFF")
+    + " | Last: " + (last ? (last.status || "sent") : "—")
     + " | Now: " + f(Date.now()), 9000);
 };
 
@@ -2467,30 +2608,57 @@ function buildEmptyView() {
   chatPill.type = "button";
   chatPill.className = "gModePill" + (activeModeTab === "chat" ? " active" : "");
   chatPill.textContent = "Chat";
-  chatPill.onclick = () => {
-    activeModeTab = "chat";
-    chatPill.classList.add("active");
-    taskPill.classList.remove("active");
-  };
+  chatPill.onclick = () => setChatMode("chat");
 
   const taskPill = document.createElement("button");
   taskPill.type = "button";
   taskPill.className = "gModePill" + (activeModeTab === "task" ? " active" : "");
   taskPill.textContent = "Task";
-  taskPill.onclick = () => {
-    activeModeTab = "task";
-    taskPill.classList.add("active");
-    chatPill.classList.remove("active");
-  };
+  taskPill.onclick = () => setChatMode("task");
 
   modeRow.append(chatPill, taskPill);
   wrap.append(spk, greet, listBox, more, modeRow);
   return wrap;
 }
 
+function renderAiChat(list, forceBottom) {
+  const frag = document.createDocumentFragment();
+  if (!aiHistory.length) {
+    frag.appendChild(buildEmptyView());
+    list.replaceChildren(frag);
+    return;
+  }
+  aiHistory.forEach(m => {
+    if (m.role === "user") {
+      const row = document.createElement("div"); row.className = "row me";
+      const b = document.createElement("div"); b.className = "b";
+      const tx = document.createElement("div"); tx.className = "tx"; tx.textContent = m.text;
+      b.appendChild(tx);
+      row.appendChild(b);
+      frag.appendChild(row);
+    } else {
+      const row = document.createElement("div"); row.className = "aiRow";
+      const av = document.createElement("div"); av.className = "aiAv";
+      av.innerHTML = svgHtml("gemini-sparkle", "ico");
+      const bb = document.createElement("div");
+      bb.className = "aiBubble" + (m.pending ? " thinking" : "") + (m.error ? " err" : "");
+      bb.textContent = m.text;
+      row.append(av, bb);
+      frag.appendChild(row);
+    }
+  });
+  list.replaceChildren(frag);
+  if (forceBottom) list.scrollTop = list.scrollHeight;
+}
+
 function render(forceBottom) {
   if (!me) return;
   const list = $("list");
+  if (activeModeTab === "chat") {
+    renderAiChat(list, forceBottom);
+    return;
+  }
+
   const prevH = list.scrollHeight, prevTop = list.scrollTop;
   const nearBottom = prevH - prevTop - list.clientHeight < 140;
   const frag = document.createDocumentFragment();
@@ -2675,9 +2843,15 @@ function showReplyBar() {
 }
 $("rbClose").onclick = () => { replyTo = null; showReplyBar(); };
 
-/* ---------- সব মেসেজ মোছা ---------- */
+/* ---------- সব মেসেজ মোছা / নতুন চ্যাট ---------- */
 let clearing = false;
 async function clearAll() {
+  if (activeModeTab === "chat") {
+    aiHistory = [];
+    render(true);
+    toast(T("aiCleared"));
+    return;
+  }
   if (clearing || !me) return;
   clearing = true;
   try {
@@ -2712,6 +2886,7 @@ function grow() { msg.style.height = "auto"; msg.style.height = Math.min(msg.scr
 function handleMsgInput() {
   grow();
   syncTypingUi();
+  if (activeModeTab !== "task") return;
   if (msg.value.trim()) {
     const now = Date.now();
     if (now - lastTypingWrite > 2500) setTyping(true);
@@ -2731,6 +2906,12 @@ function send() {
   if (!text || !me) return;
   msg.value = ""; grow(); syncTypingUi(); msg.focus();
   clearTimeout(typingStop); setTyping(false);
+
+  if (activeModeTab === "chat") {
+    sendAiPrompt(text);
+    return;
+  }
+
   const payload = { type: "text", text, senderId: me.uid, createdAt: serverTimestamp(), status: "sent", hiddenFor: [] };
   if (replyTo) { payload.replyTo = replyTo; replyTo = null; showReplyBar(); }
   addDoc(col(), payload).catch(e => errOnce("Send failed", e));
@@ -2997,7 +3178,7 @@ async function declineCall() {
   renderIncoming();
   try { await updateDoc(inc.ref, { status: "declined" }); } catch (e) {}
   if (me) {
-    addDoc(col(), { type: "call", callType: inc.type, result: "declined", senderId: inc.ref.id ? me.uid : me.uid,
+    addDoc(col(), { type: "call", callType: inc.type, result: "declined", senderId: me.uid,
       createdAt: serverTimestamp(), status: "sent", hiddenFor: [] }).catch(() => {});
   }
 }
