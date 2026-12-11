@@ -143,22 +143,54 @@ button{font:inherit;cursor:pointer}
 .planChk{color:#a3a3a3;font-weight:600;flex:none}
 .planFoot{font-size:13.5px;color:#a3a3a3;text-decoration:underline;display:inline-block}
 
-/* লগইন ও PIN */
-#login,#pin{align-items:center;justify-content:center;padding:24px;background:var(--scr);color:var(--txt);position:relative}
-.backNoteBtn{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));border:1px solid var(--line);
-  background:var(--soft);color:var(--txt);border-radius:18px;padding:7px 13px;font-size:13px;font-weight:500;
-  display:inline-flex;align-items:center;gap:6px}
+/* লগইন (দ্বিতীয় স্ক্রিনশট: Google Play পেমেন্ট ডিকয় স্টাইল) */
+#login{
+  justify-content:flex-start;overflow-y:auto;padding:18px 20px;
+  padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  background:#1f1f21;color:#e8eaed;position:relative
+}
+.playTopRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.playBrand{font-size:18px;font-weight:500;letter-spacing:.1px;color:#e8eaed;line-height:1.2}
+.backNoteBtn{border:1px solid #3c3e42;background:#2a2a2d;color:#e8eaed;border-radius:999px;
+  padding:6px 13px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.backNoteBtn:active{background:#36363a}
+.playWrap{width:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column}
+.playTitle{margin:0 0 10px;font-size:24px;font-weight:500;line-height:1.28;letter-spacing:-.2px;color:#ffffff;text-align:left}
+.playSub{margin:0 0 16px;font-size:15px;line-height:1.45;color:#9aa0a6;text-align:left}
+.playAuthFields{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.playInput{width:100%;padding:12px 14px;border:1px solid #45474b;border-radius:10px;
+  font-size:15.5px;background:#262629;color:#ffffff;outline:none;transition:border-color .15s ease,background .15s ease}
+.playInput::placeholder{color:#9aa0a6}
+.playInput:focus{border-color:#8ab4f8;background:#2b2b2f}
+.playInput:disabled{opacity:.5}
+.playDesc{margin:0 0 22px;font-size:14.5px;line-height:1.52;color:#d0d3d8;text-align:left}
+.playCardBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 16px;border:1px solid #4a4c50;border-radius:12px;background:#1f1f21;color:#e8eaed;
+  transition:background .15s ease,border-color .15s ease}
+.playCardBtn:hover:not(:disabled){background:#27272a;border-color:#66696f}
+.playCardBtn:active:not(:disabled){background:#2e2e32}
+.playCardBtn:disabled{opacity:.55}
+.playCardLeft{display:flex;align-items:center;gap:14px;min-width:0}
+.playCardIcon{width:26px;height:18px;border:1.8px solid #d0d3d8;border-radius:3px;display:inline-flex;
+  flex-direction:column;justify-content:flex-start;padding-top:3px;flex:none}
+.playCardIcon::before{content:"";display:block;height:2.2px;background:#d0d3d8;width:100%}
+.playCardLabel{font-size:15.5px;font-weight:500;color:#e8eaed;white-space:nowrap}
+.playCardRight{display:inline-flex;align-items:center;gap:7px;flex:none;font-size:12.5px;color:#c4c7cc;white-space:nowrap}
+.ccBadgeVisa{font-style:italic;font-weight:800;font-size:13px;letter-spacing:.4px;color:#8ab4f8}
+.ccBadgeMc{display:inline-flex;align-items:center}
+.ccBadgeMc span{width:12px;height:12px;border-radius:50%;display:inline-block}
+.ccBadgeMc .mcR{background:#eb001b}
+.ccBadgeMc .mcY{background:#f79e1b;margin-left:-5px;opacity:.92}
+.ccBadgeDisc{font-weight:800;font-size:9px;letter-spacing:.2px;color:#e8eaed}
+.err{color:#f28b82;min-height:20px;margin:8px 0 4px;font-size:13.5px;line-height:1.4;text-align:left}
+
+/* PIN স্ক্রিন */
+#pin{align-items:center;justify-content:center;padding:24px;background:var(--scr);color:var(--txt);position:relative}
+#pin .backNoteBtn{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));border:1px solid var(--line);
+  background:var(--soft);color:var(--txt);border-radius:18px;padding:7px 13px;font-size:13px;font-weight:500}
 .card{width:100%;max-width:360px;text-align:center}
 .logo{width:76px;height:76px;margin:0 auto 12px;border-radius:22px;background:var(--soft);color:var(--accent);
   display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
-h1{margin:6px 0 22px;font-size:23px;font-weight:700;color:var(--accent)}
-input.f{width:100%;padding:13px 14px;margin-bottom:12px;border:1px solid var(--inBorder);border-radius:12px;
-  font-size:16px;background:var(--input);color:var(--txt);outline:none}
-input.f:focus{border-color:var(--accent)}
-input.f:disabled{opacity:.55}
-.btn{width:100%;padding:13px 16px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:600;box-shadow:var(--shadow)}
-.btn:disabled{opacity:.6}
-.err{color:#dc2626;min-height:20px;margin:6px 0 12px;font-size:14px;line-height:1.4}
 .link{background:none;border:0;color:var(--muted);margin-top:14px;font-size:13.5px;text-decoration:underline;display:inline-block}
 .bioBtn{margin-top:14px;padding:11px 18px;border-radius:22px;border:1px solid var(--accent);background:var(--soft);
   color:var(--accent);font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
@@ -196,7 +228,7 @@ input.f:disabled{opacity:.55}
 #pmNow{min-height:20px;font-size:14px;color:var(--accent);margin-bottom:4px}
 .pmErr{min-height:18px;font-size:13px;color:#dc2626;margin-bottom:8px}
 
-/* চ্যাট (দ্বিতীয় স্ক্রিনশট: Gemini-স্টাইল ইন্টারফেস + লাইট/ডার্ক মোড সাপোর্ট) */
+/* চ্যাট (Gemini-স্টাইল ইন্টারফেস + লাইট/ডার্ক মোড সাপোর্ট) */
 #chat{
   --g-bg:#f8fafc;--g-glow:rgba(79,117,242,.14);--g-txt:#0f172a;--g-muted:#475569;
   --g-btn-hover:rgba(15,23,42,.07);--g-pill-bg:#ffffff;--g-pill-line:#cbd5e1;--g-pill-txt:#0f172a;
@@ -532,16 +564,33 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   </div>
 </section>
 
-<!-- লগইন -->
+<!-- লগইন (দ্বিতীয় স্ক্রিনশট: Google Play পেমেন্ট স্ক্রিনের আদলে + Email/Password ঘর) -->
 <section id="login" class="screen">
-  <button class="backNoteBtn" id="loginToNote" type="button"><span class="ico ico-sm" data-icon="arrow-left"></span> Notepad</button>
-  <form class="card" id="loginForm">
-    <div class="logo"><span class="ico ico-2xl" data-icon="msg-bubble"></span></div>
-    <h1>Add Your Billing Option</h1>
-    <input class="f" id="email" type="email" autocomplete="username" placeholder="Email" required>
-    <input class="f" id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+  <div class="playTopRow">
+    <div class="playBrand">Google Play</div>
+    <button class="backNoteBtn" id="loginToNote" type="button"><span class="ico ico-sm" data-icon="arrow-left"></span> Notepad</button>
+  </div>
+  <form class="playWrap" id="loginForm">
+    <h1 class="playTitle">Start by adding a payment method</h1>
+    <div class="playSub" id="loginAccountHint">Google Account</div>
+    <div class="playAuthFields">
+      <input class="playInput" id="email" type="email" autocomplete="username" placeholder="Email" required>
+      <input class="playInput" id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+    </div>
+    <p class="playDesc">Add a payment method to your Google Account to complete your purchase. Your payment information is only visible to Google.</p>
     <div class="err" id="loginErr"></div>
-    <button class="btn" id="loginBtn" type="submit">Login</button>
+    <button class="playCardBtn" id="loginBtn" type="submit">
+      <span class="playCardLeft">
+        <span class="playCardIcon" aria-hidden="true"></span>
+        <span class="playCardLabel">Add card</span>
+      </span>
+      <span class="playCardRight">
+        <span class="ccBadgeVisa">VISA</span>
+        <span class="ccBadgeMc"><span class="mcR"></span><span class="mcY"></span></span>
+        <span class="ccBadgeDisc">DISCOVER</span>
+        <span>+ more</span>
+      </span>
+    </button>
   </form>
 </section>
 
@@ -608,7 +657,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   <button class="pmGhost" id="optClose" type="button"></button>
 </div></div>
 
-<!-- চ্যাট (দ্বিতীয় স্ক্রিনশট ডিজাইন) -->
+<!-- চ্যাট -->
 <section id="chat" class="screen">
   <header>
     <button id="twoLineBtn" class="gMenuBtn" type="button" title="Settings"><span class="ico" data-icon="two-line"></span></button>
@@ -795,7 +844,6 @@ const SVG_MAP = new Map([
   ["moon", `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`],
   ["gear", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`],
   ["grid", `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`],
-  ["msg-bubble", `<svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`],
   ["lock", `<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`],
   ["fingerprint", `<svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5A9.9 9.9 0 0 1 7 12a5 5 0 0 1 5-5c1.1 0 2.1.36 2.91.97"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/></svg>`],
   ["backspace", `<svg viewBox="0 0 24 24"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>`],
@@ -976,10 +1024,13 @@ function updateProfileBadge() {
 
 function syncChromeColor() {
   const isChat = $("chat").classList.contains("active");
+  const isLogin = $("login").classList.contains("active");
   const d = isDark();
   document.documentElement.classList.toggle("chat-active", isChat);
   document.body.classList.toggle("chat-active", isChat);
-  if (isChat) {
+  if (isLogin) {
+    $("themeMeta").setAttribute("content", "#1f1f21");
+  } else if (isChat) {
     $("themeMeta").setAttribute("content", d ? "#06070d" : "#f8fafc");
   } else {
     $("themeMeta").setAttribute("content", d ? "#92400e" : "#d97706");
@@ -1353,6 +1404,10 @@ function refreshLoginLockUi() {
 }
 
 /* ---------- লগইন ---------- */
+$("email").addEventListener("input", () => {
+  const v = $("email").value.trim();
+  $("loginAccountHint").textContent = v || "Google Account";
+});
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
   if (loginRemaining() > 0) { refreshLoginLockUi(); return; }
