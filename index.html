@@ -105,6 +105,42 @@ button{font:inherit;cursor:pointer}
 .langOpt{border:1px solid var(--itemBorder);background:var(--item);color:var(--txt);border-radius:10px;padding:12px;font-size:15px;text-align:left}
 .langOpt.sel{border-color:var(--accent);font-weight:700}
 
+/* প্রো প্ল্যান পেজ (ডিকয় আপগ্রেড স্ক্রিন) */
+#plan{background:#121212;color:#f5f5f5;overflow-y:auto;padding:16px 20px;
+  padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.planTop{display:flex;align-items:center}
+.planClose{border:0;background:none;color:#e5e5e5;width:40px;height:40px;margin-left:-8px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center}
+.planClose:active{background:rgba(255,255,255,.1)}
+.planWrap{width:100%;max-width:420px;margin:0 auto;display:flex;flex-direction:column}
+.planTitle{margin:10px 0 8px;text-align:center;font-size:28px;font-weight:700;letter-spacing:-.3px;color:#ffffff}
+.planSub{margin:0 0 26px;text-align:center;font-size:16px;color:#b8b8b8}
+.planCard{background:#1b1b1b;border:1px solid #2c2c2c;border-radius:18px;overflow:hidden}
+.planCardTop{padding:20px 18px 18px}
+.planName{font-size:24px;font-weight:700;color:#ffffff;margin:0 0 4px}
+.planDesc{font-size:14.5px;color:#b8b8b8;margin:0 0 18px}
+.planGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.planOpt{border:1.5px solid #353535;background:#202020;border-radius:14px;padding:14px 13px;cursor:pointer;
+  transition:border-color .15s ease,background .15s ease;user-select:none}
+.planOpt.sel{border-color:#699bf7;background:#1e2633}
+.planOptHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;min-height:24px}
+.planRadio{width:22px;height:22px;border-radius:50%;border:1.8px solid #6b7280;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.planOpt.sel .planRadio{border-color:#699bf7;background:#699bf7}
+.planOpt.sel .planRadio::after{content:"";width:8px;height:8px;border-radius:50%;background:#121212}
+.planBadge{background:#24344d;color:#7cb2ff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.planPrice{font-size:22px;font-weight:700;color:#ffffff;margin-bottom:3px}
+.planCycle{font-size:13.5px;color:#b8b8b8}
+.planCta{width:100%;border:0;border-radius:999px;padding:14px 18px;background:#f5f5f5;color:#111111;
+  font-size:16px;font-weight:600;transition:transform .12s ease,opacity .15s ease}
+.planCta:active{transform:scale(.98);opacity:.9}
+.planCancel{text-align:center;font-size:13.5px;color:#b8b8b8;margin-top:12px}
+.planCardBot{border-top:1px solid #2c2c2c;padding:18px 18px 20px}
+.planFeatHead{font-size:14.5px;color:#e5e5e5;margin:0 0 12px}
+.planList{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:11px}
+.planList li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:#e5e5e5;line-height:1.4}
+.planChk{color:#a3a3a3;font-weight:600;flex:none}
+.planFoot{font-size:13.5px;color:#a3a3a3;text-decoration:underline;display:inline-block}
+
 /* লগইন ও PIN */
 #login,#pin{align-items:center;justify-content:center;padding:24px;background:var(--scr);color:var(--txt);position:relative}
 .backNoteBtn{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));border:1px solid var(--line);
@@ -117,9 +153,10 @@ h1{margin:6px 0 22px;font-size:23px;font-weight:700;color:var(--accent)}
 input.f{width:100%;padding:13px 14px;margin-bottom:12px;border:1px solid var(--inBorder);border-radius:12px;
   font-size:16px;background:var(--input);color:var(--txt);outline:none}
 input.f:focus{border-color:var(--accent)}
+input.f:disabled{opacity:.55}
 .btn{width:100%;padding:13px 16px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:600;box-shadow:var(--shadow)}
 .btn:disabled{opacity:.6}
-.err{color:#dc2626;min-height:20px;margin:6px 0 12px;font-size:14px}
+.err{color:#dc2626;min-height:20px;margin:6px 0 12px;font-size:14px;line-height:1.4}
 .link{background:none;border:0;color:var(--muted);margin-top:14px;font-size:13.5px;text-decoration:underline;display:inline-block}
 .bioBtn{margin-top:14px;padding:11px 18px;border-radius:22px;border:1px solid var(--accent);background:var(--soft);
   color:var(--accent);font-size:14.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
@@ -363,12 +400,53 @@ header #clearBtn{margin-right:2px}
   </div>
 </div>
 
+<!-- প্রো প্ল্যান পেজ -->
+<section id="plan" class="screen">
+  <div class="planTop">
+    <button class="planClose" id="planToNote" type="button" aria-label="Close"><span class="ico ico-lg" data-icon="x"></span></button>
+  </div>
+  <div class="planWrap">
+    <h2 class="planTitle">Get more NotePad</h2>
+    <p class="planSub">Choose the plan right for you</p>
+    <div class="planCard">
+      <div class="planCardTop">
+        <div class="planName">Pro</div>
+        <div class="planDesc">For everyday productivity</div>
+        <div class="planGrid">
+          <div class="planOpt sel" id="planMonthly" role="button" tabindex="0">
+            <div class="planOptHead"><span class="planRadio"></span></div>
+            <div class="planPrice">$20</div>
+            <div class="planCycle">Billed monthly</div>
+          </div>
+          <div class="planOpt" id="planAnnual" role="button" tabindex="0">
+            <div class="planOptHead"><span class="planRadio"></span><span class="planBadge">Save 10%</span></div>
+            <div class="planPrice">$216</div>
+            <div class="planCycle">Billed annually</div>
+          </div>
+        </div>
+        <button class="planCta" id="getProBtn" type="button">Get Pro plan</button>
+        <div class="planCancel">Cancel anytime</div>
+      </div>
+      <div class="planCardBot">
+        <div class="planFeatHead">Everything in Free, plus:</div>
+        <ul class="planList">
+          <li><span class="planChk">✓</span><span>More usage*</span></li>
+          <li><span class="planChk">✓</span><span>Access Claude Code</span></li>
+          <li><span class="planChk">✓</span><span>Access more Claude models</span></li>
+          <li><span class="planChk">✓</span><span>Organize chats and documents with unlimited Projects</span></li>
+        </ul>
+        <span class="planFoot">Usage limits apply</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- লগইন -->
 <section id="login" class="screen">
   <button class="backNoteBtn" id="loginToNote" type="button"><span class="ico ico-sm" data-icon="arrow-left"></span> Notepad</button>
   <form class="card" id="loginForm">
     <div class="logo"><span class="ico ico-2xl" data-icon="msg-bubble"></span></div>
-    <h1>Chat Gpt 2.0</h1>
+    <h1>Add Your Billing Option</h1>
     <input class="f" id="email" type="email" autocomplete="username" placeholder="Email" required>
     <input class="f" id="password" type="password" autocomplete="current-password" placeholder="Password" required>
     <div class="err" id="loginErr"></div>
@@ -575,6 +653,7 @@ const REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🙏"];
 const PIN_KEY = "cc_pin_hash", BIO_KEY = "cc_bio_cred", LANG_KEY = "cc_lang";
 const PIN_MODE_KEY = "cc_pin_mode", PIN_OFFSET_KEY = "cc_pin_offset";
 const LOCK_UNTIL_KEY = "cc_lock_until", LOCK_LEVEL_KEY = "cc_lock_level", LOCK_CNT_KEY = "cc_lock_cnt";
+const LOGIN_UNTIL_KEY = "cc_login_until", LOGIN_STAGE_KEY = "cc_login_stage", LOGIN_CNT_KEY = "cc_login_cnt";
 const THEME_KEY = "cc_theme", NP_LANG_KEY = "np_lang";
 const NOTES_LIST_KEY = "np_saved_notes", NOTE_DRAFT_KEY = "np_current_draft";
 
@@ -634,6 +713,8 @@ const E = {
   invCred: "Invalid email or password", netErr: "No internet connection",
   manyReq: "Too many attempts, try again later", unauthDom: "Domain not in Authorized domains",
   loginFail: "Login failed: ",
+  loginWarn1: "Invalid email or password. 1 more wrong attempt will suspend for 10 minutes.",
+  loginSusp: t => `Suspended. Try again in ${t}`,
   enterPin: "Enter PIN", setPin: "Set a new 4-digit PIN", confirmPin: "Re-enter the same PIN",
   mismatchPin: "PIN did not match, try again",
   wrongPin1: "Wrong PIN. One more wrong attempt will lock for 10 minutes.",
@@ -745,7 +826,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let me = null, unlocked = false, unsub = null, lastDocs = [], hiddenAt = 0;
-let msgLimit = MSG_PAGE, keepAnchor = false, inToolbox = false;
+let msgLimit = MSG_PAGE, keepAnchor = false, inToolbox = false, planPassed = false;
 
 function show(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -930,10 +1011,28 @@ function renderSearch() {
 $("npSearch").addEventListener("input", renderSearch);
 $("npSearchClear").onclick = clearSearch;
 
+/* ---------- প্রো প্ল্যান পেজ ---------- */
+let selectedPlan = "monthly";
+function selectPlan(p) {
+  selectedPlan = p;
+  $("planMonthly").classList.toggle("sel", p === "monthly");
+  $("planAnnual").classList.toggle("sel", p === "annual");
+}
+$("planMonthly").onclick = () => selectPlan("monthly");
+$("planAnnual").onclick = () => selectPlan("annual");
+$("planMonthly").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPlan("monthly"); } });
+$("planAnnual").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPlan("annual"); } });
+
 $("mToolbox").onclick = () => {
   $("npMenu").classList.remove("show");
   inToolbox = true;
-  if (!me) show("login");
+  planPassed = false;
+  show("plan");
+};
+
+$("getProBtn").onclick = () => {
+  planPassed = true;
+  if (!me) { show("login"); refreshLoginLockUi(); }
   else if (unlocked) enterChat();
   else startPin();
 };
@@ -947,7 +1046,7 @@ function closeOverlays() {
   $("mediaViewer").classList.remove("show");
 }
 function closeAllModals() {
-  clearInterval(lockTicker); clearInterval(oldTicker);
+  clearInterval(lockTicker); clearInterval(oldTicker); clearInterval(loginTicker);
   $("setModal").classList.remove("show");
   $("optModal").classList.remove("show");
   $("pinModeModal").classList.remove("show");
@@ -955,11 +1054,13 @@ function closeAllModals() {
 function returnToNotepad() {
   if (call) endCall(true);
   inToolbox = false;
+  planPassed = false;
   unlocked = false;
   pinBuf = ""; pinFirst = null; bioPassed = false;
   closeSheet(); closeDelSheet(); closeOverlays(); closeAllModals();
   show("notepad");
 }
+$("planToNote").onclick = returnToNotepad;
 $("loginToNote").onclick = returnToNotepad;
 $("pinToNote").onclick = returnToNotepad;
 
@@ -1016,37 +1117,93 @@ function confirmBox(text, yesLabel = E.yes, noLabel = E.no) {
 }
 const fmtDur = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
 
+/* ---------- ভুল লগইন সাসপেন্ড সিস্টেম ---------- */
+const numLS = k => Number(localStorage.getItem(k) || 0);
+const fmtMs = ms => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+
+let loginTicker = null;
+const loginRemaining = () => Math.max(0, numLS(LOGIN_UNTIL_KEY) - Date.now());
+function registerLoginWrong() {
+  let stage = numLS(LOGIN_STAGE_KEY), cnt = numLS(LOGIN_CNT_KEY), mins = 0;
+  if (stage === 0) {
+    cnt++;
+    if (cnt >= 2) { mins = 10; stage = 1; cnt = 0; }
+  } else {
+    mins = 60;
+  }
+  localStorage.setItem(LOGIN_CNT_KEY, String(cnt));
+  localStorage.setItem(LOGIN_STAGE_KEY, String(stage));
+  if (mins) localStorage.setItem(LOGIN_UNTIL_KEY, String(Date.now() + mins * 60000));
+  return mins;
+}
+function resetLoginLock() {
+  [LOGIN_UNTIL_KEY, LOGIN_STAGE_KEY, LOGIN_CNT_KEY].forEach(k => localStorage.removeItem(k));
+  clearInterval(loginTicker);
+}
+function refreshLoginLockUi() {
+  clearInterval(loginTicker);
+  const tick = () => {
+    const r = loginRemaining();
+    const suspended = r > 0;
+    $("email").disabled = suspended;
+    $("password").disabled = suspended;
+    $("loginBtn").disabled = suspended;
+    if (suspended) {
+      $("loginErr").textContent = E.loginSusp(fmtMs(r));
+    } else {
+      if ($("loginErr").textContent.startsWith("Suspended.")) $("loginErr").textContent = "";
+      clearInterval(loginTicker);
+    }
+  };
+  tick();
+  if (loginRemaining() > 0) loginTicker = setInterval(tick, 1000);
+}
+
 /* ---------- লগইন ---------- */
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
+  if (loginRemaining() > 0) { refreshLoginLockUi(); return; }
   const email = $("email").value.trim().toLowerCase();
   $("loginErr").textContent = "";
   $("loginBtn").disabled = true;
   try {
     await signInWithEmailAndPassword(auth, email, $("password").value);
+    resetLoginLock();
   } catch (err) {
-    const m = {
-      "auth/invalid-credential": E.invCred,
-      "auth/wrong-password": E.invCred,
-      "auth/network-request-failed": E.netErr,
-      "auth/too-many-requests": E.manyReq,
-      "auth/unauthorized-domain": E.unauthDom
-    };
-    $("loginErr").textContent = m[err.code] || (E.loginFail + err.code);
+    const credCodes = new Set(["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found", "auth/invalid-email"]);
+    if (credCodes.has(err.code)) {
+      const mins = registerLoginWrong();
+      if (mins) {
+        refreshLoginLockUi();
+        return;
+      } else {
+        $("loginErr").textContent = E.loginWarn1;
+      }
+    } else {
+      const m = {
+        "auth/network-request-failed": E.netErr,
+        "auth/too-many-requests": E.manyReq,
+        "auth/unauthorized-domain": E.unauthDom
+      };
+      $("loginErr").textContent = m[err.code] || (E.loginFail + err.code);
+    }
   }
-  $("loginBtn").disabled = false;
+  if (loginRemaining() <= 0) $("loginBtn").disabled = false;
 });
 
 onAuthStateChanged(auth, user => {
   if (!user) {
     me = null; unlocked = false; stopChat(); stopCalls(); stopPresence();
-    if (inToolbox) show("login"); else show("notepad");
+    if (!inToolbox) show("notepad");
+    else if (!planPassed) show("plan");
+    else { show("login"); refreshLoginLockUi(); }
     return;
   }
   me = user;
   startRingListener();
   startPresence();
   if (!inToolbox) { show("notepad"); return; }
+  if (!planPassed) { show("plan"); return; }
   if (unlocked) enterChat(); else startPin();
 });
 
@@ -1074,7 +1231,6 @@ $("forgot").onclick = async () => {
 };
 
 /* ---------- ভুল-PIN লকআউট ---------- */
-const numLS = k => Number(localStorage.getItem(k) || 0);
 const lockRemaining = () => Math.max(0, numLS(LOCK_UNTIL_KEY) - Date.now());
 function registerWrong() {
   let level = numLS(LOCK_LEVEL_KEY), cnt = numLS(LOCK_CNT_KEY), mins = 0;
@@ -1086,7 +1242,6 @@ function registerWrong() {
   return mins;
 }
 function resetLock() { [LOCK_UNTIL_KEY, LOCK_LEVEL_KEY, LOCK_CNT_KEY].forEach(k => localStorage.removeItem(k)); }
-const fmtMs = ms => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
 
 /* ---------- ফিঙ্গারপ্রিন্ট (WebAuthn) ---------- */
 function bioSupported() {
