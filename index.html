@@ -251,11 +251,17 @@ html[data-theme="dark"] .gModelSub.typing{color:#93c5fd}
 .gAvatarBtn:active{opacity:.88;transform:scale(.96)}
 
 /* হেডার ড্রপডাউন মেনু (Gemini Auto / Upgrade) */
-.gDropMenu{position:fixed;left:12px;top:calc(54px + env(safe-area-inset-top));min-width:236px;
+.gDropMenu{position:fixed;left:12px;top:calc(54px + env(safe-area-inset-top));min-width:248px;max-width:calc(100vw - 24px);
   background:var(--g-menu-bg);color:var(--g-txt);border:1px solid var(--g-menu-line);border-radius:16px;
   box-shadow:0 14px 36px rgba(0,0,0,.35);padding:6px;display:none;flex-direction:column;z-index:46}
 .gDropMenu.rightAlign{left:auto;right:12px}
 .gDropMenu.show{display:flex}
+.gDropStatus{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:11px;
+  font-size:12.5px;color:var(--g-menu-meta);background:var(--g-menu-hover);margin-bottom:4px;line-height:1.35}
+.gDropStatus .dotSt{width:8px;height:8px;border-radius:50%;background:#9ca3af;flex:none}
+.gDropStatus.on .dotSt{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.2)}
+.gDropStatus.on{color:#10b981;font-weight:600}
+html[data-theme="dark"] .gDropStatus.on{color:#6ee7b7}
 .gDropItem{border:0;background:none;color:var(--g-txt);padding:11px 13px;border-radius:11px;
   font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
 .gDropItem:active{background:var(--g-menu-hover)}
@@ -620,10 +626,11 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
     </div>
   </header>
 
-  <!-- Gemini Auto পপআপ মেনু (30s Auto-Delete) -->
+  <!-- Gemini Auto পপআপ মেনু (অ্যাকাউন্ট স্ট্যাটাস + 30s Auto-Delete) -->
   <div id="autoDelMenu" class="gDropMenu">
+    <div id="adPartnerStatus" class="gDropStatus"><span class="dotSt"></span><span id="adPartnerText"></span></div>
     <button id="adBtn" class="gDropItem" type="button"></button>
-    <div id="ver" class="gDropMeta num-tab">v13</div>
+    <div id="ver" class="gDropMeta num-tab">v14</div>
   </div>
 
   <!-- Upgrade পপআপ মেনু (Voice Call / Video Call) -->
@@ -868,6 +875,7 @@ const I18N = {
     you: "আপনি", partner: "সঙ্গী", noOrig: "মূল মেসেজটি আর নেই",
     allCleared: "সব মেসেজ মুছে গেছে",
     today: "আজ", yesterday: "গতকাল",
+    statusLabel: "অ্যাকাউন্ট স্ট্যাটাস",
     neverOnline: "এখনও অনলাইনে আসেননি", typing: "টাইপ করছে…", online: "অনলাইন", lastSeen: "সর্বশেষ অনলাইনে: ",
     voiceCall: "ভয়েস কল", videoCall: "ভিডিও কল", missed: "মিসড", noAnswer: "কেউ ধরেননি",
     cancelledByMe: "কেটে দিয়েছেন", declined: "প্রত্যাখ্যাত", declinedByMe: "আপনি কেটে দিয়েছেন", failedConn: "সংযোগ হয়নি",
@@ -901,6 +909,7 @@ const I18N = {
     you: "You", partner: "Partner", noOrig: "Original message not found",
     allCleared: "All messages cleared",
     today: "Today", yesterday: "Yesterday",
+    statusLabel: "Account status",
     neverOnline: "Not online yet", typing: "typing…", online: "Online", lastSeen: "Last seen: ",
     voiceCall: "Voice call", videoCall: "Video call", missed: "Missed", noAnswer: "No answer",
     cancelledByMe: "Cancelled", declined: "Declined", declinedByMe: "You declined", failedConn: "Connection failed",
@@ -1225,6 +1234,7 @@ function toggleChatMenu(id, e) {
   closeChatMenus();
   if (willOpen) {
     if (id === "plusMenu") positionPlusMenu();
+    if (id === "autoDelMenu") renderPresence();
     target.classList.add("show");
   }
 }
@@ -1842,11 +1852,29 @@ function stopPresence() {
   clearInterval(presTimer); presTimer = null;
   if (usersUnsub) { usersUnsub(); usersUnsub = null; }
   partner = null;
+  renderPresence();
+}
+function formatLastSeen(ms) {
+  if (!ms) return T("neverOnline");
+  const d = new Date(ms);
+  const now = new Date();
+  const timeStr = fmtTime(d);
+  if (d.toDateString() === now.toDateString()) return `${T("lastSeen")}${T("today")}, ${timeStr}`;
+  const y = new Date(); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return `${T("lastSeen")}${T("yesterday")}, ${timeStr}`;
+  const dateStr = d.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-US", { day: "numeric", month: "short" });
+  return `${T("lastSeen")}${dateStr}, ${timeStr}`;
 }
 function renderPresence() {
   const box = $("presence"), txt = $("pText");
+  const mBox = $("adPartnerStatus"), mTxt = $("adPartnerText");
   if (!partner || !partner.lastActive) {
-    box.classList.remove("on", "typing"); txt.textContent = ""; return;
+    box.classList.remove("on", "typing"); txt.textContent = "";
+    if (mBox && mTxt) {
+      mBox.classList.remove("on");
+      mTxt.textContent = `${T("statusLabel")}: ${T("neverOnline")}`;
+    }
+    return;
   }
   const ms = partner.lastActive.toMillis();
   const on = partner.online === true && Date.now() - ms < ONLINE_WINDOW_MS;
@@ -1857,6 +1885,13 @@ function renderPresence() {
   if (typing) txt.textContent = "· " + T("typing");
   else if (on) txt.textContent = "· " + T("online");
   else txt.textContent = "";
+
+  if (mBox && mTxt) {
+    mBox.classList.toggle("on", on);
+    if (typing) mTxt.textContent = `${T("statusLabel")}: ${T("online")} (${T("typing")})`;
+    else if (on) mTxt.textContent = `${T("statusLabel")}: ${T("online")}`;
+    else mTxt.textContent = `${T("statusLabel")}: ${formatLastSeen(ms)}`;
+  }
 }
 
 /* ---------- মিডিয়া ---------- */
@@ -2262,7 +2297,7 @@ $("adBtn").onclick = () => {
 $("ver").onclick = () => {
   const f = ms => ms ? new Date(ms).toLocaleTimeString() : "—";
   const last = lastDocs.length ? lastDocs[lastDocs.length - 1].data({ serverTimestamps: "estimate" }) : null;
-  toast("v13 | Auto: " + (autoDelete ? "ON" : "OFF")
+  toast("v14 | Auto: " + (autoDelete ? "ON" : "OFF")
     + " | Since: " + f(enabledAtMs)
     + " | Last: " + (last ? (last.status || "sent") + ", seenAt=" + (last.seenAt ? f(last.seenAt.toMillis()) : "none") : "—")
     + " | Now: " + f(Date.now()), 9000);
