@@ -47,6 +47,7 @@ button{font:inherit;cursor:pointer}
 .ico{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ico svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ico-sm{width:16px;height:16px}
+.ico-md{width:22px;height:22px}
 .ico-lg{width:24px;height:24px}
 .ico-xl{width:34px;height:34px}
 .ico-2xl{width:54px;height:54px}
@@ -263,15 +264,17 @@ html[data-theme="dark"] #chat{
 .gMenuBtn{width:38px;height:38px;border:0;background:none;color:var(--g-txt);border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .gMenuBtn:active{background:var(--g-btn-hover)}
-.gModelWrap{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.gModelWrap{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:2px}
 .gModelBtn{border:0;background:none;color:var(--g-txt);width:auto;height:auto;border-radius:10px;
-  padding:6px 8px;display:inline-flex;align-items:center;gap:6px;font-size:17px;font-weight:500;letter-spacing:-.2px;white-space:nowrap}
+  padding:6px 6px 6px 8px;display:inline-flex;align-items:center;gap:4px;font-size:17px;font-weight:500;letter-spacing:-.2px;white-space:nowrap}
 .gModelBtn:active{background:var(--g-btn-hover)}
-.gModelSub{font-size:11px;color:var(--g-muted);margin-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gModelSub.on{color:#10b981}
-html[data-theme="dark"] .gModelSub.on{color:#6ee7b7}
-.gModelSub.typing{color:#3b82f6;font-style:italic}
-html[data-theme="dark"] .gModelSub.typing{color:#93c5fd}
+.gArrowBtn{width:38px;height:38px;border:0;background:none;color:var(--g-txt);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.gArrowBtn:active{background:var(--g-btn-hover)}
+.gTypingPill{display:none;align-items:center;gap:5px;margin:2px 14px 4px;padding:4px 10px;border-radius:12px;
+  background:var(--g-card-bg);border:1px solid var(--g-card-line);font-size:12px;color:#2563eb;font-weight:500;align-self:flex-start}
+html[data-theme="dark"] .gTypingPill{color:#93c5fd}
+.gTypingPill.show{display:inline-flex}
 .gRight{display:flex;align-items:center;gap:8px;flex:none}
 .gEditBtn{width:36px;height:36px;border:0;background:none;color:var(--g-txt);border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;padding:0}
@@ -284,13 +287,13 @@ html[data-theme="dark"] .gModelSub.typing{color:#93c5fd}
 .gAvatarBtn:active{opacity:.88;transform:scale(.96)}
 
 /* হেডার ড্রপডাউন মেনু */
-.gDropMenu{position:fixed;left:12px;top:calc(54px + env(safe-area-inset-top));min-width:248px;max-width:calc(100vw - 24px);
+.gDropMenu{position:fixed;left:12px;top:calc(54px + env(safe-area-inset-top));min-width:254px;max-width:calc(100vw - 24px);
   background:var(--g-menu-bg);color:var(--g-txt);border:1px solid var(--g-menu-line);border-radius:16px;
   box-shadow:0 14px 36px rgba(0,0,0,.35);padding:6px;display:none;flex-direction:column;z-index:46}
 .gDropMenu.rightAlign{left:auto;right:12px}
 .gDropMenu.show{display:flex}
-.gDropStatus{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:11px;
-  font-size:12.5px;color:var(--g-menu-meta);background:var(--g-menu-hover);margin-bottom:4px;line-height:1.35}
+.gDropStatus{display:flex;align-items:center;gap:8px;padding:10px 13px;border-radius:11px;
+  font-size:12.5px;color:var(--g-menu-meta);background:var(--g-menu-hover);margin-top:4px;line-height:1.35}
 .gDropStatus .dotSt{width:8px;height:8px;border-radius:50%;background:#9ca3af;flex:none}
 .gDropStatus.on .dotSt{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.2)}
 .gDropStatus.on{color:#10b981;font-weight:600}
@@ -301,7 +304,7 @@ html[data-theme="dark"] .gDropStatus.on{color:#6ee7b7}
 .gDropLeft{display:inline-flex;align-items:center;gap:10px}
 .gDropBadge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--g-badge-bg);color:var(--g-badge-txt)}
 .gDropBadge.active{background:var(--g-badge-on-bg);color:var(--g-badge-on-txt)}
-.gDropMeta{font-size:11.5px;color:var(--g-menu-meta);padding:6px 13px 8px;border-top:1px solid var(--g-menu-line);margin-top:4px;cursor:pointer}
+.gDropMeta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--g-menu-meta);padding:8px 13px 6px;border-top:1px solid var(--g-menu-line);margin-top:4px;cursor:pointer}
 
 /* + বাটনের ঠিক ওপরে খোলা পপআপ মেনু */
 .gPlusWrap{position:relative;flex:none;display:inline-flex;align-items:center}
@@ -454,6 +457,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
 #remoteV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0f172a}
 #localV{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:96px;height:128px;object-fit:cover;
   border-radius:12px;background:#000;transform:scaleX(-1);z-index:3;display:none;border:2px solid rgba(255,255,255,.5)}
+#localV.backCam{transform:none}
 #call.vid #localV{display:block}
 #minBtn{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:4;width:40px;height:40px;border:0;
   border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:inline-flex;align-items:center;justify-content:center}
@@ -465,13 +469,13 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .voiceAv{position:relative;z-index:2;margin:auto;width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.12);
   color:#fff;display:flex;align-items:center;justify-content:center}
 #call.vid .voiceAv{display:none}
-.ctrls{position:relative;z-index:3;display:flex;gap:22px;margin-top:auto;margin-bottom:calc(36px + env(safe-area-inset-bottom))}
+.ctrls{position:relative;z-index:3;display:flex;gap:18px;margin-top:auto;margin-bottom:calc(36px + env(safe-area-inset-bottom))}
 .cb{width:62px;height:62px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;
   display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
 .cb.off{background:#ffffff;color:#111827}
 .cb.end{background:#dc2626}
 .cb.ok{background:#16a34a}
-#call:not(.vid) #camBtn{display:none}
+#call:not(.vid) #camBtn,#call:not(.vid) #flipCamBtn{display:none}
 .miniBar{display:none}
 #call.mini{inset:auto;right:10px;bottom:96px;width:116px;height:164px;border-radius:14px;overflow:hidden;
   box-shadow:var(--popShadow);border:2px solid rgba(255,255,255,.35);touch-action:none}
@@ -535,7 +539,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
     <button class="planClose" id="planToNote" type="button" aria-label="Close"><span class="ico ico-lg" data-icon="x"></span></button>
   </div>
   <div class="planWrap">
-    <h2 class="planTitle">Get more NotePad</h2>
+    <h2 class="planTitle">Get NotePad Pro Plan</h2>
     <p class="planSub">Choose the plan right for you</p>
     <div class="planCard">
       <div class="planCardTop">
@@ -680,9 +684,10 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
     <div class="gModelWrap">
       <button id="geminiModelBtn" class="gModelBtn" type="button">
         <span id="hdrModeLabel">Gemini Auto</span>
-        <span class="ico ico-sm" data-icon="chevron-down"></span>
       </button>
-      <span id="presence" class="gModelSub"><span id="pText"></span></span>
+      <button id="arrowMenuBtn" class="gArrowBtn" type="button" title="Options">
+        <span class="ico ico-md" data-icon="chevron-down"></span>
+      </button>
     </div>
     <div class="gRight">
       <button id="clearBtn" class="gEditBtn" type="button" title="New / Clear"><span class="ico" data-icon="compose-edit"></span></button>
@@ -691,13 +696,11 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
     </div>
   </header>
 
-  <!-- Gemini Auto পপআপ মেনু (Chat/Task সুইচ + অ্যাকাউন্ট স্ট্যাটাস + 30s Auto-Delete) -->
+  <!-- বড় ডাউন অ্যারো পপআপ মেনু (30s Auto-Delete + Online/Offline/Typing Notification + Version Logo) -->
   <div id="autoDelMenu" class="gDropMenu">
-    <button id="switchAiBtn" class="gDropItem" type="button"></button>
-    <button id="switchPartnerBtn" class="gDropItem" type="button"></button>
-    <div id="adPartnerStatus" class="gDropStatus"><span class="dotSt"></span><span id="adPartnerText"></span></div>
     <button id="adBtn" class="gDropItem" type="button"></button>
-    <div id="ver" class="gDropMeta num-tab">v16</div>
+    <div id="adPartnerStatus" class="gDropStatus"><span class="dotSt"></span><span id="adPartnerText"></span></div>
+    <div id="ver" class="gDropMeta num-tab"><span class="ico ico-sm" data-icon="shield-check"></span><span>v17</span></div>
   </div>
 
   <!-- Upgrade পপআপ মেনু (Voice Call / Video Call) -->
@@ -705,6 +708,9 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
     <button id="callV" class="gDropItem" type="button"></button>
     <button id="callVid" class="gDropItem" type="button"></button>
   </div>
+
+  <!-- পার্টনার টাইপিং নোটিফিকেশন পিল -->
+  <div id="typingBanner" class="gTypingPill"><span class="ico ico-sm" data-icon="msg-circle"></span><span id="typingBannerText"></span></div>
 
   <div id="list"></div>
 
@@ -784,6 +790,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   <div class="ctrls">
     <button class="cb" id="muteBtn" type="button" title="Mute"></button>
     <button class="cb" id="camBtn" type="button" title="Camera"></button>
+    <button class="cb" id="flipCamBtn" type="button" title="Flip Camera"><span class="ico ico-lg" data-icon="flip-cam"></span></button>
     <button class="cb end" id="hangBtn" type="button" title="End Call"><span class="ico ico-lg" data-icon="phone-off"></span></button>
   </div>
   <div class="miniBar"><span id="miniTime" class="num-tab"></span><button id="miniHang" type="button"><span class="ico ico-sm" data-icon="phone-off"></span></button></div>
@@ -865,6 +872,7 @@ const SVG_MAP = new Map([
   ["key", `<svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11.2 11.8L21 2"/><path d="M18 5l3 3"/></svg>`],
   ["phone", `<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`],
   ["video", `<svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`],
+  ["flip-cam", `<svg viewBox="0 0 24 24"><path d="M20 7h-3.2L15 5H9L7.2 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M9 13a3 3 0 0 1 5.2-2.1"/><polyline points="14.5 9.2 14.5 11.3 12.4 11.3"/><path d="M15 14a3 3 0 0 1-5.2 2.1"/><polyline points="9.5 17.8 9.5 15.7 11.6 15.7"/></svg>`],
   ["trash", `<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>`],
   ["logout-door", `<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`],
   ["timer", `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="13" x2="15" y2="15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>`],
@@ -940,15 +948,15 @@ const I18N = {
     you: "আপনি", partner: "সঙ্গী", noOrig: "মূল মেসেজটি আর নেই",
     allCleared: "সব মেসেজ মুছে গেছে",
     aiCleared: "নতুন Gemini চ্যাট শুরু হয়েছে",
-    aiModeOpt: "Chat (Gemini AI)", partnerModeOpt: "Task (পার্টনার চ্যাট)",
+    aiModeOpt: "Gemini Chat", partnerModeOpt: "Gemini Task",
     apiKeyOpt: "Gemini API Key সেট করুন",
     apiKeySaved: "Gemini API Key সেভ হয়েছে",
     apiKeyMissing: "আগে সেটিংস থেকে আপনার Gemini API Key (AQ...) দিন",
     aiThinking: "Gemini ভাবছে…",
     aiOnlyText: "Gemini AI মোডে শুধু টেক্সট প্রশ্ন করা যাবে। ছবি/ভয়েস/কলের জন্য Task মোডে যান।",
     today: "আজ", yesterday: "গতকাল",
-    statusLabel: "অ্যাকাউন্ট স্ট্যাটাস",
-    neverOnline: "এখনও অনলাইনে আসেননি", typing: "টাইপ করছে…", online: "অনলাইন", lastSeen: "সর্বশেষ অনলাইনে: ",
+    statusLabel: "স্ট্যাটাস",
+    neverOnline: "অফলাইন (এখনও অনলাইনে আসেননি)", typing: "টাইপ করছে…", online: "অনলাইন", offline: "অফলাইন", lastSeen: "অফলাইন · সর্বশেষ: ",
     voiceCall: "ভয়েস কল", videoCall: "ভিডিও কল", missed: "মিসড", noAnswer: "কেউ ধরেননি",
     cancelledByMe: "কেটে দিয়েছেন", declined: "প্রত্যাখ্যাত", declinedByMe: "আপনি কেটে দিয়েছেন", failedConn: "সংযোগ হয়নি",
     inVoice: "ভয়েস কল আসছে…", inVideo: "ভিডিও কল আসছে…",
@@ -981,15 +989,15 @@ const I18N = {
     you: "You", partner: "Partner", noOrig: "Original message not found",
     allCleared: "All messages cleared",
     aiCleared: "New Gemini chat started",
-    aiModeOpt: "Chat (Gemini AI)", partnerModeOpt: "Task (Partner Chat)",
+    aiModeOpt: "Gemini Chat", partnerModeOpt: "Gemini Task",
     apiKeyOpt: "Set Gemini API Key",
     apiKeySaved: "Gemini API Key saved",
     apiKeyMissing: "Please set your Gemini API Key (AQ...) in Settings first",
     aiThinking: "Gemini is thinking…",
     aiOnlyText: "Only text prompts are supported in Gemini AI mode. Switch to Task for media/calls.",
     today: "Today", yesterday: "Yesterday",
-    statusLabel: "Account status",
-    neverOnline: "Not online yet", typing: "typing…", online: "Online", lastSeen: "Last seen: ",
+    statusLabel: "Status",
+    neverOnline: "Offline (Not online yet)", typing: "typing…", online: "Online", offline: "Offline", lastSeen: "Offline · Last seen: ",
     voiceCall: "Voice call", videoCall: "Video call", missed: "Missed", noAnswer: "No answer",
     cancelledByMe: "Cancelled", declined: "Declined", declinedByMe: "You declined", failedConn: "Connection failed",
     inVoice: "Incoming voice call…", inVideo: "Incoming video call…",
@@ -1047,25 +1055,26 @@ const db = getFirestore(app);
 
 let me = null, unlocked = false, unsub = null, lastDocs = [], offlineSince = 0;
 let msgLimit = MSG_PAGE, keepAnchor = false, inToolbox = false, planPassed = false;
-/* activeModeTab: "chat" = Gemini AI মোড, "task" = পার্টনারের সাথে মূল চ্যাট */
+/* activeModeTab: "chat" = Gemini Chat মোড, "task" = Gemini Task (পার্টনার চ্যাট) মোড */
 let activeModeTab = "chat";
 let aiHistory = [], aiBusy = false;
 
 function setChatMode(mode) {
   activeModeTab = mode === "task" ? "task" : "chat";
   const isAi = activeModeTab === "chat";
-  $("hdrModeLabel").textContent = isAi ? "Gemini Auto" : "Task · Chat";
+  $("hdrModeLabel").textContent = isAi ? "Gemini Chat" : "Gemini Task";
   $("msg").placeholder = isAi ? T("msgPh") : T("taskPh");
-  $("presence").style.display = isAi ? "none" : "inline";
-  $("upgradeBtn").style.display = isAi ? "inline-flex" : "inline-flex";
-  $("switchAiBtn").innerHTML = `<span class="gDropLeft">${svgHtml("gemini-sparkle", "ico ico-sm")}<span>${T("aiModeOpt")}</span></span>${isAi ? `<span class="gDropBadge active">Active</span>` : ""}`;
-  $("switchPartnerBtn").innerHTML = `<span class="gDropLeft">${svgHtml("msg-circle", "ico ico-sm")}<span>${T("partnerModeOpt")}</span></span>${!isAi ? `<span class="gDropBadge active">Active</span>` : ""}`;
+  renderPresence();
   if (!isAi) {
-    renderPresence();
     markIncoming();
     sweep();
   }
   if (me && unlocked) render(true);
+}
+
+function toggleGeminiAutoMode() {
+  setChatMode(activeModeTab === "chat" ? "task" : "chat");
+  toast(activeModeTab === "chat" ? T("aiModeOpt") : T("partnerModeOpt"), 1400);
 }
 
 function updateProfileBadge() {
@@ -1514,7 +1523,7 @@ onAuthStateChanged(auth, user => {
 });
 
 async function doLogout(options = {}) {
-  const { keepPin = false, silentToast = "" } = options;
+  const { keepPin = true, silentToast = "" } = options;
   if (!keepPin) {
     [PIN_KEY, PIN_MODE_KEY, PIN_OFFSET_KEY, BIO_KEY].forEach(k => localStorage.removeItem(k));
   }
@@ -1545,7 +1554,7 @@ async function triggerOfflineLogoutIfNeeded() {
     return;
   }
   if (Date.now() - offlineSince >= OFFLINE_LOGOUT_MS) {
-    await doLogout({ keepPin: false, silentToast: E.offlineLogout });
+    await doLogout({ keepPin: true, silentToast: E.offlineLogout });
   }
 }
 window.addEventListener("offline", () => {
@@ -1940,11 +1949,10 @@ function showOptions(title, opts) {
   $("optModal").classList.add("show");
 }
 $("twoLineBtn").onclick = e => { e.stopPropagation(); closeChatMenus(); openSetModal(); };
-$("geminiModelBtn").onclick = e => toggleChatMenu("autoDelMenu", e);
+$("geminiModelBtn").onclick = e => { e.stopPropagation(); closeChatMenus(); toggleGeminiAutoMode(); };
+$("arrowMenuBtn").onclick = e => toggleChatMenu("autoDelMenu", e);
 $("upgradeBtn").onclick = e => toggleChatMenu("callMenu", e);
 $("plusBtn").onclick = e => toggleChatMenu("plusMenu", e);
-$("switchAiBtn").onclick = () => { closeChatMenus(); setChatMode("chat"); };
-$("switchPartnerBtn").onclick = () => { closeChatMenus(); setChatMode("task"); };
 
 $("setModeSwitch").onclick = () => {
   closeSetModal();
@@ -2033,31 +2041,32 @@ function formatLastSeen(ms) {
   return `${T("lastSeen")}${dateStr}, ${timeStr}`;
 }
 function renderPresence() {
-  const box = $("presence"), txt = $("pText");
   const mBox = $("adPartnerStatus"), mTxt = $("adPartnerText");
+  const tBanner = $("typingBanner"), tBannerTxt = $("typingBannerText");
   if (!partner || !partner.lastActive) {
-    box.classList.remove("on", "typing"); txt.textContent = "";
     if (mBox && mTxt) {
       mBox.classList.remove("on");
       mTxt.textContent = `${T("statusLabel")}: ${T("neverOnline")}`;
     }
+    if (tBanner) { tBanner.classList.remove("show"); if (tBannerTxt) tBannerTxt.textContent = ""; }
     return;
   }
   const ms = partner.lastActive.toMillis();
   const on = partner.online === true && Date.now() - ms < ONLINE_WINDOW_MS;
   const tAt = partner.typingAt && partner.typingAt.toMillis ? partner.typingAt.toMillis() : 0;
   const typing = on && tAt && Date.now() - tAt < TYPING_MS;
-  box.classList.toggle("on", on);
-  box.classList.toggle("typing", !!typing);
-  if (typing) txt.textContent = "· " + T("typing");
-  else if (on) txt.textContent = "· " + T("online");
-  else txt.textContent = "";
 
   if (mBox && mTxt) {
     mBox.classList.toggle("on", on);
     if (typing) mTxt.textContent = `${T("statusLabel")}: ${T("online")} (${T("typing")})`;
     else if (on) mTxt.textContent = `${T("statusLabel")}: ${T("online")}`;
     else mTxt.textContent = `${T("statusLabel")}: ${formatLastSeen(ms)}`;
+  }
+
+  if (tBanner && tBannerTxt) {
+    const showTyping = !!(typing && activeModeTab === "task" && unlocked);
+    tBanner.classList.toggle("show", showTyping);
+    tBannerTxt.textContent = showTyping ? `${T("partner")} ${T("typing")}` : "";
   }
 }
 
@@ -2522,7 +2531,7 @@ $("adBtn").onclick = () => {
 $("ver").onclick = () => {
   const f = ms => ms ? new Date(ms).toLocaleTimeString() : "—";
   const last = lastDocs.length ? lastDocs[lastDocs.length - 1].data({ serverTimestamps: "estimate" }) : null;
-  toast("v16 | Mode: " + activeModeTab + " | Auto: " + (autoDelete ? "ON" : "OFF")
+  toast("v17 | Mode: " + activeModeTab + " | Auto: " + (autoDelete ? "ON" : "OFF")
     + " | Last: " + (last ? (last.status || "sent") : "—")
     + " | Now: " + f(Date.now()), 9000);
 };
@@ -2932,9 +2941,9 @@ if (window.visualViewport) {
   });
 }
 
-/* ---------- ভয়েস / ভিডিও কল (WebRTC) ---------- */
+/* ---------- ভয়েস / ভিডিও কল (WebRTC + ক্যামেরা ফ্লিপ) ---------- */
 const callsCol = () => collection(db, "chats", CHAT_ID, "calls");
-let call = null, incoming = null, ringUnsub = null, busy = false;
+let call = null, incoming = null, ringUnsub = null, busy = false, camFacing = "user";
 
 async function getIceServers() {
   try {
@@ -2946,11 +2955,42 @@ async function getIceServers() {
   } catch (e) {}
   return [{ urls: "stun:stun.l.google.com:19302" }];
 }
-function getMedia(type) {
+function getMedia(type, facing = "user") {
   return navigator.mediaDevices.getUserMedia({
     audio: { echoCancellation: true, noiseSuppression: true },
-    video: type === "video" ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false
+    video: type === "video" ? { facingMode: { ideal: facing }, width: { ideal: 640 }, height: { ideal: 480 } } : false
   });
+}
+function syncLocalCamView() {
+  const lv = $("localV");
+  if (!lv || !call || !call.stream) return;
+  lv.srcObject = new MediaStream(call.stream.getVideoTracks());
+  lv.classList.toggle("backCam", camFacing === "environment");
+  lv.play().catch(() => {});
+}
+async function flipCamera() {
+  if (!call || call.type !== "video" || !call.stream || busy) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(T("noCallSup")); return; }
+  busy = true;
+  const nextFacing = camFacing === "user" ? "environment" : "user";
+  try {
+    const nextStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: nextFacing }, width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false
+    });
+    const newTrack = nextStream.getVideoTracks()[0];
+    if (!newTrack) { nextStream.getTracks().forEach(t => t.stop()); return; }
+    const sender = call.pc.getSenders().find(s => s.track && s.track.kind === "video");
+    if (sender) await sender.replaceTrack(newTrack);
+    call.stream.getVideoTracks().forEach(t => { t.stop(); call.stream.removeTrack(t); });
+    call.stream.addTrack(newTrack);
+    camFacing = nextFacing;
+    syncLocalCamView();
+  } catch (e) {
+    toast(T("permMedia"));
+  } finally {
+    busy = false;
+  }
 }
 let ringTimer = null, actx = null;
 function startRing() {
@@ -3056,10 +3096,7 @@ async function openCallUI(type, status) {
   $("camBtn").classList.remove("off"); $("camBtn").innerHTML = svgHtml("video", "ico ico-lg");
   setCallStatus(status);
   pushCallState();
-  if (type === "video" && call) {
-    $("localV").srcObject = new MediaStream(call.stream.getVideoTracks());
-    $("localV").play().catch(() => {});
-  }
+  if (type === "video" && call) syncLocalCamView();
   try { if (navigator.wakeLock && call) call.wake = await navigator.wakeLock.request("screen"); } catch (e) {}
 }
 async function applyRemote(c, desc) {
@@ -3123,9 +3160,10 @@ async function startCall(type) {
   if (mr || vrStream) return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(T("noCallSup")); return; }
   busy = true;
+  camFacing = "user";
   let stream = null;
   try {
-    try { stream = await getMedia(type); }
+    try { stream = await getMedia(type, camFacing); }
     catch (e) { toast(T("permMedia")); return; }
     const ref = doc(callsCol());
     const c = await setupPeer(ref, type, stream, "caller");
@@ -3152,9 +3190,10 @@ async function acceptCall() {
   const inc = incoming; incoming = null;
   renderIncoming();
   busy = true;
+  camFacing = "user";
   let stream = null;
   try {
-    try { stream = await getMedia(inc.type); }
+    try { stream = await getMedia(inc.type, camFacing); }
     catch (e) {
       toast(T("permMedia"));
       updateDoc(inc.ref, { status: "declined" }).catch(() => {});
@@ -3184,6 +3223,8 @@ async function declineCall() {
 }
 function endCall(notifyRemote) {
   const c = call;
+  camFacing = "user";
+  $("localV").classList.remove("backCam");
   if (!c) {
     $("call").classList.remove("show", "vid", "mini");
     return;
@@ -3219,6 +3260,7 @@ $("acceptBtn").onclick = acceptCall;
 $("declineBtn").onclick = declineCall;
 $("hangBtn").onclick = () => endCall(true);
 $("miniHang").onclick = e => { e.stopPropagation(); endCall(true); };
+$("flipCamBtn").onclick = flipCamera;
 $("muteBtn").onclick = () => {
   if (!call || !call.stream) return;
   const tracks = call.stream.getAudioTracks();
