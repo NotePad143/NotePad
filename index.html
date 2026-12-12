@@ -376,7 +376,7 @@ html[data-theme="dark"] .cd{color:#f87171}
 #replyBar{display:none;align-items:center;gap:8px;padding:7px 14px;background:var(--g-reply-bg);border-top:1px solid var(--g-reply-line)}
 #replyBar.show{display:flex}
 #replyBar .rbBody{flex:1;min-width:0;border-left:3px solid #3b82f6;padding-left:8px;font-size:13px}
-#replyBar b{display:block;color:var(--g-q-b);font-size:12px}
+#rbWho{display:block;color:var(--g-q-b);font-size:12px}
 #rbText{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--g-muted)}
 #rbClose{border:0;background:none;padding:6px;color:var(--g-txt);display:inline-flex;align-items:center;justify-content:center}
 
@@ -670,7 +670,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
 </div></div>
 <div id="apiKeyModal"><div class="dlg">
   <p class="pmTitle">Gemini API Key</p>
-  <p class="pmHint" id="apiKeyHint">Google AI Studio থেকে পাওয়া API key (AQ... বা AIza...) এখানে পেস্ট করুন। এটি শুধুমাত্র এই ফোনে সংরক্ষিত থাকবে।</p>
+  <p class="pmHint" id="apiKeyHint">Google AI Studio থেকে পাওয়া API key (AQ... বা AIza...) এখানে পেস্ট করুন। এটি আপনার অ্যাকাউন্টে সেভ থাকবে।</p>
   <input class="pmInput" id="apiKeyInput" type="password" autocomplete="off" placeholder="AQ....">
   <div class="pmErr" id="apiKeyErr"></div>
   <button class="pmOpt" id="apiKeySave" type="button">Save Key</button>
@@ -1518,6 +1518,7 @@ onAuthStateChanged(auth, user => {
   updateProfileBadge();
   startRingListener();
   startPresence();
+  syncGeminiApiKeyFromCloud();
   if (!inToolbox) { show("notepad"); return; }
   if (!planPassed) { show("plan"); return; }
   if (unlocked) enterChat(); else startPin();
@@ -1905,18 +1906,47 @@ $("pmOldOk").onclick = async () => {
 };
 $("pmOldCancel").onclick = closePinChoose;
 
-/* ---------- Gemini API Key পপআপ ---------- */
+/* ---------- Gemini API Key পপআপ ও অ্যাকাউন্ট-ভিত্তিক স্থায়ী সংরক্ষণ ---------- */
 function getGeminiApiKey() { return (localStorage.getItem(GEMINI_KEY_LS) || "").trim(); }
-function openApiKeyModal() {
+async function syncGeminiApiKeyFromCloud() {
+  if (!me) return;
+  try {
+    const snap = await getDoc(doc(db, "users", me.uid));
+    if (snap.exists() && typeof snap.data().geminiApiKey === "string") {
+      const cloudKey = snap.data().geminiApiKey.trim();
+      if (cloudKey) {
+        localStorage.setItem(GEMINI_KEY_LS, cloudKey);
+      } else {
+        localStorage.removeItem(GEMINI_KEY_LS);
+      }
+      if ($("apiKeyModal").classList.contains("show")) {
+        $("apiKeyInput").value = cloudKey;
+      }
+    }
+  } catch (e) {}
+}
+async function openApiKeyModal() {
   closeSetModal();
   $("apiKeyInput").value = getGeminiApiKey();
   $("apiKeyErr").textContent = "";
   $("apiKeyModal").classList.add("show");
+  await syncGeminiApiKeyFromCloud();
 }
-$("apiKeySave").onclick = () => {
+$("apiKeySave").onclick = async () => {
   const k = $("apiKeyInput").value.trim();
+  $("apiKeyErr").textContent = "";
   if (k) localStorage.setItem(GEMINI_KEY_LS, k);
   else localStorage.removeItem(GEMINI_KEY_LS);
+  if (me) {
+    try {
+      await setDoc(doc(db, "users", me.uid), { geminiApiKey: k || deleteField() }, { merge: true });
+    } catch (e) {
+      const msg = "Save failed: " + (e && e.code ? e.code : e);
+      $("apiKeyErr").textContent = msg;
+      errOnce("API key save failed", e);
+      return;
+    }
+  }
   $("apiKeyModal").classList.remove("show");
   toast(T("apiKeySaved"));
 };
@@ -1988,7 +2018,7 @@ document.addEventListener("visibilitychange", () => {
   } else {
     if (navigator.onLine !== false) offlineSince = 0;
     else triggerOfflineLogoutIfNeeded();
-    if (me) beat(true);
+    if (me) { beat(true); syncGeminiApiKeyFromCloud(); }
     markIncoming(); sweep();
   }
 });
@@ -2419,6 +2449,7 @@ function enterChat() {
   applyLang();
   syncTypingUi();
   startChat();
+  syncGeminiApiKeyFromCloud();
   render(true);
   markIncoming();
   renderPresence();
@@ -2942,7 +2973,7 @@ if (window.visualViewport) {
   });
 }
 
-/* ---------- ভয়েস / ভিডিও কল (WebRTC + ক্যামেরা ফ্লিপ) ---------- */
+/* ---------- ভয়েস / ভিডিও কল (WebRTC + ক্যামেরা ফ্লিপ + অডিও মিউট) ---------- */
 const callsCol = () => collection(db, "chats", CHAT_ID, "calls");
 let call = null, incoming = null, ringUnsub = null, busy = false, camFacing = "user";
 
@@ -3268,12 +3299,16 @@ $("declineBtn").onclick = declineCall;
 $("hangBtn").onclick = () => endCall(true);
 $("miniHang").onclick = e => { e.stopPropagation(); endCall(true); };
 $("flipCamBtn").onclick = flipCamera;
-$("muteBtn").onclick = () => {
+$("muteBtn").onclick = async () => {
   if (!call || !call.stream) return;
   const tracks = call.stream.getAudioTracks();
   if (!tracks.length) return;
   const nextMuted = tracks[0].enabled;
   tracks.forEach(tr => { tr.enabled = !nextMuted; });
+  const audioSender = call.pc && call.pc.getSenders ? call.pc.getSenders().find(s => s.track && s.track.kind === "audio") : null;
+  if (audioSender && typeof audioSender.replaceTrack === "function") {
+    try { await audioSender.replaceTrack(nextMuted ? null : tracks[0]); } catch (e) {}
+  }
   $("muteBtn").classList.toggle("off", nextMuted);
   $("muteBtn").innerHTML = svgHtml(nextMuted ? "mic-off" : "mic", "ico ico-lg");
 };
