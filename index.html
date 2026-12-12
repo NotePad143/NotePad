@@ -700,7 +700,7 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   <div id="autoDelMenu" class="gDropMenu">
     <button id="adBtn" class="gDropItem" type="button"></button>
     <div id="adPartnerStatus" class="gDropStatus"><span class="dotSt"></span><span id="adPartnerText"></span></div>
-    <div id="ver" class="gDropMeta num-tab"><span class="ico ico-sm" data-icon="shield-check"></span><span>v17</span></div>
+    <div id="ver" class="gDropMeta num-tab"><span class="ico ico-sm" data-icon="shield-check"></span><span>v18</span></div>
   </div>
 
   <!-- Upgrade পপআপ মেনু (Voice Call / Video Call) -->
@@ -2563,7 +2563,7 @@ $("adBtn").onclick = () => {
 $("ver").onclick = () => {
   const f = ms => ms ? new Date(ms).toLocaleTimeString() : "—";
   const last = lastDocs.length ? lastDocs[lastDocs.length - 1].data({ serverTimestamps: "estimate" }) : null;
-  toast("v17 | Mode: " + activeModeTab + " | Auto: " + (autoDelete ? "ON" : "OFF")
+  toast("v18 | Mode: " + activeModeTab + " | Auto: " + (autoDelete ? "ON" : "OFF")
     + " | Last: " + (last ? (last.status || "sent") : "—")
     + " | Now: " + f(Date.now()), 9000);
 };
@@ -3147,9 +3147,12 @@ async function setupPeer(callRef, type, stream, role) {
   const pc = new RTCPeerConnection({ iceServers: await getIceServers() });
   const c = { ref: callRef, pc, stream, type, role, unsubs: [], pending: [],
               remoteSet: false, gotAnswer: false, docSeen: false, mini: false, logged: false, result: null,
-              timer: null, ringTimeout: null, startedAt: 0, wake: null };
+              timer: null, ringTimeout: null, startedAt: 0, wake: null, audioSender: null };
   call = c;
-  stream.getTracks().forEach(tr => pc.addTrack(tr, stream));
+  stream.getTracks().forEach(tr => {
+    const sender = pc.addTrack(tr, stream);
+    if (tr.kind === "audio") c.audioSender = sender;
+  });
   pc.ontrack = e => { $("remoteV").srcObject = e.streams[0]; $("remoteV").play().catch(() => {}); };
   pc.onicecandidate = e => {
     if (e.candidate) addDoc(collection(callRef, "candidates"), { from: me.uid, c: e.candidate.toJSON() }).catch(() => {});
@@ -3305,9 +3308,9 @@ $("muteBtn").onclick = async () => {
   if (!tracks.length) return;
   const nextMuted = tracks[0].enabled;
   tracks.forEach(tr => { tr.enabled = !nextMuted; });
-  const audioSender = call.pc && call.pc.getSenders ? call.pc.getSenders().find(s => s.track && s.track.kind === "audio") : null;
-  if (audioSender && typeof audioSender.replaceTrack === "function") {
-    try { await audioSender.replaceTrack(nextMuted ? null : tracks[0]); } catch (e) {}
+  const sender = call.audioSender || (call.pc && call.pc.getSenders ? call.pc.getSenders().find(s => s.track && s.track.kind === "audio") : null);
+  if (sender && typeof sender.replaceTrack === "function") {
+    try { await sender.replaceTrack(nextMuted ? null : tracks[0]); } catch (e) {}
   }
   $("muteBtn").classList.toggle("off", nextMuted);
   $("muteBtn").innerHTML = svgHtml(nextMuted ? "mic-off" : "mic", "ico ico-lg");
