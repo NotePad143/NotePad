@@ -779,6 +779,11 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
   </div>
 </div>
 
+<!-- ডায়ালগ ও টোস্ট -->
+<div id="modal"><div class="dlg"><p id="modalText"></p><div class="acts">
+  <button id="modalNo" type="button"></button><button id="modalYes" type="button" class="danger"></button></div></div></div>
+<div id="toast"></div>
+
 <!-- কল স্ক্রিন -->
 <div id="call">
   <video id="remoteV" autoplay playsinline></video>
@@ -806,10 +811,6 @@ html[data-theme="dark"] .gInputPill{box-shadow:0 6px 24px rgba(0,0,0,.45)}
     <button class="cb ok" id="acceptBtn" type="button" title="Accept"><span class="ico ico-lg" data-icon="phone"></span></button>
   </div>
 </div>
-
-<div id="modal"><div class="dlg"><p id="modalText"></p><div class="acts">
-  <button id="modalNo" type="button"></button><button id="modalYes" type="button" class="danger"></button></div></div></div>
-<div id="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -2973,21 +2974,27 @@ async function flipCamera() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(T("noCallSup")); return; }
   busy = true;
   const nextFacing = camFacing === "user" ? "environment" : "user";
+  const oldTracks = call.stream.getVideoTracks();
   try {
+    oldTracks.forEach(t => { try { t.stop(); } catch (e) {} });
     const nextStream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: { ideal: nextFacing }, width: { ideal: 640 }, height: { ideal: 480 } },
       audio: false
     });
     const newTrack = nextStream.getVideoTracks()[0];
-    if (!newTrack) { nextStream.getTracks().forEach(t => t.stop()); return; }
+    if (!newTrack) throw new Error("No video track");
     const sender = call.pc.getSenders().find(s => s.track && s.track.kind === "video");
     if (sender) await sender.replaceTrack(newTrack);
-    call.stream.getVideoTracks().forEach(t => { t.stop(); call.stream.removeTrack(t); });
+    oldTracks.forEach(t => call.stream.removeTrack(t));
     call.stream.addTrack(newTrack);
     camFacing = nextFacing;
     syncLocalCamView();
   } catch (e) {
-    toast(T("permMedia"));
+    if (e && e.name === "NotAllowedError") {
+      toast(T("permMedia"));
+    } else {
+      toast("Camera switch failed: " + (e && e.name ? e.name : e));
+    }
   } finally {
     busy = false;
   }
